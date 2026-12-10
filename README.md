@@ -126,8 +126,12 @@ horns…) by following the head's offset frame by frame. Every slot × animation
 that *do* exist and comparing them with the real art (`generated/quality.json`); only combinations at ≥ 0.90 IoU are
 derived, and only for body types that have the animation. The sheets live in `generated/`, never in `assets/`; the
 preview falls back to them and the HUD counts them as "derived". They are rearranged copies of the original frames and
-keep the original item's authors and licences. Body-attached or animated parts (tails, wings, sleeves, weapons) can't
-be derived this way and still need drawing.
+keep the original item's authors and licences.
+
+Tails and wings ride on the upper body, so they follow the head too (wolf tails in combat idle). Their missing climb
+sheets are the back layer, which is correctly empty when the character faces away. Held weapons follow the whole body:
+bows, which only have shoot and hurt art, get a walk cycle that carries the bow as in the first shoot frame and bobs
+with the steps. Sleeves and other parts animated independently of the head still need drawing.
 
 ## Project layout
 

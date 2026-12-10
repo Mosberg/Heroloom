@@ -10,3 +10,4 @@ desktop.ini
 node_modules/
 # partial downloads
 *.part
+__pycache__/

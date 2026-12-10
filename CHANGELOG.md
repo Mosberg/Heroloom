@@ -16,6 +16,8 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 ### Sprites
 - `npm run sprites` derives missing animation sheets for head-attached items into `generated/` by following the head's
   per-frame offset, gated by measured accuracy against the real art. The preview falls back to them.
+- Tails and wings are derived the same way (wolf tails in combat idle), and bows get a walk cycle that carries the
+  bow in its first shoot pose and bobs with the body: 120 derived sheets in all. `--slots` limits a run to some slots.
 
 ### Prompts and renders
 - Palette colours that read as places or objects in a prompt now get unambiguous names (`content/color-words/prompt-clarity.json`):

@@ -612,6 +612,26 @@
    "mean": 0.807,
    "sheets": 25
   },
+  "tail": {
+   "anims": {
+    "backslash": 0.1,
+    "climb": 0.174,
+    "combat_idle": 0.1,
+    "emote": 0.406,
+    "halfslash": 0.092,
+    "idle": 0.664,
+    "jump": 0.182,
+    "run": 0.123,
+    "shoot": 0.168,
+    "sit": 0.199,
+    "slash": 0.336,
+    "spellcast": 0.431,
+    "thrust": 0.301,
+    "walk": 0.42
+   },
+   "mean": 0.273,
+   "sheets": 6850
+  },
   "visor": {
    "anims": {
     "backslash": 0.979,
@@ -630,6 +650,36 @@
    },
    "mean": 0.989,
    "sheets": 101
+  },
+  "weapon": {
+   "anims": {
+    "combat_idle": 0.0,
+    "idle": 0.526,
+    "thrust": 0.075,
+    "walk": 0.15
+   },
+   "mean": 0.274,
+   "sheets": 233
+  },
+  "wings": {
+   "anims": {
+    "backslash": 0.485,
+    "climb": 0.747,
+    "combat_idle": 0.627,
+    "emote": 0.8,
+    "halfslash": 0.508,
+    "idle": 0.949,
+    "jump": 0.592,
+    "run": 0.607,
+    "shoot": 0.807,
+    "sit": 0.798,
+    "slash": 0.85,
+    "spellcast": 0.806,
+    "thrust": 0.824,
+    "walk": 0.953
+   },
+   "mean": 0.796,
+   "sheets": 5932
   },
   "wound_eye_left": {
    "anims": {

@@ -1,6 +1,6 @@
 {
  "$comment": "Written by scripts/derive_sprites.py. Sheets derived from the same item's other animations (see that script); credits and licences are the original item's.",
- "count": 39,
+ "count": 120,
  "sheets": {
   "beards/beard/winter/female/climb.png": {
    "item": "hair/beards/beards_winter",
@@ -15,6 +15,237 @@
     "walk"
    ],
    "exact": 6
+  },
+  "body/tail/wolf/adult/fg/combat_idle/ash.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/black.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/blonde.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/blue.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/carrot.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/chestnut.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/dark_brown.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/dark_gray.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_black.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_brown.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_copper.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_gold.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_grey.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_tan.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/fur_white.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/ginger.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/gold.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/gray.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/green.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/light_brown.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/navy.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/orange.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/pink.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/platinum.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/purple.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/raven.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/red.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/redhead.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/rose.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/sandy.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/strawberry.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/violet.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "body/tail/wolf/adult/fg/combat_idle/white.png": {
+   "item": "body/tails/tail_wolf",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
   },
   "hair/extensions/bangs/xlong_braidl/adult/bg/idle.png": {
    "item": "hair/extensions/bangs/hairext_xlong_braidl",
@@ -338,6 +569,342 @@
    ],
    "exact": 16,
    "approx": 12
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/brass.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/bronze.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/ceramic.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/copper.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/dark.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/gold.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/iron.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/light.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/medium.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/red.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/silver.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/great/universal/foreground/walk/steel.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_great",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/brass.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/bronze.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/ceramic.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/copper.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/dark.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/gold.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/iron.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/light.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/medium.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/red.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/silver.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/background/walk/steel.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/brass.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/bronze.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/ceramic.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/copper.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/dark.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/gold.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/iron.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/light.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/medium.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/red.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/silver.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/normal/universal/foreground/walk/steel.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_normal",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/brass.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/bronze.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/ceramic.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/copper.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/dark.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/gold.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/iron.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/light.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/medium.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/red.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/silver.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
+  },
+  "weapon/ranged/bow/recurve/universal/foreground/walk/steel.png": {
+   "item": "weapons/ranged/bow/weapon_ranged_bow_recurve",
+   "from": [
+    "shoot"
+   ],
+   "carry": 36
   }
  }
 }
