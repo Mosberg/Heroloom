@@ -203,6 +203,13 @@ function friendly(e) {
 }
 
 const IDENTITY_KEYS = ["name", "role", "personality", "marks", "backstory"];
+/** Small models sometimes wrap a JSON string value in its own quotes ("\"a scar\""): trim them off top-level strings. */
+function tidyStrings(d) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return d;
+  const wrapped = /^(?:"([^"\u201c\u201d]*)"|\u201c([^"\u201c\u201d]*)\u201d)$/;
+  for (const [k, v] of Object.entries(d)) if (typeof v === "string") { const t = v.trim(), m = t.match(wrapped); d[k] = m ? (m[1] ?? m[2]).trim() : t; }
+  return d;
+}
 async function runTask(id) {
   const st = S(), o = out(), t = V.LLM_TASKS[id];
   if (!t) { toast(`Unknown task ${id}`); return; }
@@ -222,7 +229,7 @@ async function runTask(id) {
     });
     ui.ai.text = stripThink(text);
     if (req.schema) {
-      ui.ai.data = extractJSON(text);
+      ui.ai.data = tidyStrings(extractJSON(text));
       if (!ui.ai.data) ui.ai.error = "The model did not return valid JSON. Raw output shown.";
     }
     applyTaskResult(t, ui.ai, vars);
@@ -700,5 +707,5 @@ export function renderRendersOutput(body) {
       h("button", { class: "small ghost", title: "Use as character / face reference (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
       h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
       h("button", { class: "small ghost", title: "Download", onclick: () => download(r.filename, r.blob) }, "⬇"))))));
-  return { text: ui.lastWorkflow ? JSON.stringify(ui.lastWorkflow, null, 2) : "", meta: `${ui.renders.length} images`, file: "comfy-api-workflow.json", label: "last workflow" };
+  return { text: ui.lastWorkflow ? JSON.stringify(ui.lastWorkflow, null, 2) : "", meta: `${ui.renders.length} image${ui.renders.length === 1 ? "" : "s"}`, file: "comfy-api-workflow.json", label: "last workflow" };
 }

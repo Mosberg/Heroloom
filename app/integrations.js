@@ -151,7 +151,10 @@ export async function comfyDiscover(cfg) {
   };
 }
 
-export const comfyQueue = (cfg, workflow, clientId) => req("comfy", cfg, "/prompt", { method: "POST", body: { prompt: workflow, client_id: clientId } });
+// extra_data.preview_method asks ComfyUI for per-step live previews even when it was launched without --preview-method
+// (the desktop app's default); older builds ignore the key.
+export const comfyQueue = (cfg, workflow, clientId, { preview = "auto" } = {}) =>
+  req("comfy", cfg, "/prompt", { method: "POST", body: { prompt: workflow, client_id: clientId, ...(preview ? { extra_data: { preview_method: preview } } : {}) } });
 export const comfyHistory = (cfg, id) => req("comfy", cfg, `/history/${encodeURIComponent(id)}`);
 export const comfyInterrupt = (cfg) => req("comfy", cfg, "/interrupt", { method: "POST", body: {} });
 export const comfyQueueState = (cfg) => req("comfy", cfg, "/queue");

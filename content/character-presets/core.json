@@ -8,11 +8,12 @@
       "description": "A weathered knight-errant in plate",
       "order": 10,
       "state": {
-        "bodyType": "muscular",
+        "bodyType": "male",
         "identity": {
           "name": "Ser Aldous",
           "role": "hedge knight",
-          "personality": "weary, honourable, dry-humoured"
+          "personality": "weary, honourable, dry-humoured",
+          "build": "muscular"
         },
         "slots": {
           "hair": {
@@ -49,6 +50,16 @@
             "id": "torso/cape/cape_tattered",
             "variant": "",
             "weight": 1
+          },
+          "arms": {
+            "id": "arms/arms_armour",
+            "variant": "",
+            "weight": 1
+          },
+          "clothes": {
+            "id": "torso/shirts/longsleeve/torso_clothes_longsleeve",
+            "variant": "",
+            "weight": 1
           }
         },
         "colors": {
@@ -57,7 +68,9 @@
           "armour": "metal.ulpc.steel",
           "legs": "metal.ulpc.steel",
           "shoes": "metal.ulpc.iron",
-          "cape": "cloth.ulpc.maroon"
+          "cape": "cloth.ulpc.maroon",
+          "arms": "metal.ulpc.steel",
+          "clothes": "cloth.ulpc.charcoal"
         },
         "traits": {
           "scar": "cheek",
@@ -100,11 +113,11 @@
           },
           "hat": {
             "id": "headwear/hats/magic/hat_magic_wizard",
-            "variant": "",
+            "variant": "navy",
             "weight": 1
           },
           "clothes": {
-            "id": "torso/shirts/torso_clothes_robe",
+            "id": "torso/shirts/longsleeve/torso_clothes_longsleeve",
             "variant": "",
             "weight": 1
           },
@@ -117,13 +130,18 @@
             "id": "weapons/magic/weapon_magic_crystal",
             "variant": "",
             "weight": 1
+          },
+          "cape": {
+            "id": "torso/cape/cape_solid",
+            "variant": "",
+            "weight": 1
           }
         },
         "colors": {
           "hair": "hair.ulpc.white",
           "beard": "hair.ulpc.white",
-          "hat": "cloth.ulpc.navy",
-          "clothes": "cloth.ulpc.navy"
+          "clothes": "cloth.ulpc.navy",
+          "cape": "cloth.ulpc.purple"
         },
         "traits": {
           "aura": "arcane"

@@ -313,14 +313,16 @@ function summaryLine(ix, state, a) {
   const [noun] = subjectNoun(a);
   const bits = [];
   if (a.by.hair) bits.push(`${d("hair").color ? d("hair").color + "-haired" : ""}`.trim());
-  const subject = [AGE_WORD[a.age], ...bits, noun].filter(Boolean).join(" ");
+  const role = a.id.role.trim();
+  // "a chestnut-haired hedge knight", not "…man hedge knight": the role names an adult human; species and kids keep their noun
+  const keepNoun = !role || a.sp.species !== "human" || ["child", "teen"].includes(a.age);
+  const subject = [AGE_WORD[a.age], ...bits, keepNoun ? noun : ""].filter(Boolean).join(" ");
   const parts = [];
   const top = ["armour", "dress", "jacket", "clothes"].find((s) => a.by[s]);
   if (top) parts.push(`in ${article(d(top).tag)}`);
   if (a.by.hat) parts.push(`wearing ${article(d("hat").tag)}`);
   if (a.by.weapon) parts.push(`wielding ${article(d("weapon").tag)}`);
   const nm = a.id.name.trim();
-  const role = a.id.role.trim();
   return `${nm ? nm + ", " : ""}${article(subject)}${role ? ` ${role.toLowerCase()}` : ""}${parts.length ? " " + listJoin(parts) : ""}.`.replace(/^./, (c) => c.toUpperCase());
 }
 
@@ -360,6 +362,7 @@ export function buildPrompts(ix, state, desc = describe(ix, state)) {
   if (a.age === "teen") subj.push("teenager");
   if (a.age === "elderly" || a.age === "ancient") subj.push("old");
   if (a.age === "middle-aged") subj.push("middle-aged");
+  if (a.age === "adult") subj.push("adult"); // without it, anime checkpoints drift young for 1boy/1girl
   if (a.sp.species === "human") { if (a.gender === "feminine" && !kids) subj.push("woman"); else if (a.gender === "masculine" && !kids) subj.push("man"); }
   for (const t of subj) add(t, 1, "subject");
   if (a.sp.species !== "human") add(a.sp.tag, keyBoost, "subject");

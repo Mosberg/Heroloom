@@ -110,7 +110,7 @@ if (!noRender) {
     if (info.checkpoints[0]) {
       const sst = defaultState(ix); sst.prompt.model = "illustrious";
       const sp = buildPrompts(ix, sst);
-      await run("builtin-checkpoint", buildWorkflow({ ...K, loader: "checkpoint", ckpt: info.checkpoints[0] }, { positive: sp.positive, negative: sp.negative, seed: 7, steps: 12, cfg: 5, width: 832, height: 1216, sampler: "euler_ancestral", scheduler: "normal", family: "sd" }));
+      await run("builtin-checkpoint", buildWorkflow({ ...K, loader: "checkpoint", ckpt: info.checkpoints[0] }, { positive: sp.positive, negative: sp.negative, seed: 7, steps: 28, cfg: 5.5, width: 832, height: 1216, sampler: "euler_ancestral", scheduler: "normal", family: "sd" }));
     }
   } catch (e) { bad(e.message); }
 }

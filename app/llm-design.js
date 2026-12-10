@@ -69,10 +69,22 @@ export function designSchema(ix) {
 }
 
 /** the model cannot see schema enums, so the options are listed in the prompt as well */
+/** "only for female: Robe, Bodice…" lines, so the model doesn't put a female-only robe on a male body */
+function bodyTypeLimits(ix) {
+  const by = new Map(); // label → Set(bodyTypes), over designable slots (heads already name their species/age)
+  for (const slot of DESIGN_SLOTS) if (slot !== "head") for (const it of ix.bySlot[slot] || []) {
+    const l = labelFor(it); if (!by.has(l)) by.set(l, new Set()); it.bodyTypes.forEach((b) => by.get(l).add(b));
+  }
+  const groups = new Map();
+  for (const [l, bts] of by) if (!(bts.has("male") && bts.has("female"))) { const k = [...bts].sort().join(", "); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(l); }
+  return [...groups].map(([k, ls]) => `only for ${k}: ${ls.join("|")}`).join("\n");
+}
+
 export function designCatalogText(ix) {
   const P = palettes(ix.cat);
   const line = (s) => `${s}: ${labels(ix, s).join("|")}`;
-  return `CORE SLOTS (all required):\n${CORE_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}\n\nOPTIONAL EXTRA SLOTS (add only what fits):\n${EXTRA_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}\n\nCOLOURS\nskin: ${P.skin.join("|")}\neyes: ${P.eyes.join("|")}\nhair/beard/mustache: ${P.hair.join("|")}\nclothing & gear (cloth|metal|wood): ${P.fabric.join("|")}`;
+  const limits = bodyTypeLimits(ix);
+  return `CORE SLOTS (all required):\n${CORE_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}\n\nOPTIONAL EXTRA SLOTS (add only what fits):\n${EXTRA_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}${limits ? `\n\nBODY-TYPE LIMITS (these are not drawn on other body types; pick something else for them)\n${limits}` : ""}\n\nCOLOURS\nskin: ${P.skin.join("|")}\neyes: ${P.eyes.join("|")}\nhair/beard/mustache: ${P.hair.join("|")}\nclothing & gear (cloth|metal|wood): ${P.fabric.join("|")}`;
 }
 
 /** uses content/llm-tasks/design.md when loaded, else the built-in wording below */

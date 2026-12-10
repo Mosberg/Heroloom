@@ -71,6 +71,18 @@ for (const [id, p] of Object.entries(V.CHARACTER_PRESETS)) {
     else if (it.type_name !== slot) fail(`character-presets → ${id}: ${sel.id} belongs in slot ${it.type_name}, not ${slot}`);
   }
   for (const [ch, key] of Object.entries(p.state.colors || {})) if (key && !keyColors(cat, key)) fail(`character-presets → ${id}: unknown colour ${key} (${ch})`);
+  // the preset as the app loads it: every piece drawn, every colour landing on a real recolour channel
+  const ps = defaultState(ix);
+  if (p.state.bodyType) applyBodyType(ix, ps, p.state.bodyType);
+  Object.assign(ps.slots, p.state.slots || {});
+  const channels = new Set();
+  for (const [slot, sel] of Object.entries(ps.slots)) {
+    const it = sel?.id && ix.byId.get(sel.id);
+    if (!it) continue;
+    it.recolors.forEach((r) => channels.add(r.type_name));
+    if (slot in (p.state.slots || {}) && !it.bodyTypes.includes(ps.bodyType)) fail(`character-presets → ${id}: ${it.name} is not drawn for the ${ps.bodyType} body type`);
+  }
+  for (const ch of Object.keys(p.state.colors || {})) if (!channels.has(ch)) fail(`character-presets → ${id}: colour "${ch}" matches no recolour channel (variant-coloured items take "variant" in slots instead)`);
 }
 const base = defaultState(ix);
 for (const [tid, t] of Object.entries(V.TRAITS)) for (const oid of Object.keys(t.options)) {

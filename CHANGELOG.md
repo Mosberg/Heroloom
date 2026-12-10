@@ -2,6 +2,32 @@
 
 All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
+## Unreleased
+
+### Prompts and renders
+- Palette colours that read as places or objects in a prompt now get unambiguous names (`content/color-words/prompt-clarity.json`):
+  "forest shirt" used to pull a forest background into SDXL renders. Hair blondes read as "ash / sandy / strawberry blonde".
+- Readable phrases for 31 items whose raw names leaked into prompts ("eyepatch right", "bicorne athwart captain"…).
+- Tag prompts for adults include `adult`, so anime checkpoints stop drifting young for `1boy` / `1girl`.
+- Summary line drops the redundant noun when a role is set ("a hedge knight", not "a man hedge knight").
+- ComfyUI live previews: renders ask for per-step previews, so they show even when ComfyUI runs without `--preview-method`.
+
+### LM Studio
+- Design from concept maps by meaning (longbow → bow, elf → Human head + Elven ears) and is told which items are only
+  drawn for some body types.
+- Gear lore: no preamble, and it still writes lore for characters with only basic clothes.
+- Quote-wrapped JSON string values from small models are cleaned before they are applied.
+
+### Content and tests
+- Example presets fixed: the hedge knight is drawn in full plate (it used items without muscular sprites) and the court
+  mage's robe, which has no male sprite, is now a shirt and cape; the wizard hat colour now applies.
+- Smoke test checks that every preset item is drawn for its body type and every preset colour hits a recolour channel.
+- `npm run test:live` renders the SDXL checkpoint at the family's 28 steps (12 steps produced a halftone artefact).
+
+### GitHub Pages
+- Deployed by `.github/workflows/pages.yml` (builds `data/`, runs the smoke test). On a static host the LM Studio /
+  ComfyUI clients connect directly instead of through the `serve.mjs` proxy.
+
 ## 1.0.0 (2026-12-09)
 
 First public release under the name **Heroloom** (previously developed as "Character Forge").
