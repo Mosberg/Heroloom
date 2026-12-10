@@ -34,6 +34,12 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `ltx_2_5_img2video` | **Image → video**: animates the start frame `%REF_IMAGE%` | ltx | 163 s for 2 s* |
 | `ltx_2_5_first_last_frame` | **First + last frame → video**: `%REF_IMAGE%` to `%END_IMAGE%` | ltx | 141 s for 2 s* |
 | `z_image_to_ltx_video` | One click: Z-Image still (saved) → animated with LTX-2.5 | ltx | 160 s for 2 s* |
+| `wan_2_2_5b_txt2video` | Wan 2.2 TI2V 5B: light text → video, 24 fps | wan | 210 s for 2 s* |
+| `wan_2_2_5b_img2video` | Wan 2.2 TI2V 5B: animates `%REF_IMAGE%` | wan | 327 s for 2 s* |
+| `wan_2_2_14b_txt2video` | **Wan 2.2 A14B text → video**, LightX2V 4 steps (best motion) | wan | 122 s for 2 s* |
+| `wan_2_2_14b_img2video` | **Wan 2.2 A14B image → video**, 4 steps | wan | 112 s for 2 s* |
+| `wan_2_2_14b_first_last_frame` | Wan 2.2 A14B first + last frame → video | wan | 123 s for 2 s* |
+| `z_image_to_wan_video` | One click: Z-Image still (saved) → Wan 2.2 A14B video | wan | 142 s for 2 s* |
 | `utility_upscale_image` | Upscale `%REF_IMAGE%` ×2 with 4x-AnimeSharp, no diffusion | – | 5 s |
 | `utility_remove_background` | Cut `%REF_IMAGE%` out as an RGBA PNG (BiRefNet), no diffusion | – | 27 s incl. load |
 
@@ -42,7 +48,9 @@ and *Frame rate* in Node settings). LTX-2.5 needs about 31 GB of weights (transf
 text encoder 15.4 GB) that ComfyUI streams from RAM on 8 GB VRAM: keep LM Studio unloaded (**Share the GPU** does this)
 and close other memory-hungry apps. Videos play in the Renders gallery; 🏁 on a render sets it as `%END_IMAGE%`. First + last frame works best with two
 images that share framing and background (e.g. a render and a Qwen edit of it); with different backgrounds LTX tends to
-cut to the end frame instead of morphing.
+cut to the end frame instead of morphing. Wan 2.2 14B blends between the two frames smoothly, so use
+`wan_2_2_14b_first_last_frame` for transitions. Of the Wan workflows the 14B ones (4 steps) are both the best and the
+fastest; the 5B ones run 20 full steps and are slower and weaker, but need far less RAM.
 
 Times come from one `npm run validate:run` pass at 512×768 (~0.4 MP), with models already loaded where the previous
 workflow used them. At 832×1216 (~1 MP), expect roughly 2–2.5× longer. The first run after a model switch adds load time
@@ -155,5 +163,18 @@ the official files):
 (text_encoders), `ltx-2.5-video-vae-bf16.safetensors` and `ltx-2.5-audio-vae-bf16.safetensors` (vae),
 `ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors` (latent_upscale_models). The int8 transformer works too
 (swap the loader for `UNETLoader`) but is 6 GB larger, leaving little headroom in 32 GB of RAM.
+
+Wan 2.2 (no audio, also through ComfyUI-GGUF). The text encoder, VAEs and LoRAs are Comfy-Org's repackaged files; the
+video models are [QuantStack](https://huggingface.co/QuantStack)'s GGUF conversions, which fit 8 GB far better than the
+14 GB fp8 experts the stock templates use:
+
+| File | Folder | Download |
+| --- | --- | --- |
+| `umt5_xxl_fp8_e4m3fn_scaled.safetensors` | text_encoders | https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors |
+| `wan_2.1_vae.safetensors`, `wan2.2_vae.safetensors` | vae | https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/tree/main/split_files/vae |
+| `wan2.2_{t2v,i2v}_lightx2v_4steps_lora_*_{high,low}_noise.safetensors` (4 files) | loras | https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/tree/main/split_files/loras |
+| `Wan2.2-TI2V-5B-Q8_0.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF |
+| `Wan2.2-I2V-A14B-{HighNoise,LowNoise}-Q4_K_M.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF (HighNoise/, LowNoise/) |
+| `Wan2.2-T2V-A14B-{HighNoise,LowNoise}-Q4_K_M.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF (HighNoise/, LowNoise/) |
 
 The preprocessor (annotator) weights download themselves on first use. `npm run validate` names any missing node or model.

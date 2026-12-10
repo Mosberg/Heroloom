@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Wan 2.2 5B · image → video",
+  "description": "Animates the start frame (%REF_IMAGE%). Wan 2.2 TI2V 5B (GGUF Q8_0), 20 steps, 24 fps, no audio. Fits 8 GB VRAM with the text encoder in RAM. Length and frame rate are the 'Duration' / 'Frame rate' nodes (Node settings).",
+  "tags": [
+    "video",
+    "wan",
+    "image to video"
+  ],
+  "recommended": {
+    "width": 704,
+    "height": 1280
+  },
+  "order": 455,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Start frame",
+      "hint": "The first frame of the clip: a render (👤 in Renders) or an upload."
+    }
+  },
+  "family": "wan",
+  "mode": "txt2img",
+  "output": "video",
+  "overrideSampling": false,
+  "requires": {
+    "diffusion_models": [
+      "Wan2.2-TI2V-5B-Q8_0.gguf"
+    ],
+    "text_encoders": [
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    ],
+    "vae": [
+      "wan2.2_vae.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

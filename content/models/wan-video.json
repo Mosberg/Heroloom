@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/content/models.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "id": "wan",
+  "label": "Wan 2.2 video (natural language)",
+  "quality": "",
+  "negQuality": "blurry, low quality, deformed hands, extra fingers, static, watermark, subtitles",
+  "size": [480, 832],
+  "cfg": 1,
+  "steps": 4,
+  "sampler": "Euler",
+  "natural": true,
+  "comfySampler": ["euler", "simple"],
+  "order": 85
+}

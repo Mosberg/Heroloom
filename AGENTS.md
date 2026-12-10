@@ -74,7 +74,8 @@ Follow the matching file in `prompts/agents/`:
   must not sexualize characters. Don't add content that works against this.
 - Workflows must be API format and run on the target GPU: the reference machine is an **RTX 3070 8 GB, 32 GB RAM**.
   Keep defaults ≤ ~1.3 MP for SDXL and Z-Image, and use fp8/int8 weights for big models. Video (LTX-2.5) uses the
-  GGUF Q4_K_M transformer and streams from RAM: ~2.5–3 min per 2–4 s clip at 512×768.
+  GGUF Q4_K_M transformer and streams from RAM: ~2.5–3 min per 2–4 s clip at 512×768. Wan 2.2 uses GGUF experts
+  (5B Q8_0, 14B Q4_K_M) and the LightX2V 4-step LoRAs.
 - After any change: `npm run validate && npm test`. For UI changes, also run `npm run test:ui`.
 - No new npm dependencies. The app runs from static files.
 

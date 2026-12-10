@@ -1,0 +1,47 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Wan 2.2 14B · first + last frame → video (4-step)",
+  "description": "Moves from a start frame (%REF_IMAGE%) to an end frame (%END_IMAGE%). Wan 2.2 A14B (two GGUF Q4_K_M experts) with the LightX2V 4-step LoRAs: 2 high-noise + 2 low-noise steps at CFG 1, 16 fps, no audio. The strongest motion and prompt following here, at 480p-class sizes on 8 GB (experts swap through RAM: keep LM Studio unloaded). Length and frame rate are the 'Duration' / 'Frame rate' nodes.",
+  "tags": [
+    "video",
+    "wan",
+    "lightx2v",
+    "keyframes"
+  ],
+  "recommended": {
+    "width": 480,
+    "height": 832
+  },
+  "order": 470,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Start frame",
+      "hint": "The first frame of the clip: a render (👤 in Renders) or an upload."
+    },
+    "END_IMAGE": {
+      "label": "End frame",
+      "hint": "The last frame of the clip (🏁 in Renders, or an upload)."
+    }
+  },
+  "family": "wan",
+  "mode": "txt2img",
+  "output": "video",
+  "overrideSampling": false,
+  "requires": {
+    "diffusion_models": [
+      "Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf",
+      "Wan2.2-I2V-A14B-LowNoise-Q4_K_M.gguf"
+    ],
+    "loras": [
+      "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+      "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors"
+    ],
+    "text_encoders": [
+      "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+    ],
+    "vae": [
+      "wan_2.1_vae.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

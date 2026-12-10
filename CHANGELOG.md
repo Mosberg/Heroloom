@@ -4,6 +4,11 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Wan 2.2 video (34 workflows in all)
+- Wan 2.2 TI2V 5B (GGUF Q8_0, 20 steps, 24 fps): text → video and image → video.
+- Wan 2.2 A14B (high + low-noise GGUF Q4_K_M experts with the LightX2V 4-step LoRAs, CFG 1, 16 fps): text → video,
+  image → video, first + last frame, and a Z-Image still → video chain. New `wan` prompt family.
+
 ### Workflows: video, edits and utilities (28 in all)
 - **Video with sound** on LTX-2.5 22B distilled (GGUF Q4_K_M, two stages, tiled decode): text → video, image → video
   (`%REF_IMAGE%` start frame), first + last frame (`%END_IMAGE%`, new placeholder) and a one-click Z-Image still →
