@@ -94,6 +94,40 @@ npm run validate:run                                       …and render every w
 | `npm run test:live` | LM Studio + ComfyUI through the proxy |
 | `npm run new` | scaffold content / workflows |
 | `npm run brand` | regenerate logo, icons and banners from `brand/make_brand.py` (Python + Pillow) |
+| `npm run lm:setup` | write tuned LM Studio load settings for the default model (`-- <model> --ctx 8192 --gpu max --kv q8_0 --load`, `--restore` to undo) |
+| `npm run sprites` | derive missing head-accessory animation sheets into `generated/` (Python + Pillow + numpy; `-- --validate` re-measures quality) |
+
+## Local models on an 8 GB GPU
+
+Measured on an RTX 3070 8 GB with `qwen3.5-9b-uncensored-hauhaucs-aggressive` (Q4_K_M), the default LM Studio model:
+
+| Load settings | VRAM | Speed |
+| --- | --- | --- |
+| 16384 or 8192 context, f16 KV cache (LM Studio's default here) | spills into shared memory | ~8 tok/s |
+| **8192 context, all layers on GPU, flash attention, q8_0 KV cache** (`npm run lm:setup`) | 7.6 GB | **~49 tok/s** |
+| same, 95 % of layers on GPU | 7.3 GB | ~30 tok/s |
+
+- `npm run lm:setup` stores these as the model's LM Studio defaults, so loads that Heroloom triggers use them too.
+  8192 tokens fit every task, including a design plus its repair round (~5k).
+- LM Studio and ComfyUI cannot both stay in 8 GB. **Share the GPU with LM Studio** (ComfyUI tab, on automatically for
+  GPUs up to ~10 GB) unloads the LM before a render and frees ComfyUI's models before an LM task; the model is back
+  at full speed after a ~7 s reload. Without it, a render leaves the LM at 10–20 tok/s.
+- Sampling defaults follow Qwen's non-thinking recommendation (temperature 0.7, top-p 0.8, top-k 20) and reasoning is
+  off, which these models otherwise spend the whole token budget on.
+- Design from concept, on 15 test concepts: the 9B model includes 98–100 % of the requested features (the 4B 98–100 %
+  at about half the time). It writes a feature checklist first, and a missed dress, shield, wing, weapon… triggers
+  one automatic repair round.
+
+## Derived sprites
+
+Some LPC items lack animations the rest of the set has. Heads are never redrawn per animation, only moved, so
+`scripts/derive_sprites.py` rebuilds missing sheets for head-attached items (hats, hair, glasses, masks, beards,
+horns…) by following the head's offset frame by frame. Every slot × animation is first checked by rebuilding sheets
+that *do* exist and comparing them with the real art (`generated/quality.json`); only combinations at ≥ 0.90 IoU are
+derived, and only for body types that have the animation. The sheets live in `generated/`, never in `assets/`; the
+preview falls back to them and the HUD counts them as "derived". They are rearranged copies of the original frames and
+keep the original item's authors and licences. Body-attached or animated parts (tails, wings, sleeves, weapons) can't
+be derived this way and still need drawing.
 
 ## Project layout
 
@@ -103,6 +137,7 @@ assets/       LPC sprites, palettes (third-party)    workflows/  ComfyUI API wor
 scripts/      build, validate, scaffold, tests       schema/     JSON Schemas (character export, content, workflow meta)
 brand/        logo, icons, banner, generator         prompts/    agent recipes
 serve.mjs     static server + LM Studio/ComfyUI proxy + live content compile
+generated/    sprite sheets derived by scripts/derive_sprites.py (fallback for assets/)
 ```
 
 ## Credits

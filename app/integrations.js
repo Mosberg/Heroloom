@@ -32,7 +32,7 @@ const LOCAL_PROXY = typeof location === "undefined" || /^(localhost|127\.0\.0\.1
 
 // ================================================================== LM Studio
 export const LM_DEFAULTS = {
-  url: "http://localhost:1234", proxy: LOCAL_PROXY, model: "qwen3.5-4b-uncensored-hauhaucs-aggressive", temperature: 0.8, maxTokens: 2000, system: "", structured: true, reasoning: "none",
+  url: "http://localhost:1234", proxy: LOCAL_PROXY, model: "qwen3.5-9b-uncensored-hauhaucs-aggressive", temperature: 0.7, topP: 0.8, topK: 20, maxTokens: 2000, system: "", structured: true, reasoning: "none",
 };
 
 export const LM_SYSTEM = "You are an expert character artist and prompt engineer. You receive a structured JSON sheet describing a character built from layered 2D fantasy sprite parts, plus the art direction. Treat every listed item, colour, species and body trait as ground truth: never drop, contradict or replace them, and never add clothing, gear or features that are not listed (you may describe texture, material, wear, fit, lighting and posture). Never sexualize characters, and never describe a child or teen in a mature way.";
@@ -63,6 +63,9 @@ export async function lmChat(cfg, { messages, schema, signal, onToken = () => {}
   const body = { model: cfg.model || undefined, messages, temperature: +cfg.temperature, max_tokens: +cfg.maxTokens || -1, stream: true };
   // reasoning models (Qwen3.x, gpt-oss, …) otherwise spend the whole budget in reasoning_content
   if (cfg.reasoning) body.reasoning_effort = cfg.reasoning;
+  // Qwen3.x non-thinking sampling (top_p 0.8, top_k 20); other models take them as ordinary nucleus/top-k limits
+  if (+cfg.topP > 0 && +cfg.topP < 1) body.top_p = +cfg.topP;
+  if (+cfg.topK > 0) body.top_k = +cfg.topK;
   if (schema && cfg.structured) body.response_format = { type: "json_schema", json_schema: { name: "result", strict: true, schema } };
   let r = await req("lmstudio", cfg, "/v1/chat/completions", { method: "POST", body, signal, raw: true });
   if (!r.ok && body.response_format) { delete body.response_format; r = await req("lmstudio", cfg, "/v1/chat/completions", { method: "POST", body, signal, raw: true }); }
@@ -95,12 +98,20 @@ export async function lmChat(cfg, { messages, schema, signal, onToken = () => {}
   return full;
 }
 
+/** Unload every model LM Studio has loaded (frees VRAM for a ComfyUI render). Returns how many were unloaded. */
+export async function lmUnload(cfg) {
+  const d = await req("lmstudio", cfg, "/api/v1/models");
+  const ids = (d?.models || []).flatMap((m) => (m.loaded_instances || []).map((i) => i.id));
+  for (const id of ids) await req("lmstudio", cfg, "/api/v1/models/unload", { method: "POST", body: { instance_id: id } });
+  return ids.length;
+}
+
 // ================================================================== ComfyUI
 export const COMFY_DEFAULTS = {
   url: "http://127.0.0.1:8188", proxy: LOCAL_PROXY, loader: "checkpoint", ckpt: "", unet: "", clip1: "", clip2: "", clipType: "flux", vae: "",
   clip: "", clipSingleType: "lumina2", shift: 3, overrideSampling: false, workflowFile: "", nodeOverrides: {}, images: {},
   weightDtype: "default", loras: [], sampler: "", scheduler: "", clipSkip: 1, batch: 1, mode: "txt2img", denoise: 0.65,
-  hires: false, hiresScale: 1.5, hiresDenoise: 0.45, prefix: "Heroloom", save: true, workflow: "builtin", customWorkflow: "", initBg: "#808080", initScale: 0.85,
+  hires: false, hiresScale: 1.5, hiresDenoise: 0.45, prefix: "Heroloom", save: true, gpuShare: "auto", workflow: "builtin", customWorkflow: "", initBg: "#808080", initScale: 0.85,
 };
 
 /** A1111 sampler label → [comfy sampler_name, scheduler] */
@@ -153,6 +164,8 @@ export async function comfyDiscover(cfg) {
 
 // extra_data.preview_method asks ComfyUI for per-step live previews even when it was launched without --preview-method
 // (the desktop app's default); older builds ignore the key.
+/** On cards up to ~10 GB, LM Studio and ComfyUI cannot both stay resident: unload one before using the other. */
+export const gpuShareOn = (cfg, info) => cfg.gpuShare === true || (cfg.gpuShare === "auto" && (info?.devices?.[0]?.vram_total || Infinity) <= 10.5 * 2 ** 30);
 export const comfyQueue = (cfg, workflow, clientId, { preview = "auto" } = {}) =>
   req("comfy", cfg, "/prompt", { method: "POST", body: { prompt: workflow, client_id: clientId, ...(preview ? { extra_data: { preview_method: preview } } : {}) } });
 export const comfyHistory = (cfg, id) => req("comfy", cfg, `/history/${encodeURIComponent(id)}`);

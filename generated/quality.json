@@ -1,0 +1,671 @@
+{
+ "$comment": "Mean IoU of sheets rebuilt by scripts/derive_sprites.py against the real art, per slot and animation.",
+ "minIoU": 0.9,
+ "slots": {
+  "bandana": {
+   "anims": {
+    "backslash": 0.98,
+    "climb": 0.96,
+    "combat_idle": 0.988,
+    "emote": 0.986,
+    "halfslash": 0.967,
+    "idle": 0.988,
+    "jump": 0.956,
+    "run": 0.986,
+    "sit": 0.975,
+    "slash": 0.999,
+    "spellcast": 0.998,
+    "thrust": 0.995,
+    "walk": 0.988
+   },
+   "mean": 0.982,
+   "sheets": 52
+  },
+  "bandana_overlay": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 1.0,
+    "emote": 0.895,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.838,
+    "run": 1.0,
+    "sit": 1.0,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.978,
+   "sheets": 12
+  },
+  "beard": {
+   "anims": {
+    "backslash": 0.887,
+    "combat_idle": 0.98,
+    "emote": 0.989,
+    "halfslash": 0.897,
+    "idle": 0.936,
+    "jump": 0.974,
+    "run": 0.949,
+    "sit": 0.933,
+    "slash": 0.957,
+    "spellcast": 0.984,
+    "thrust": 0.943,
+    "walk": 0.936
+   },
+   "mean": 0.947,
+   "sheets": 72
+  },
+  "earring_left": {
+   "anims": {
+    "backslash": 0.9,
+    "climb": 1.0,
+    "combat_idle": 0.9,
+    "emote": 0.9,
+    "halfslash": 0.9,
+    "idle": 0.9,
+    "jump": 0.925,
+    "run": 0.9,
+    "shoot": 0.8,
+    "sit": 0.844,
+    "slash": 0.9,
+    "spellcast": 0.9,
+    "thrust": 0.847,
+    "walk": 0.896
+   },
+   "mean": 0.897,
+   "sheets": 891
+  },
+  "earring_right": {
+   "anims": {
+    "backslash": 0.519,
+    "climb": 1.0,
+    "combat_idle": 0.65,
+    "emote": 0.9,
+    "halfslash": 0.757,
+    "idle": 0.9,
+    "jump": 0.878,
+    "run": 0.9,
+    "shoot": 0.8,
+    "sit": 0.744,
+    "slash": 0.915,
+    "spellcast": 0.855,
+    "thrust": 0.847,
+    "walk": 0.896
+   },
+   "mean": 0.827,
+   "sheets": 891
+  },
+  "ears": {
+   "anims": {
+    "backslash": 0.983,
+    "climb": 0.955,
+    "combat_idle": 0.985,
+    "emote": 0.979,
+    "halfslash": 0.983,
+    "idle": 0.991,
+    "jump": 0.914,
+    "run": 0.982,
+    "shoot": 0.997,
+    "sit": 0.965,
+    "slash": 0.971,
+    "spellcast": 0.912,
+    "thrust": 0.999,
+    "walk": 0.991
+   },
+   "mean": 0.971,
+   "sheets": 270
+  },
+  "ears_inner": {
+   "anims": {
+    "backslash": 0.785,
+    "combat_idle": 0.887,
+    "emote": 0.789,
+    "halfslash": 0.789,
+    "idle": 0.913,
+    "jump": 0.663,
+    "run": 0.797,
+    "shoot": 0.874,
+    "sit": 0.738,
+    "slash": 0.769,
+    "spellcast": 0.85,
+    "thrust": 0.937,
+    "walk": 0.959
+   },
+   "mean": 0.825,
+   "sheets": 75
+  },
+  "eyebrows": {
+   "anims": {
+    "backslash": 0.998,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.928,
+    "run": 0.889,
+    "shoot": 1.0,
+    "sit": 0.957,
+    "slash": 0.938,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 0.972
+   },
+   "mean": 0.975,
+   "sheets": 50
+  },
+  "facial_eyes": {
+   "anims": {
+    "backslash": 0.959,
+    "climb": 0.842,
+    "combat_idle": 0.948,
+    "emote": 0.937,
+    "halfslash": 0.971,
+    "idle": 0.945,
+    "jump": 0.857,
+    "run": 0.927,
+    "shoot": 0.985,
+    "sit": 0.912,
+    "slash": 0.927,
+    "spellcast": 0.975,
+    "thrust": 0.977,
+    "walk": 0.947
+   },
+   "mean": 0.939,
+   "sheets": 10317
+  },
+  "facial_left": {
+   "anims": {
+    "backslash": 0.923,
+    "combat_idle": 0.985,
+    "emote": 0.966,
+    "halfslash": 0.918,
+    "idle": 1.0,
+    "jump": 0.862,
+    "run": 0.97,
+    "shoot": 0.989,
+    "sit": 0.9,
+    "slash": 0.949,
+    "spellcast": 0.945,
+    "thrust": 0.948,
+    "walk": 1.0
+   },
+   "mean": 0.949,
+   "sheets": 200
+  },
+  "facial_left_trim": {
+   "anims": {
+    "backslash": 0.951,
+    "combat_idle": 1.0,
+    "emote": 0.9,
+    "halfslash": 0.947,
+    "idle": 1.0,
+    "jump": 0.709,
+    "run": 1.0,
+    "shoot": 1.0,
+    "sit": 0.667,
+    "slash": 0.857,
+    "spellcast": 0.858,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.911,
+   "sheets": 800
+  },
+  "facial_mask": {
+   "anims": {
+    "backslash": 0.991,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.981,
+    "run": 1.0,
+    "shoot": 1.0,
+    "sit": 1.0,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 0.984
+   },
+   "mean": 0.996,
+   "sheets": 825
+  },
+  "facial_right": {
+   "anims": {
+    "backslash": 0.979,
+    "combat_idle": 1.0,
+    "emote": 0.972,
+    "halfslash": 0.954,
+    "idle": 1.0,
+    "jump": 0.918,
+    "run": 0.976,
+    "shoot": 1.0,
+    "sit": 0.946,
+    "slash": 0.959,
+    "spellcast": 0.959,
+    "thrust": 0.953,
+    "walk": 1.0
+   },
+   "mean": 0.969,
+   "sheets": 200
+  },
+  "facial_right_trim": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 1.0,
+    "emote": 0.9,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.759,
+    "run": 1.0,
+    "shoot": 1.0,
+    "sit": 0.818,
+    "slash": 0.857,
+    "spellcast": 0.858,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.935,
+   "sheets": 800
+  },
+  "furry_ears": {
+   "anims": {
+    "backslash": 0.96,
+    "climb": 0.988,
+    "combat_idle": 1.0,
+    "emote": 0.953,
+    "halfslash": 0.958,
+    "idle": 0.985,
+    "jump": 0.936,
+    "run": 0.992,
+    "shoot": 1.0,
+    "sit": 0.945,
+    "slash": 0.998,
+    "spellcast": 0.976,
+    "thrust": 1.0,
+    "walk": 0.991
+   },
+   "mean": 0.976,
+   "sheets": 104
+  },
+  "furry_ears_skin": {
+   "anims": {
+    "backslash": 0.891,
+    "combat_idle": 1.0,
+    "emote": 0.914,
+    "halfslash": 0.914,
+    "idle": 0.981,
+    "jump": 0.884,
+    "run": 0.974,
+    "shoot": 0.996,
+    "sit": 0.888,
+    "slash": 0.982,
+    "spellcast": 0.951,
+    "thrust": 0.995,
+    "walk": 0.866
+   },
+   "mean": 0.939,
+   "sheets": 95
+  },
+  "hair": {
+   "anims": {
+    "backslash": 0.961,
+    "climb": 0.97,
+    "combat_idle": 0.973,
+    "emote": 0.968,
+    "halfslash": 0.946,
+    "idle": 0.985,
+    "jump": 0.911,
+    "run": 0.932,
+    "shoot": 0.997,
+    "sit": 0.967,
+    "slash": 0.984,
+    "spellcast": 0.98,
+    "thrust": 0.985,
+    "walk": 0.971
+   },
+   "mean": 0.964,
+   "sheets": 1545
+  },
+  "hairextl": {
+   "anims": {
+    "backslash": 0.638,
+    "combat_idle": 0.899,
+    "emote": 0.702,
+    "halfslash": 0.643,
+    "idle": 0.975,
+    "jump": 0.57,
+    "run": 0.57,
+    "shoot": 1.0,
+    "sit": 0.687,
+    "slash": 0.707,
+    "spellcast": 0.635,
+    "thrust": 0.812,
+    "walk": 0.719
+   },
+   "mean": 0.722,
+   "sheets": 116
+  },
+  "hairextr": {
+   "anims": {
+    "backslash": 0.651,
+    "combat_idle": 0.879,
+    "emote": 0.729,
+    "halfslash": 0.641,
+    "idle": 0.96,
+    "jump": 0.658,
+    "run": 0.582,
+    "shoot": 0.998,
+    "sit": 0.729,
+    "slash": 0.755,
+    "spellcast": 0.66,
+    "thrust": 0.841,
+    "walk": 0.782
+   },
+   "mean": 0.75,
+   "sheets": 118
+  },
+  "hairtie": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.896,
+    "run": 0.984,
+    "shoot": 1.0,
+    "sit": 0.797,
+    "slash": 0.9,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.966,
+   "sheets": 25
+  },
+  "hairtie_rune": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.795,
+    "run": 0.96,
+    "shoot": 1.0,
+    "sit": 0.6,
+    "slash": 0.756,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.929,
+   "sheets": 25
+  },
+  "hat": {
+   "anims": {
+    "backslash": 0.968,
+    "climb": 0.961,
+    "combat_idle": 0.962,
+    "emote": 0.971,
+    "halfslash": 0.957,
+    "idle": 0.98,
+    "jump": 0.942,
+    "run": 0.964,
+    "sit": 0.971,
+    "slash": 0.982,
+    "spellcast": 0.985,
+    "thrust": 0.981,
+    "walk": 0.979
+   },
+   "mean": 0.969,
+   "sheets": 7488
+  },
+  "hat_accessory": {
+   "anims": {
+    "backslash": 0.925,
+    "climb": 1.0,
+    "combat_idle": 0.885,
+    "emote": 0.971,
+    "halfslash": 0.925,
+    "idle": 1.0,
+    "jump": 0.903,
+    "run": 0.781,
+    "sit": 0.991,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.951,
+   "sheets": 1224
+  },
+  "hat_buckle": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 0.714,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.846,
+    "run": 1.0,
+    "sit": 0.895,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.955,
+   "sheets": 96
+  },
+  "hat_overlay": {
+   "anims": {
+    "backslash": 0.899,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 0.926,
+    "idle": 1.0,
+    "jump": 0.806,
+    "run": 1.0,
+    "sit": 1.0,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.969,
+   "sheets": 864
+  },
+  "hat_trim": {
+   "anims": {
+    "backslash": 0.965,
+    "climb": 0.967,
+    "combat_idle": 0.927,
+    "emote": 0.981,
+    "halfslash": 0.944,
+    "idle": 0.999,
+    "jump": 0.848,
+    "run": 0.988,
+    "sit": 0.976,
+    "slash": 0.998,
+    "spellcast": 1.0,
+    "thrust": 0.998,
+    "walk": 0.999
+   },
+   "mean": 0.968,
+   "sheets": 4895
+  },
+  "headcover": {
+   "anims": {
+    "backslash": 0.971,
+    "climb": 0.84,
+    "combat_idle": 0.973,
+    "emote": 0.988,
+    "halfslash": 0.977,
+    "idle": 1.0,
+    "jump": 0.901,
+    "run": 0.976,
+    "shoot": 0.987,
+    "sit": 0.929,
+    "slash": 0.964,
+    "spellcast": 0.985,
+    "thrust": 0.981,
+    "walk": 0.997
+   },
+   "mean": 0.965,
+   "sheets": 51
+  },
+  "headcover_rune": {
+   "anims": {
+    "backslash": 0.975,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 0.947,
+    "idle": 1.0,
+    "jump": 0.699,
+    "run": 0.96,
+    "shoot": 0.95,
+    "sit": 0.643,
+    "slash": 0.783,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.919,
+   "sheets": 25
+  },
+  "horns": {
+   "anims": {
+    "backslash": 0.988,
+    "climb": 1.0,
+    "combat_idle": 0.95,
+    "emote": 0.981,
+    "halfslash": 0.997,
+    "idle": 1.0,
+    "jump": 0.976,
+    "run": 1.0,
+    "shoot": 1.0,
+    "sit": 0.995,
+    "slash": 0.947,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.987,
+   "sheets": 79
+  },
+  "mustache": {
+   "anims": {
+    "backslash": 0.935,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 0.989,
+    "idle": 1.0,
+    "jump": 0.979,
+    "run": 0.999,
+    "sit": 0.87,
+    "slash": 0.877,
+    "spellcast": 1.0,
+    "thrust": 0.977,
+    "walk": 1.0
+   },
+   "mean": 0.969,
+   "sheets": 96
+  },
+  "nose": {
+   "anims": {
+    "backslash": 0.99,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.992,
+    "run": 0.994,
+    "sit": 0.973,
+    "slash": 1.0,
+    "spellcast": 0.949,
+    "thrust": 0.953,
+    "walk": 1.0
+   },
+   "mean": 0.988,
+   "sheets": 60
+  },
+  "ponytail": {
+   "anims": {
+    "backslash": 0.786,
+    "climb": 0.775,
+    "combat_idle": 0.96,
+    "emote": 0.84,
+    "halfslash": 0.75,
+    "idle": 1.0,
+    "jump": 0.712,
+    "run": 0.298,
+    "sit": 1.0,
+    "slash": 0.9,
+    "spellcast": 0.765,
+    "thrust": 0.806,
+    "walk": 0.881
+   },
+   "mean": 0.807,
+   "sheets": 25
+  },
+  "visor": {
+   "anims": {
+    "backslash": 0.979,
+    "climb": 1.0,
+    "combat_idle": 0.993,
+    "emote": 0.974,
+    "halfslash": 0.986,
+    "idle": 1.0,
+    "jump": 0.955,
+    "run": 0.984,
+    "sit": 0.991,
+    "slash": 1.0,
+    "spellcast": 0.997,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.989,
+   "sheets": 101
+  },
+  "wound_eye_left": {
+   "anims": {
+    "backslash": 0.906,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.956,
+    "run": 1.0,
+    "sit": 1.0,
+    "slash": 1.0,
+    "spellcast": 1.0,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.989,
+   "sheets": 12
+  },
+  "wound_eye_right": {
+   "anims": {
+    "backslash": 1.0,
+    "combat_idle": 1.0,
+    "emote": 1.0,
+    "halfslash": 1.0,
+    "idle": 1.0,
+    "jump": 0.956,
+    "run": 1.0,
+    "sit": 1.0,
+    "slash": 1.0,
+    "spellcast": 0.781,
+    "thrust": 1.0,
+    "walk": 1.0
+   },
+   "mean": 0.978,
+   "sheets": 12
+  }
+ }
+}

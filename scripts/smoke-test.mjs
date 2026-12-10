@@ -6,6 +6,7 @@ import { loadAll } from "./lib.mjs";
 import * as V from "../app/vocab.js";
 import { taskList, taskVars, buildTaskRequest } from "../app/llm-tasks.js";
 import { keyColors } from "../app/model.js";
+import { designGaps } from "../app/llm-design.js";
 import { describe, buildPrompts, characterJSON, characterCard, credits, describeItem } from "../app/generator.js";
 
 const { cat, ix, content } = loadAll();
@@ -83,6 +84,13 @@ for (const [id, p] of Object.entries(V.CHARACTER_PRESETS)) {
     if (slot in (p.state.slots || {}) && !it.bodyTypes.includes(ps.bodyType)) fail(`character-presets → ${id}: ${it.name} is not drawn for the ${ps.bodyType} body type`);
   }
   for (const ch of Object.keys(p.state.colors || {})) if (!channels.has(ch)) fail(`character-presets → ${id}: colour "${ch}" matches no recolour channel (variant-coloured items take "variant" in slots instead)`);
+}
+// design gap check (llm-design.js): finds what a concept asks for but the answer leaves out, ignores negations
+{
+  const ans = { features: ["pink dress"], core: { clothes: { item: "None", color: "pink" } }, extras: [{ slot: "hat", item: "Tiara" }] };
+  const g = designGaps("a princess with a tiara and a pink dress, without a shield", ans).map((x) => x.slot);
+  if (!g.includes("dress")) fail("designGaps: missing dress not found");
+  if (g.includes("hat") || g.includes("shield")) fail(`designGaps: false positives ${g.join(", ")}`);
 }
 const base = defaultState(ix);
 for (const [tid, t] of Object.entries(V.TRAITS)) for (const oid of Object.keys(t.options)) {

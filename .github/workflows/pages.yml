@@ -35,7 +35,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html favicon.ico site.webmanifest app assets brand content data schema workflows _site/
+          cp -r index.html favicon.ico site.webmanifest app assets generated brand content data schema workflows _site/
           touch _site/.nojekyll
 
       - uses: actions/configure-pages@v5

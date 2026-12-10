@@ -616,7 +616,7 @@ function loop(t = 0) {
   if (!needsFrame || rendering) return;
   needsFrame = false; rendering = true;
   renderFrame(ix, state, ctx(), { anim: state.scene.animation, dir: state.scene.direction, frame: ui.frame })
-    .then((r) => { $("#hud-layers").textContent = `${r.layers} layers${r.missing ? ` · ${r.missing} missing` : ""} · frame ${(ui.frame % r.frames) + 1}/${r.frames}`; })
+    .then((r) => { $("#hud-layers").textContent = `${r.layers} layers${r.derived ? ` · ${r.derived} derived` : ""}${r.missing ? ` · ${r.missing} missing` : ""} · frame ${(ui.frame % r.frames) + 1}/${r.frames}`; })
     .catch((e) => console.error(e))
     .finally(() => { rendering = false; });
 }

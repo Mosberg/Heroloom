@@ -1,0 +1,343 @@
+{
+ "$comment": "Written by scripts/derive_sprites.py. Sheets derived from the same item's other animations (see that script); credits and licences are the original item's.",
+ "count": 39,
+ "sheets": {
+  "beards/beard/winter/female/climb.png": {
+   "item": "hair/beards/beards_winter",
+   "from": [
+    "walk"
+   ],
+   "exact": 6
+  },
+  "beards/beard/winter/male/climb.png": {
+   "item": "hair/beards/beards_winter",
+   "from": [
+    "walk"
+   ],
+   "exact": 6
+  },
+  "hair/extensions/bangs/xlong_braidl/adult/bg/idle.png": {
+   "item": "hair/extensions/bangs/hairext_xlong_braidl",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "hair/extensions/bangs/xlong_braidl/child/bg/idle.png": {
+   "item": "hair/extensions/bangs/hairext_xlong_braidl",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "hair/extensions/bangs/xlong_braidr/adult/bg/idle.png": {
+   "item": "hair/extensions/bangs/hairext_xlong_braidr",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "hair/extensions/bangs/xlong_braidr/child/bg/idle.png": {
+   "item": "hair/extensions/bangs/hairext_xlong_braidr",
+   "from": [
+    "walk"
+   ],
+   "exact": 8
+  },
+  "hair/xlong/adult/bg/climb.png": {
+   "item": "hair/xlong/hair_xlong",
+   "from": [
+    "walk"
+   ],
+   "exact": 6
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/black.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/blue.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/bluegray.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/brass.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/bronze.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/brown.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/ceramic.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/charcoal.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/copper.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/forest.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/gold.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/gray.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/green.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/iron.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/lavender.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/leather.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/maroon.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/navy.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/orange.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/pink.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/purple.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/red.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/rose.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/silver.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/sky.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/slate.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/steel.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/tan.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/teal.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/walnut.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/white.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  },
+  "hat/magic/celestial_moon/trim/adult/spellcast/yellow.png": {
+   "item": "headwear/hats/magic/hat_magic_celestial_moon_trim",
+   "from": [
+    "backslash",
+    "walk"
+   ],
+   "exact": 16,
+   "approx": 12
+  }
+ }
+}

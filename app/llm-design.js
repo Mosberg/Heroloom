@@ -14,6 +14,9 @@ export const EXTRA_SLOTS = [
   "weapon", "shield", "backpack", "quiver", "wings", "tail", "prosthesis_hand", "prosthesis_leg",
 ];
 export const DESIGN_SLOTS = [...CORE_SLOTS, ...EXTRA_SLOTS];
+/** core slots the concept may leave empty ("shirtless", "bare-chested") */
+const OPTIONAL_CORE = new Set(["clothes"]);
+const NONE = "None";
 const NO_COLOR = new Set(["head", "expression", "ears", "horns", "eyebrows"]);
 const uniq = (a) => [...new Set(a)];
 
@@ -39,9 +42,10 @@ export function designSchema(ix) {
   const core = {};
   for (const s of CORE_SLOTS) {
     if (!ix.bySlot[s]?.length) continue;
+    const opts = [...labels(ix, s), ...(OPTIONAL_CORE.has(s) ? [NONE] : [])];
     core[s] = NO_COLOR.has(s)
-      ? { type: "string", enum: labels(ix, s) }
-      : { type: "object", properties: { item: { type: "string", enum: labels(ix, s) }, color: { type: "string", enum: colorEnum(P, s) } }, required: ["item", "color"], additionalProperties: false };
+      ? { type: "string", enum: opts }
+      : { type: "object", properties: { item: { type: "string", enum: opts }, color: { type: "string", enum: colorEnum(P, s) } }, required: ["item", "color"], additionalProperties: false };
   }
   const extra = EXTRA_SLOTS.filter((s) => ix.bySlot[s]?.length).map((s) => ({
     type: "object",
@@ -56,6 +60,8 @@ export function designSchema(ix) {
   return {
     type: "object",
     properties: {
+      // written first, so every pick below is conditioned on the model's own checklist of what the concept asked for
+      features: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 10 },
       name: { type: "string" }, role: { type: "string" }, personality: { type: "string" },
       bodyType: { type: "string", enum: ix.cat.bodyTypes },
       skin: { type: "string", enum: P.skin },
@@ -63,7 +69,7 @@ export function designSchema(ix) {
       core: { type: "object", properties: core, required: Object.keys(core), additionalProperties: false },
       extras: { type: "array", items: { anyOf: extra }, maxItems: 12 },
     },
-    required: ["name", "role", "personality", "bodyType", "skin", "eyes", "core", "extras"],
+    required: ["features", "name", "role", "personality", "bodyType", "skin", "eyes", "core", "extras"],
     additionalProperties: false,
   };
 }
@@ -82,7 +88,7 @@ function bodyTypeLimits(ix) {
 
 export function designCatalogText(ix) {
   const P = palettes(ix.cat);
-  const line = (s) => `${s}: ${labels(ix, s).join("|")}`;
+  const line = (s) => `${s}: ${[...labels(ix, s), ...(OPTIONAL_CORE.has(s) ? [NONE] : [])].join("|")}`;
   const limits = bodyTypeLimits(ix);
   return `CORE SLOTS (all required):\n${CORE_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}\n\nOPTIONAL EXTRA SLOTS (add only what fits):\n${EXTRA_SLOTS.filter((s) => ix.bySlot[s]).map(line).join("\n")}${limits ? `\n\nBODY-TYPE LIMITS (these are not drawn on other body types; pick something else for them)\n${limits}` : ""}\n\nCOLOURS\nskin: ${P.skin.join("|")}\neyes: ${P.eyes.join("|")}\nhair/beard/mustache: ${P.hair.join("|")}\nclothing & gear (cloth|metal|wood): ${P.fabric.join("|")}`;
 }
@@ -117,6 +123,7 @@ export function applyDesign(ix, state, d) {
   if (d.skin) { const k = keyFor({ material: "body", palettes: ["ulpc", "lpcr"] }, d.skin); if (k) state.colors.body = k; }
   if (d.eyes) { const k = keyFor({ material: "eye", palettes: ["ulpc"] }, d.eyes); if (k) state.colors.eyes = k; }
 
+  const prevClothes = state.slots.clothes;
   // a design replaces the outfit: clear all designable slots first
   for (const s of DESIGN_SLOTS) if (s !== "head" && !state.locks?.[s]) delete state.slots[s];
   const picks = [];
@@ -126,6 +133,7 @@ export function applyDesign(ix, state, d) {
 
   for (const { slot, item: label, color } of picks) {
     if (!DESIGN_SLOTS.includes(slot) || state.locks?.[slot]) continue;
+    if (label === NONE) { applied.push(`${SLOTS[slot]?.label || slot}: none`); continue; }
     const cands = (ix.bySlot[slot] || []).filter((i) => labelFor(i) === label || i.name === label);
     const tags = providedTags(ix, state);
     const it = cands.find((i) => availability(ix, state, i, tags).ok) || cands[0];
@@ -138,5 +146,67 @@ export function applyDesign(ix, state, d) {
     }
     applied.push(`${SLOTS[slot]?.label || slot}: ${label}${color ? ` (${color})` : ""}`);
   }
+  // "None" is for shirtless concepts; small models also use it under a skirt ("pink dress" → no top + Belle skirt).
+  // Keep the torso bare only when the checklist asks for it or something else covers it.
+  const noTop = Object.entries(d.core || {}).some(([k, v]) => k === "clothes" && (v === NONE || v?.item === NONE));
+  const bare = /shirtless|bare[- ]?chest|topless|no shirt|naked torso/i.test((d.features || []).join(" "));
+  const covered = ["dress", "armour", "jacket", "vest", "chainmail"].some((s) => state.slots[s]);
+  if (noTop && !bare && !covered && prevClothes && !state.locks?.clothes) {
+    state.slots.clothes = prevClothes;
+    const it = ix.byId.get(prevClothes.id), ch = it?.recolors[0], color = d.core?.clothes?.color;
+    if (ch && color) { const k = keyFor(ch, color); if (k) state.colors[ch.type_name] = k; }
+    applied.push(`${SLOTS.clothes?.label || "clothes"}: kept (the concept does not ask for a bare torso)`);
+  }
   return { applied, skipped };
+}
+
+// ------------------------------------------------------------------ gap check + one repair round
+/** concept/feature words → the slot(s) that must be filled for them ([words regex, slots that satisfy it, label]) */
+const FEATURE_SLOTS = [
+  [/\b(dress|gown|kimono)\b/, ["dress"], "dress"],
+  [/\b(plate|armou?r|cuirass|breastplate)\b/, ["armour", "chainmail"], "body armour"],
+  [/\bchainmail|mail shirt\b/, ["chainmail", "armour"], "chainmail"],
+  [/\bshield\b/, ["shield"], "shield"],
+  [/\bwing(s|ed)?\b/, ["wings"], "wings"],
+  [/\bhorn(s|ed)?\b(?! helm)/, ["horns", "hat"], "horns"],
+  [/\btail(ed)?\b/, ["tail"], "tail"],
+  [/\beye ?patch\b/, ["facial_eyes"], "eyepatch"],
+  [/\bmask(ed)?\b/, ["facial_mask"], "mask"],
+  [/\b(cape|cloak)\b/, ["cape", "jacket"], "cape or cloak"],
+  [/\b(hat|hood(ed)?|helm|helmet|crown|tiara|cap|headdress)\b/, ["hat", "bandana"], "headwear"],
+  [/\bbeard(ed)?\b/, ["beard"], "beard"],
+  [/\b(mustache|moustache)\b/, ["mustache"], "mustache"],
+  [/\b(elf|elven|elvish)\b/, ["ears"], "elven ears"],
+  [/\bpeg ?leg\b/, ["prosthesis_leg"], "peg leg"],
+  [/\bhook(ed)? hand|\bhook\b/, ["prosthesis_hand"], "hook hand"],
+  [/\b(backpack|rucksack)\b/, ["backpack"], "backpack"],
+  [/\bquiver\b/, ["quiver"], "quiver"],
+  [/\b(gloves?|gauntlets?)\b/, ["gloves"], "gloves"],
+  [/\b(necklace|amulet|pendant)\b/, ["necklace", "neck"], "necklace"],
+  [/\bbelt\b/, ["belt"], "belt"],
+  [/\b(sword|axe|bow|spear|staff|dagger|knife|mace|hammer|wand|katana|trident|scythe|whip|halberd|flail|club|cutlass|rapier|saber|sabre|scimitar|hoe|pickaxe|crossbow|slingshot|boomerang|pitchfork|lance|glaive)\b/, ["weapon"], "weapon"],
+];
+/** what the concept (and the model's own checklist) asks for that the design leaves empty */
+export function designGaps(concept, d) {
+  if (!d || typeof d !== "object") return [];
+  const filled = new Set();
+  for (const [slot, v] of Object.entries(d.core || {})) if (v && v !== NONE && v.item !== NONE) filled.add(slot);
+  for (const e of d.extras || []) if (e?.slot) filled.add(e.slot);
+  const text = `${concept} . ${(d.features || []).join(" . ")}`.toLowerCase();
+  const gaps = [];
+  for (const [re, slots, label] of FEATURE_SLOTS) {
+    const m = text.match(re);
+    if (!m || slots.some((s) => filled.has(s))) continue;
+    const before = text.slice(Math.max(0, m.index - 12), m.index);
+    if (/\b(no|without|lost|missing)\s+(\w+\s)?$/.test(before)) continue; // "no shield", "without a hat"
+    gaps.push({ label, slot: slots[0], word: m[0] });
+  }
+  return gaps;
+}
+/** follow-up turn asking the model to fix exactly the gaps found */
+export function designRepairMessages(messages, answer, gaps) {
+  return [...messages, { role: "assistant", content: answer }, {
+    role: "user",
+    content: `Your design is missing: ${gaps.map((g) => `${g.label} (the concept says "${g.word}"; add it to "${g.slot}")`).join("; ")}. Return the complete corrected JSON with every feature present. Keep everything else that already fits.`,
+  }];
 }

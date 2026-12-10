@@ -47,6 +47,8 @@
     "new": "node scripts/new.mjs",
     "test:live": "node scripts/live-test.mjs",
     "test:ui": "node scripts/ui-test.mjs",
-    "brand": "python brand/make_brand.py"
+    "brand": "python brand/make_brand.py",
+    "lm:setup": "node scripts/lm-setup.mjs",
+    "sprites": "python scripts/derive_sprites.py"
   }
 }

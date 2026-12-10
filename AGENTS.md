@@ -28,6 +28,8 @@ into character descriptions, Stable Diffusion prompts, LM Studio tasks and Comfy
 | `serve.mjs` | Static server, same-origin proxy to LM Studio and ComfyUI, live content compile |
 | `prompts/agents/*.md` | Step-by-step recipes for common agent tasks (below) |
 | `brand/` | Logo, icons, banner, social preview. Regenerate with `npm run brand` (Python + Pillow, `brand/make_brand.py`) |
+| `generated/` | Sprite sheets derived by `scripts/derive_sprites.py` (`npm run sprites`), with `manifest.json` and `quality.json`. Regenerate, don't hand-edit |
+| `scripts/lm-setup.mjs` | Writes tuned LM Studio load settings for a model (`npm run lm:setup`) |
 | `scripts/fixtures/` | Pose and reference images used by `npm run validate:run` for `%POSE_IMAGE%` / `%REF_IMAGE%` |
 
 ## Commands

@@ -4,6 +4,19 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Local LLM (Qwen3.5 9B on 8 GB)
+- Default model `qwen3.5-9b-uncensored-hauhaucs-aggressive` with Qwen's non-thinking sampling (0.7 / top-p 0.8 / top-k 20).
+- `npm run lm:setup`: 8192 context, full GPU offload, flash attention, q8_0 KV cache as the model's LM Studio defaults
+  (~49 tok/s instead of ~8 tok/s when the default 16k context spilled into shared memory).
+- GPU sharing (ComfyUI tab, auto on ≤ 10 GB): LM Studio is unloaded before renders and ComfyUI freed before LM tasks.
+- Design from concept: a `features` checklist comes first in the schema, clothes may be "None" for shirtless
+  concepts (guarded against misuse), and missed features (dress, wings, shield, weapon…) trigger one repair round.
+  Feature recall on 15 test concepts: 4B 84 % → 98–100 %, 9B 95 % → 98–100 %.
+
+### Sprites
+- `npm run sprites` derives missing animation sheets for head-attached items into `generated/` by following the head's
+  per-frame offset, gated by measured accuracy against the real art. The preview falls back to them.
+
 ### Prompts and renders
 - Palette colours that read as places or objects in a prompt now get unambiguous names (`content/color-words/prompt-clarity.json`):
   "forest shirt" used to pull a forest background into SDXL renders. Hair blondes read as "ash / sandy / strawberry blonde".

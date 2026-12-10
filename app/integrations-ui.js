@@ -4,10 +4,10 @@ import { $, h, toast, copy, download, slug, field, sel, txt, area, chk, seg, fil
 import * as V from "./vocab.js";
 import {
   lmModels, lmChat, extractJSON, stripThink,
-  SAMPLER_MAP, PLACEHOLDERS, IMAGE_SLOTS, comfyDiscover, comfyQueue, comfyHistory, comfyInterrupt, comfyFree, comfyUpload, comfyImage,
+  SAMPLER_MAP, PLACEHOLDERS, IMAGE_SLOTS, comfyDiscover, comfyQueue, comfyHistory, comfyInterrupt, comfyFree, comfyUpload, lmUnload, gpuShareOn, comfyImage,
   comfySocketURL, buildWorkflow, fillWorkflow, nodeKeys, applyOverrides, inputSpec, isLink,
 } from "./integrations.js";
-import { applyDesign } from "./llm-design.js";
+import { applyDesign, designGaps, designRepairMessages } from "./llm-design.js";
 import { taskList, taskVars, buildTaskRequest, joinResult, DEFAULT_SYSTEM } from "./llm-tasks.js";
 import { renderFrame } from "./preview.js";
 
@@ -222,6 +222,7 @@ async function runTask(id) {
   ui.ai = { task: id, text: "", data: null, error: "", input };
   C.rerenderPane("lmstudio"); C.showOutput("ai");
   try {
+    if (gpuShareOn(st.comfy, ui.comfyInfo)) await comfyFree(st.comfy).catch(() => {}); // shared GPU: give LM Studio the VRAM
     const text = await lmChat(cfg, {
       messages: req.messages, schema: req.schema, signal: ui.lmAbort.signal,
       onToken: (full) => { ui.ai.text = full; ui.ai.thinking = 0; renderAIStream(); },
@@ -231,6 +232,15 @@ async function runTask(id) {
     if (req.schema) {
       ui.ai.data = tidyStrings(extractJSON(text));
       if (!ui.ai.data) ui.ai.error = "The model did not return valid JSON. Raw output shown.";
+    }
+    // design: one repair round when the concept asks for something the answer left out (a dress, wings, a shield…)
+    const gaps = t.apply === "design" && ui.ai.data ? designGaps(input, ui.ai.data) : [];
+    if (gaps.length) {
+      ui.ai.repair = gaps.map((g) => g.label);
+      toast(`Adding what the model missed: ${ui.ai.repair.join(", ")}…`);
+      const fixed = await lmChat(cfg, { messages: designRepairMessages(req.messages, text, gaps), schema: req.schema, signal: ui.lmAbort.signal, onToken: (full) => { ui.ai.text = full; renderAIStream(); } });
+      const d2 = tidyStrings(extractJSON(fixed));
+      if (d2) { ui.ai.data = d2; ui.ai.text = stripThink(fixed); }
     }
     applyTaskResult(t, ui.ai, vars);
   } catch (e) {
@@ -331,7 +341,8 @@ export function renderComfyPane(p) {
     h("p", { class: "hint", style: { margin: "0 0 10px" }, text: "Start ComfyUI normally (default port 8188). The local proxy handles CORS and the WebSocket origin check, so no extra launch flags are needed." }),
     h("div", { class: "row" }, field("Server URL", txt(K.url, (v) => C.updateText((s) => { s.comfy.url = v.trim(); }))),
       field("Status", h("div", { style: { display: "flex", gap: "6px", alignItems: "center" } }, h("button", { class: "small", onclick: refreshComfy }, I ? "Refresh" : "Connect"), h("span", { class: `status ${ui.comfyStatus.startsWith("✓") ? "ok" : ui.comfyStatus ? "bad" : ""}`, text: ui.comfyStatus })))),
-    h("div", { class: "checks" }, chk("Use local proxy", K.proxy, set("proxy", false), "Off = connect directly (start ComfyUI with --enable-cors-header)")),
+    h("div", { class: "checks" }, chk("Use local proxy", K.proxy, set("proxy", false), "Off = connect directly (start ComfyUI with --enable-cors-header)"),
+      chk(`Share the GPU with LM Studio${K.gpuShare === "auto" ? ` (auto: ${gpuShareOn(K, I) ? "on" : "off"})` : ""}`, gpuShareOn(K, I), set("gpuShare", false), "Unload LM Studio's model before a render and free ComfyUI's models before an LM task. Needed on GPUs up to ~10 GB, where both cannot stay in VRAM; on by default there.")),
     presetsSection(),
 
     h("h3", { class: "section-title", text: "Workflow" }),
@@ -675,6 +686,7 @@ async function generate() {
     const { workflow, note } = assemble(p, initName);
     ui.lastWorkflow = workflow;
     ensureSocket();
+    if (gpuShareOn(st.comfy, ui.comfyInfo)) { const n = await lmUnload(st.lm).catch(() => 0); if (n) toast("Unloaded LM Studio to free VRAM for the render (it reloads on the next task)"); }
     const r = await comfyQueue(st.comfy, workflow, ui.clientId);
     if (r.node_errors && Object.keys(r.node_errors).length) throw new Error(nodeErrors(r.node_errors));
     const job = { id: r.prompt_id, seed: p.seed, positive: p.positive, workflow, started: Date.now(), seen: new Set(), done: false };

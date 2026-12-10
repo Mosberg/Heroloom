@@ -6,13 +6,18 @@ const imageCache = new Map(); // url -> Promise<HTMLImageElement|null>
 const recolorCache = new Map(); // url|mapping -> HTMLCanvasElement
 let taintWarned = false;
 
+const fetchImage = (url) => new Promise((resolve) => {
+  const img = new Image();
+  img.onload = () => resolve(img);
+  img.onerror = () => resolve(null);
+  img.src = url;
+});
+/** assets/ first; sheets the LPC art lacks may exist in generated/ (scripts/derive_sprites.py). Marked .derived. */
 function loadImage(url) {
   if (!imageCache.has(url)) {
-    imageCache.set(url, new Promise((resolve) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = () => resolve(null);
-      img.src = url;
+    imageCache.set(url, fetchImage(url).then((img) => {
+      if (img || !url.startsWith("assets/spritesheets/")) return img;
+      return fetchImage(url.replace(/^assets\//, "generated/")).then((g) => { if (g) g.derived = true; return g; });
     }));
   }
   return imageCache.get(url);
@@ -104,10 +109,11 @@ export async function renderFrame(ix, state, ctx, { anim, dir, frame, scale = 4 
   const o = off.getContext("2d");
   const row = A.num === 4 ? cat.directions.indexOf(dir) : 0;
   const col = A.cycle[frame % A.cycle.length];
-  let missing = 0;
+  let missing = 0, derived = 0;
   plan.forEach((p, i) => {
     let img = imgs[i];
     if (!img) { missing++; return; }
+    if (img.derived) derived++;
     if (p.mappings.length) img = recolor(img, p.mappings, p.url + JSON.stringify(p.mappings));
     o.drawImage(img, col * F, row * F, F, F, 0, 0, F, F);
   });
@@ -116,5 +122,5 @@ export async function renderFrame(ix, state, ctx, { anim, dir, frame, scale = 4 
   ctx.imageSmoothingEnabled = false;
   const s = Math.min(Math.floor(c.width / F), Math.floor(c.height / F)) || scale;
   ctx.drawImage(off, (c.width - F * s) / 2, (c.height - F * s) / 2, F * s, F * s);
-  return { layers: plan.length, missing, frames: A.cycle.length };
+  return { layers: plan.length, missing, derived, frames: A.cycle.length };
 }
