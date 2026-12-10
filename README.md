@@ -3,7 +3,8 @@
 <p align="center">
   <b>Heroloom</b> builds characters from every LPC sprite asset and weaves them into detailed visual descriptions,
   Stable Diffusion prompts, local-LLM writing and ComfyUI renders.<br>
-  by <a href="https://github.com/Mosberg">Mosberg</a> · MIT · zero dependencies
+  by <a href="https://github.com/Mosberg">Mosberg</a> · MIT · zero dependencies<br>
+  <a href="https://mosberg.github.io/Heroloom/"><b>▶ Try it live on GitHub Pages</b></a>
 </p>
 
 <p align="center">

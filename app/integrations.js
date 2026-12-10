@@ -27,9 +27,12 @@ async function req(service, cfg, path, { method = "GET", body, headers = {}, sig
   return data;
 }
 
+// serve.mjs' proxy only exists when the app runs locally; on a static host (GitHub Pages) connect directly.
+const LOCAL_PROXY = typeof location === "undefined" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
 // ================================================================== LM Studio
 export const LM_DEFAULTS = {
-  url: "http://localhost:1234", proxy: true, model: "qwen3.5-4b-uncensored-hauhaucs-aggressive", temperature: 0.8, maxTokens: 2000, system: "", structured: true, reasoning: "none",
+  url: "http://localhost:1234", proxy: LOCAL_PROXY, model: "qwen3.5-4b-uncensored-hauhaucs-aggressive", temperature: 0.8, maxTokens: 2000, system: "", structured: true, reasoning: "none",
 };
 
 export const LM_SYSTEM = "You are an expert character artist and prompt engineer. You receive a structured JSON sheet describing a character built from layered 2D fantasy sprite parts, plus the art direction. Treat every listed item, colour, species and body trait as ground truth: never drop, contradict or replace them, and never add clothing, gear or features that are not listed (you may describe texture, material, wear, fit, lighting and posture). Never sexualize characters, and never describe a child or teen in a mature way.";
@@ -94,7 +97,7 @@ export async function lmChat(cfg, { messages, schema, signal, onToken = () => {}
 
 // ================================================================== ComfyUI
 export const COMFY_DEFAULTS = {
-  url: "http://127.0.0.1:8188", proxy: true, loader: "checkpoint", ckpt: "", unet: "", clip1: "", clip2: "", clipType: "flux", vae: "",
+  url: "http://127.0.0.1:8188", proxy: LOCAL_PROXY, loader: "checkpoint", ckpt: "", unet: "", clip1: "", clip2: "", clipType: "flux", vae: "",
   clip: "", clipSingleType: "lumina2", shift: 3, overrideSampling: false, workflowFile: "", nodeOverrides: {}, images: {},
   weightDtype: "default", loras: [], sampler: "", scheduler: "", clipSkip: 1, batch: 1, mode: "txt2img", denoise: 0.65,
   hires: false, hiresScale: 1.5, hiresDenoise: 0.45, prefix: "Heroloom", save: true, workflow: "builtin", customWorkflow: "", initBg: "#808080", initScale: 0.85,
