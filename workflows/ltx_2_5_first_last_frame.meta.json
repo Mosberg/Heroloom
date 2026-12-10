@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "LTX-2.5 · first + last frame → video",
+  "description": "Moves from a start frame (%REF_IMAGE%) to an end frame (%END_IMAGE%), e.g. two poses of the same character. Use two images of the same character and style: unrelated frames make LTX cut between them. LTX-2.5 22B distilled (GGUF Q4_K_M) with synchronized audio, one guided full-size stage of 8 steps (as ComfyUI's own first + last frame template). On 8 GB VRAM + 32 GB RAM the weights stream from RAM: keep LM Studio unloaded (GPU sharing on) and expect several minutes per clip. Length and frame rate are the 'Duration' / 'Frame rate' nodes (Node settings).",
+  "mode": "txt2img",
+  "tags": [
+    "video",
+    "audio",
+    "ltx",
+    "keyframes"
+  ],
+  "recommended": {
+    "width": 512,
+    "height": 768
+  },
+  "order": 420,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Start frame",
+      "hint": "First frame of the clip."
+    },
+    "END_IMAGE": {
+      "label": "End frame",
+      "hint": "Last frame of the clip."
+    }
+  },
+  "family": "ltx",
+  "output": "video",
+  "requires": {
+    "diffusion_models": [
+      "LTX-2.5-Distilled-Q4_K_M.gguf"
+    ],
+    "text_encoders": [
+      "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"
+    ],
+    "vae": [
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

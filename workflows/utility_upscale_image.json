@@ -1,0 +1,63 @@
+{
+  "1": {
+    "inputs": {
+      "image": "%REF_IMAGE%"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Image (%REF_IMAGE%)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "model_name": "4x-AnimeSharp.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "4x-AnimeSharp"
+    }
+  },
+  "3": {
+    "inputs": {
+      "upscale_model": [
+        "2",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Upscale \u00d74 (model)"
+    }
+  },
+  "4": {
+    "inputs": {
+      "image": [
+        "3",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "scale_by": 0.5
+    },
+    "class_type": "ImageScaleBy",
+    "_meta": {
+      "title": "Down to \u00d72 (sharper than a plain \u00d72)"
+    }
+  },
+  "5": {
+    "inputs": {
+      "filename_prefix": "%PREFIX%_x2",
+      "images": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

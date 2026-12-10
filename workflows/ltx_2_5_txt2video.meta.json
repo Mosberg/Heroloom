@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "LTX-2.5 · text → video (+ audio)",
+  "description": "The character description becomes a 4-second clip with sound. LTX-2.5 22B distilled (GGUF Q4_K_M) with synchronized audio, two stages: 8 steps at half size, ×2 latent upscale, 3 refine steps. On 8 GB VRAM + 32 GB RAM the weights stream from RAM: keep LM Studio unloaded (GPU sharing on) and expect several minutes per clip. Length and frame rate are the 'Duration' / 'Frame rate' nodes (Node settings).",
+  "mode": "txt2img",
+  "tags": [
+    "video",
+    "audio",
+    "ltx"
+  ],
+  "recommended": {
+    "width": 512,
+    "height": 768
+  },
+  "order": 400,
+  "family": "ltx",
+  "output": "video",
+  "requires": {
+    "diffusion_models": [
+      "LTX-2.5-Distilled-Q4_K_M.gguf"
+    ],
+    "text_encoders": [
+      "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors"
+    ],
+    "vae": [
+      "ltx-2.5-video-vae-bf16.safetensors",
+      "ltx-2.5-audio-vae-bf16.safetensors"
+    ],
+    "latent_upscale_models": [
+      "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

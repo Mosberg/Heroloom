@@ -29,6 +29,14 @@
       ],
       "description": "img2img workflows get the sprite preview uploaded as %INIT_IMAGE%."
     },
+    "output": {
+      "type": "string",
+      "enum": [
+        "image",
+        "video"
+      ],
+      "description": "What the workflow saves (default image). Video workflows play in the Renders gallery."
+    },
     "tags": {
       "type": "array",
       "items": {
@@ -64,7 +72,7 @@
     },
     "requires": {
       "type": "object",
-      "description": "Model files the workflow needs, per folder (checkpoints, unet, clip, vae, loras, upscale_models).",
+      "description": "Model files the workflow needs, per folder (checkpoints, diffusion_models, text_encoders, vae, loras, upscale_models, latent_upscale_models, …).",
       "additionalProperties": {
         "type": "array",
         "items": {
@@ -78,7 +86,7 @@
     },
     "images": {
       "type": "object",
-      "description": "Labels/hints for reference-image placeholders the workflow uses (POSE_IMAGE, REF_IMAGE).",
+      "description": "Labels/hints for reference-image placeholders the workflow uses (POSE_IMAGE, REF_IMAGE, END_IMAGE).",
       "additionalProperties": {
         "type": "object",
         "properties": {

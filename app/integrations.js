@@ -134,7 +134,8 @@ export async function comfyDiscover(cfg) {
   const stats = await req("comfy", cfg, "/system_stats").catch(() => null);
   return {
     checkpoints: inp("CheckpointLoaderSimple", "ckpt_name"),
-    unets: inp("UNETLoader", "unet_name"),
+    unets: [...inp("UNETLoader", "unet_name"), ...inp("UnetLoaderGGUF", "unet_name")],
+    latentUpscalers: inp("LatentUpscaleModelLoader", "model_name"),
     clips: inp("DualCLIPLoader", "clip_name1"),
     singleClips: inp("CLIPLoader", "clip_name"),
     singleClipTypes: inp("CLIPLoader", "type"),
@@ -258,13 +259,14 @@ export function buildWorkflow(c, p) {
   return wf;
 }
 
-export const PLACEHOLDERS = ["POSITIVE", "NEGATIVE", "SEED", "STEPS", "CFG", "WIDTH", "HEIGHT", "SAMPLER", "SCHEDULER", "DENOISE", "CHECKPOINT", "BATCH", "PREFIX", "INIT_IMAGE", "POSE_IMAGE", "REF_IMAGE", "DESCRIPTION"];
+export const PLACEHOLDERS = ["POSITIVE", "NEGATIVE", "SEED", "STEPS", "CFG", "WIDTH", "HEIGHT", "SAMPLER", "SCHEDULER", "DENOISE", "CHECKPOINT", "BATCH", "PREFIX", "INIT_IMAGE", "POSE_IMAGE", "REF_IMAGE", "END_IMAGE", "DESCRIPTION"];
 /** Reference-image placeholders a workflow can ask for (besides %INIT_IMAGE%, which is always the sprite preview). */
 export const IMAGE_SLOTS = {
   POSE_IMAGE: { label: "Pose reference", hint: "Any image of a person in the pose you want (photo, drawing, mannequin). A pose skeleton is extracted from it." },
   REF_IMAGE: { label: "Character / face reference", hint: "An earlier render of this character (gallery → 👤) or any portrait: its face and look are carried over." },
+  END_IMAGE: { label: "End frame", hint: "The last frame of a video (first + last frame workflows): e.g. the same character in another pose." },
 };
-const ALIASES = { PROMPT: "POSITIVE", POSITIVE_PROMPT: "POSITIVE", POS: "POSITIVE", TEXT: "POSITIVE", NEGATIVE_PROMPT: "NEGATIVE", NEG: "NEGATIVE", SAMPLER_NAME: "SAMPLER", FILENAME_PREFIX: "PREFIX", IMAGE: "INIT_IMAGE", POSE: "POSE_IMAGE", CONTROL_IMAGE: "POSE_IMAGE", FACE_IMAGE: "REF_IMAGE", REFERENCE_IMAGE: "REF_IMAGE", CKPT: "CHECKPOINT", BATCH_SIZE: "BATCH", GUIDANCE: "CFG", NOISE_SEED: "SEED" };
+const ALIASES = { PROMPT: "POSITIVE", POSITIVE_PROMPT: "POSITIVE", POS: "POSITIVE", TEXT: "POSITIVE", NEGATIVE_PROMPT: "NEGATIVE", NEG: "NEGATIVE", SAMPLER_NAME: "SAMPLER", FILENAME_PREFIX: "PREFIX", IMAGE: "INIT_IMAGE", POSE: "POSE_IMAGE", CONTROL_IMAGE: "POSE_IMAGE", FACE_IMAGE: "REF_IMAGE", REFERENCE_IMAGE: "REF_IMAGE", START_IMAGE: "REF_IMAGE", LAST_IMAGE: "END_IMAGE", END_FRAME: "END_IMAGE", CKPT: "CHECKPOINT", BATCH_SIZE: "BATCH", GUIDANCE: "CFG", NOISE_SEED: "SEED" };
 
 /**
  * Fill a user-supplied API-format workflow. Supports %PLACEHOLDER% strings anywhere; when the

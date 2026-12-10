@@ -41,7 +41,7 @@ npm run validate          content check + every workflow against the live ComfyU
 npm run validate:run      …and render every workflow once (ComfyUI temp folder, nothing saved)
 npm run new -- <kind> <id> [--label "Name"]   scaffold a content file;  npm run new -- list
 npm test                  generator smoke test (every item × body type, all content options)
-npm run test:ui           headless Chrome end-to-end (server must be running; --render / --design need ComfyUI / LM Studio)
+npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --design need ComfyUI / LM Studio)
 npm run test:live         LM Studio + ComfyUI through the proxy
 npm run brand             regenerate brand/ images and favicon.ico
 ```
@@ -56,7 +56,7 @@ Follow the matching file in `prompts/agents/`:
 | New appearance trait (scars, tattoos, aura…) | [add-trait.md](prompts/agents/add-trait.md) |
 | New randomizer theme or example character | [add-theme.md](prompts/agents/add-theme.md) |
 | New LM Studio task / prompt | [add-llm-task.md](prompts/agents/add-llm-task.md) |
-| New ComfyUI workflow | [add-workflow.md](prompts/agents/add-workflow.md) |
+| New ComfyUI workflow (image, edit, utility or video) | [add-workflow.md](prompts/agents/add-workflow.md) |
 | New checkpoint / prompt family | [add-model-family.md](prompts/agents/add-model-family.md) |
 | New sprite items in `assets/` | [add-sprite-item.md](prompts/agents/add-sprite-item.md) |
 | A themed pack touching many kinds | [create-content-pack.md](prompts/agents/create-content-pack.md) |
@@ -73,7 +73,8 @@ Follow the matching file in `prompts/agents/`:
 - **Safety is enforced in code** (`app/generator.js`): child and teen body types always get SFW negatives, and content
   must not sexualize characters. Don't add content that works against this.
 - Workflows must be API format and run on the target GPU: the reference machine is an **RTX 3070 8 GB, 32 GB RAM**.
-  Keep defaults ≤ ~1.3 MP for SDXL and Z-Image, and use fp8/int8 weights for big models.
+  Keep defaults ≤ ~1.3 MP for SDXL and Z-Image, and use fp8/int8 weights for big models. Video (LTX-2.5) uses the
+  GGUF Q4_K_M transformer and streams from RAM: ~2.5–3 min per 2–4 s clip at 512×768.
 - After any change: `npm run validate && npm test`. For UI changes, also run `npm run test:ui`.
 - No new npm dependencies. The app runs from static files.
 

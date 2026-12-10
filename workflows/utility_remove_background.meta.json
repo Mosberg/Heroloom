@@ -1,0 +1,26 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Utility · remove background (BiRefNet → RGBA PNG)",
+  "description": "Cuts the character out of %REF_IMAGE% (a render or an upload) as a transparent PNG. No diffusion, a few seconds.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "utility",
+    "transparent",
+    "game asset"
+  ],
+  "order": 910,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Image to cut out",
+      "hint": "A render (👤 in Renders) or an upload."
+    }
+  },
+  "requires": {
+    "background_removal": [
+      "birefnet.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

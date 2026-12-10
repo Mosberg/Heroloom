@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Qwen-Image 2.1 · edit image to match the description",
+  "description": "Instruction editing of %REF_IMAGE% (a render or an upload): restyles, recolours or re-equips the character to match the current description while keeping identity, pose and framing. Output keeps the source size (~1 MP).",
+  "tags": [
+    "qwen",
+    "edit",
+    "img2img"
+  ],
+  "recommended": {
+    "steps": 25,
+    "cfg": 1
+  },
+  "order": 210,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Image to edit",
+      "hint": "A render (👤 in Renders) or an upload."
+    }
+  },
+  "family": "qwen",
+  "mode": "txt2img",
+  "requires": {
+    "diffusion_models": [
+      "qwen_image_2.1_int8_convrot.safetensors"
+    ],
+    "text_encoders": [
+      "qwen3vl_8b_int8_convrot.safetensors"
+    ],
+    "vae": [
+      "qwen_image_2.1_vae_bf16.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

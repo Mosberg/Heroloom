@@ -27,6 +27,22 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `sdxl_controlnet_sprite` | Animagine guided by anime lineart of the sprite preview | illustrious | 16 s |
 | `sdxl_ipadapter_face` | Animagine + IPAdapter Plus Face: keeps the face from `%REF_IMAGE%` | illustrious | 20 s |
 | `sdxl_pose_face_consistent` | **Same character, new pose**: IPAdapter face + ControlNet pose | illustrious | 37 s |
+| `sdxl_outpaint` | Extends `%REF_IMAGE%` left and right (edit the Pad node for other sides) | illustrious | 42 s |
+| `qwen_image_2_1_edit` | **Edit an image** to match the description, keeping identity, pose and framing | qwen | 46 s |
+| `qwen_image_2_1_turnaround_sheet` | One image of the character → front / side / back reference sheet | qwen | 40 s |
+| `ltx_2_5_txt2video` | **Text → video with sound** (LTX-2.5 22B distilled, two stages) | ltx | 161 s for 2 s* |
+| `ltx_2_5_img2video` | **Image → video**: animates the start frame `%REF_IMAGE%` | ltx | 163 s for 2 s* |
+| `ltx_2_5_first_last_frame` | **First + last frame → video**: `%REF_IMAGE%` to `%END_IMAGE%` | ltx | 141 s for 2 s* |
+| `z_image_to_ltx_video` | One click: Z-Image still (saved) → animated with LTX-2.5 | ltx | 160 s for 2 s* |
+| `utility_upscale_image` | Upscale `%REF_IMAGE%` ×2 with 4x-AnimeSharp, no diffusion | – | 5 s |
+| `utility_remove_background` | Cut `%REF_IMAGE%` out as an RGBA PNG (BiRefNet), no diffusion | – | 27 s incl. load |
+
+\* Video times are for a 2-second 512×768 clip, including model load (the default clip is 4 s; set *Duration (seconds)*
+and *Frame rate* in Node settings). LTX-2.5 needs about 31 GB of weights (transformer GGUF Q4_K_M 15.7 GB + Gemma 4 12B
+text encoder 15.4 GB) that ComfyUI streams from RAM on 8 GB VRAM: keep LM Studio unloaded (**Share the GPU** does this)
+and close other memory-hungry apps. Videos play in the Renders gallery; 🏁 on a render sets it as `%END_IMAGE%`. First + last frame works best with two
+images that share framing and background (e.g. a render and a Qwen edit of it); with different backgrounds LTX tends to
+cut to the end frame instead of morphing.
 
 Times come from one `npm run validate:run` pass at 512×768 (~0.4 MP), with models already loaded where the previous
 workflow used them. At 832×1216 (~1 MP), expect roughly 2–2.5× longer. The first run after a model switch adds load time
@@ -51,7 +67,8 @@ input becomes a number.
 | `%DENOISE%` | img2img denoise (ComfyUI tab) | |
 | `%INIT_IMAGE%` | uploaded sprite preview (img2img and sprite-guided workflows) | `%IMAGE%` |
 | `%POSE_IMAGE%` | pose reference image (ComfyUI → Reference images, or 🕺 on a render) | `%POSE%` `%CONTROL_IMAGE%` |
-| `%REF_IMAGE%` | character / face reference image (Reference images, or 👤 on a render) | `%FACE_IMAGE%` `%REFERENCE_IMAGE%` |
+| `%REF_IMAGE%` | character / face reference, video start frame or image to edit (Reference images, or 👤 on a render) | `%FACE_IMAGE%` `%REFERENCE_IMAGE%` `%START_IMAGE%` |
+| `%END_IMAGE%` | last frame for first + last frame video (Reference images, or 🏁 on a render) | `%LAST_IMAGE%` `%END_FRAME%` |
 | `%PREFIX%` | output filename prefix | `%FILENAME_PREFIX%` |
 | `%CHECKPOINT%` | checkpoint chosen in the ComfyUI tab | `%CKPT%` |
 | `%DESCRIPTION%` | the written description | |
@@ -130,5 +147,13 @@ needs no custom nodes. The reference-image workflows need two widely used node p
 | --- | --- | --- |
 | [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) | `OpenposePreprocessor`, `AnimeLineArtPreprocessor`, `CannyEdgePreprocessor` | all `*controlnet*`, `sdxl_pose_face_consistent` |
 | [ComfyUI_IPAdapter_plus](https://github.com/cubiq/ComfyUI_IPAdapter_plus) | `IPAdapterUnifiedLoader`, `IPAdapterAdvanced`, `PrepImageForClipVision` | `sdxl_ipadapter_face`, `sdxl_pose_face_consistent` |
+
+The video workflows use [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) (`UnetLoaderGGUF`) for the LTX-2.5
+transformer; everything else in them is core ComfyUI. Their models (ComfyUI's built-in *LTX-2.5* video templates link
+the official files):
+`LTX-2.5-Distilled-Q4_K_M.gguf` (unet / diffusion_models), `gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors`
+(text_encoders), `ltx-2.5-video-vae-bf16.safetensors` and `ltx-2.5-audio-vae-bf16.safetensors` (vae),
+`ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors` (latent_upscale_models). The int8 transformer works too
+(swap the loader for `UNETLoader`) but is 6 GB larger, leaving little headroom in 32 GB of RAM.
 
 The preprocessor (annotator) weights download themselves on first use. `npm run validate` names any missing node or model.

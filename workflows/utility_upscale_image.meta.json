@@ -1,0 +1,25 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Utility · upscale an image ×2 (4x-AnimeSharp)",
+  "description": "Upscales %REF_IMAGE% (a render or an upload) with 4x-AnimeSharp and resamples to ×2. No diffusion, a few seconds.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "utility",
+    "upscale"
+  ],
+  "order": 900,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Image to upscale",
+      "hint": "A render (👤 in Renders) or an upload."
+    }
+  },
+  "requires": {
+    "upscale_models": [
+      "4x-AnimeSharp.pth"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

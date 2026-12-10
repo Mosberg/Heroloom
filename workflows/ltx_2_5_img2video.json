@@ -1,0 +1,618 @@
+{
+  "1": {
+    "inputs": {
+      "unet_name": "LTX-2.5-Distilled-Q4_K_M.gguf"
+    },
+    "class_type": "UnetLoaderGGUF",
+    "_meta": {
+      "title": "LTX-2.5 distilled (GGUF Q4_K_M)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors",
+      "type": "ltxv",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Gemma 4 12B text encoder (LTX)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "vae_name": "ltx-2.5-video-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "LTX video VAE"
+    }
+  },
+  "4": {
+    "inputs": {
+      "vae_name": "ltx-2.5-audio-vae-bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "LTX audio VAE"
+    }
+  },
+  "5": {
+    "inputs": {
+      "model_name": "ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
+    },
+    "class_type": "LatentUpscaleModelLoader",
+    "_meta": {
+      "title": "LTX latent upscaler \u00d72"
+    }
+  },
+  "6": {
+    "inputs": {
+      "value": "%WIDTH%"
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Width"
+    }
+  },
+  "7": {
+    "inputs": {
+      "value": "%HEIGHT%"
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Height"
+    }
+  },
+  "8": {
+    "inputs": {
+      "value": 4
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Duration (seconds)"
+    }
+  },
+  "9": {
+    "inputs": {
+      "value": 24
+    },
+    "class_type": "PrimitiveInt",
+    "_meta": {
+      "title": "Frame rate"
+    }
+  },
+  "10": {
+    "inputs": {
+      "expression": "round(a/64)*32",
+      "values.a": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Half width (stage 1)"
+    }
+  },
+  "11": {
+    "inputs": {
+      "expression": "round(a/64)*32",
+      "values.a": [
+        "7",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Half height (stage 1)"
+    }
+  },
+  "12": {
+    "inputs": {
+      "expression": "a * b + 1",
+      "values.a": [
+        "8",
+        0
+      ],
+      "values.b": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Frames = s \u00d7 fps + 1"
+    }
+  },
+  "13": {
+    "inputs": {
+      "expression": "a",
+      "values.a": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "fps"
+    }
+  },
+  "14": {
+    "inputs": {
+      "text": "Use the provided image as the first frame. %POSITIVE% The character stays in frame and moves naturally: breathing, a slight shift of weight, hair and cloth sway gently, small idle gestures that suit them. Steady camera with a slow push-in, soft ambient sound.",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Positive prompt"
+    }
+  },
+  "15": {
+    "inputs": {
+      "text": "blurry, out of focus, low quality, distorted face, deformed hands, extra limbs, flicker, jitter, morphing, watermark, text, subtitles",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative prompt"
+    }
+  },
+  "16": {
+    "inputs": {
+      "positive": [
+        "14",
+        0
+      ],
+      "negative": [
+        "15",
+        0
+      ],
+      "frame_rate": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "LTXVConditioning",
+    "_meta": {
+      "title": "LTXV conditioning"
+    }
+  },
+  "17": {
+    "inputs": {
+      "width": [
+        "10",
+        1
+      ],
+      "height": [
+        "11",
+        1
+      ],
+      "length": [
+        "12",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLTXVLatentVideo",
+    "_meta": {
+      "title": "Empty video latent (half size)"
+    }
+  },
+  "18": {
+    "inputs": {
+      "frames_number": [
+        "12",
+        1
+      ],
+      "frame_rate": [
+        "9",
+        0
+      ],
+      "batch_size": 1,
+      "audio_vae": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "LTXVEmptyLatentAudio",
+    "_meta": {
+      "title": "Empty audio latent"
+    }
+  },
+  "19": {
+    "inputs": {
+      "image": "%REF_IMAGE%"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Start frame (%REF_IMAGE%)"
+    }
+  },
+  "20": {
+    "inputs": {
+      "image": [
+        "19",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": [
+        "6",
+        0
+      ],
+      "height": [
+        "7",
+        0
+      ],
+      "crop": "center"
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Fit start frame"
+    }
+  },
+  "21": {
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "img_compression": 18
+    },
+    "class_type": "LTXVPreprocess",
+    "_meta": {
+      "title": "LTXV preprocess"
+    }
+  },
+  "22": {
+    "inputs": {
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "21",
+        0
+      ],
+      "latent": [
+        "17",
+        0
+      ],
+      "strength": 0.7,
+      "bypass": false
+    },
+    "class_type": "LTXVImgToVideoInplace",
+    "_meta": {
+      "title": "First frame \u2192 latent (stage 1)"
+    }
+  },
+  "23": {
+    "inputs": {
+      "video_latent": [
+        "22",
+        0
+      ],
+      "audio_latent": [
+        "18",
+        0
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "Join video + audio"
+    }
+  },
+  "24": {
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "16",
+        0
+      ],
+      "negative": [
+        "16",
+        1
+      ],
+      "video_cfg": 1,
+      "audio_cfg": 1
+    },
+    "class_type": "LTXVDualCFGGuider",
+    "_meta": {
+      "title": "Guider (stage 1)"
+    }
+  },
+  "25": {
+    "inputs": {
+      "noise_seed": "%SEED%"
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Seed"
+    }
+  },
+  "26": {
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "27": {
+    "inputs": {
+      "sigmas": "1.0, 0.99375, 0.9875, 0.98125, 0.975, 0.909375, 0.725, 0.421875, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Stage 1 sigmas"
+    }
+  },
+  "28": {
+    "inputs": {
+      "noise": [
+        "25",
+        0
+      ],
+      "guider": [
+        "24",
+        0
+      ],
+      "sampler": [
+        "26",
+        0
+      ],
+      "sigmas": [
+        "27",
+        0
+      ],
+      "latent_image": [
+        "23",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Stage 1 (half size, 8 steps)"
+    }
+  },
+  "29": {
+    "inputs": {
+      "av_latent": [
+        "28",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "Split stage 1"
+    }
+  },
+  "30": {
+    "inputs": {
+      "samples": [
+        "29",
+        0
+      ],
+      "upscale_model": [
+        "5",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "LTXVLatentUpsampler",
+    "_meta": {
+      "title": "Latent upscale \u00d72"
+    }
+  },
+  "31": {
+    "inputs": {
+      "vae": [
+        "3",
+        0
+      ],
+      "image": [
+        "21",
+        0
+      ],
+      "latent": [
+        "30",
+        0
+      ],
+      "strength": 1,
+      "bypass": false
+    },
+    "class_type": "LTXVImgToVideoInplace",
+    "_meta": {
+      "title": "First frame \u2192 latent (stage 2)"
+    }
+  },
+  "32": {
+    "inputs": {
+      "video_latent": [
+        "31",
+        0
+      ],
+      "audio_latent": [
+        "29",
+        1
+      ]
+    },
+    "class_type": "LTXVConcatAVLatent",
+    "_meta": {
+      "title": "Join for refine"
+    }
+  },
+  "33": {
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "16",
+        0
+      ],
+      "negative": [
+        "16",
+        1
+      ],
+      "video_cfg": 1,
+      "audio_cfg": 1
+    },
+    "class_type": "LTXVDualCFGGuider",
+    "_meta": {
+      "title": "Guider (stage 2)"
+    }
+  },
+  "34": {
+    "inputs": {
+      "noise_seed": 42
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Refine seed"
+    }
+  },
+  "35": {
+    "inputs": {
+      "sampler_name": "euler_ancestral"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    }
+  },
+  "36": {
+    "inputs": {
+      "sigmas": "0.85, 0.7250, 0.4219, 0.0"
+    },
+    "class_type": "ManualSigmas",
+    "_meta": {
+      "title": "Stage 2 sigmas"
+    }
+  },
+  "37": {
+    "inputs": {
+      "noise": [
+        "34",
+        0
+      ],
+      "guider": [
+        "33",
+        0
+      ],
+      "sampler": [
+        "35",
+        0
+      ],
+      "sigmas": [
+        "36",
+        0
+      ],
+      "latent_image": [
+        "32",
+        0
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Stage 2 (full size, 3 steps)"
+    }
+  },
+  "38": {
+    "inputs": {
+      "av_latent": [
+        "37",
+        0
+      ]
+    },
+    "class_type": "LTXVSeparateAVLatent",
+    "_meta": {
+      "title": "Split result"
+    }
+  },
+  "39": {
+    "inputs": {
+      "samples": [
+        "38",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 16
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "Decode video (tiled)"
+    }
+  },
+  "40": {
+    "inputs": {
+      "samples": [
+        "38",
+        1
+      ],
+      "audio_vae": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "LTXVAudioVAEDecode",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "41": {
+    "inputs": {
+      "images": [
+        "39",
+        0
+      ],
+      "audio": [
+        "40",
+        0
+      ],
+      "fps": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Create video"
+    }
+  },
+  "42": {
+    "inputs": {
+      "video": [
+        "41",
+        0
+      ],
+      "filename_prefix": "%PREFIX%",
+      "format": "auto",
+      "codec": "auto"
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save video"
+    }
+  }
+}

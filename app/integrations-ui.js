@@ -471,7 +471,7 @@ async function loadLibraryWorkflow(file) {
   } catch (e) { toast(`Could not load ${file}: ${e.message}`, 3000); }
 }
 // meta.requires (folder → files) vs. what ComfyUI reports as installed; [] when not connected
-const FOLDER_LIST = { checkpoints: "checkpoints", unet: "unets", diffusion_models: "unets", clip: "singleClips", text_encoders: "singleClips", vae: "vaes", loras: "loras", upscale_models: "upscalers", background_removal: "bgRemoval", controlnet: "controlnets", model_patches: "modelPatches", clip_vision: "clipVisions", ipadapter: "ipadapters" };
+const FOLDER_LIST = { checkpoints: "checkpoints", unet: "unets", diffusion_models: "unets", clip: "singleClips", text_encoders: "singleClips", vae: "vaes", loras: "loras", upscale_models: "upscalers", latent_upscale_models: "latentUpscalers", background_removal: "bgRemoval", controlnet: "controlnets", model_patches: "modelPatches", clip_vision: "clipVisions", ipadapter: "ipadapters" };
 function missingFor(meta) {
   const I = ui.comfyInfo;
   if (!meta || !I) return [];
@@ -489,7 +489,7 @@ function neededImages() {
   if (K.workflow !== "custom") return [];
   const meta = V.WORKFLOWS.find((w) => w.file === K.workflowFile);
   const ph = meta?.placeholders || [...new Set([...(K.customWorkflow || "").matchAll(/%([A-Za-z_]+)%/g)].map((m) => m[1].toUpperCase()))];
-  const canon = { POSE: "POSE_IMAGE", CONTROL_IMAGE: "POSE_IMAGE", FACE_IMAGE: "REF_IMAGE", REFERENCE_IMAGE: "REF_IMAGE" };
+  const canon = { POSE: "POSE_IMAGE", CONTROL_IMAGE: "POSE_IMAGE", FACE_IMAGE: "REF_IMAGE", REFERENCE_IMAGE: "REF_IMAGE", START_IMAGE: "REF_IMAGE", LAST_IMAGE: "END_IMAGE", END_FRAME: "END_IMAGE" };
   return [...new Set(ph.map((p) => canon[p] || p))].filter((p) => IMAGE_SLOTS[p]).map((p) => ({ name: p, ...IMAGE_SLOTS[p], ...(meta?.images?.[p] || {}) }));
 }
 async function setRefImage(name, blob, label) {
@@ -525,7 +525,7 @@ function referenceImages() {
         h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
           h("button", { class: "small", onclick: () => fileIn.click() }, "Upload…"), fileIn,
           h("button", { class: "small", title: "Use the current sprite preview (scaled up, white background)", onclick: async () => setRefImage(r.name, await spriteBlob(), "sprite preview") }, "Sprite preview"),
-          h("button", { class: "small", disabled: !ui.renders.length, title: "Use the newest image in the Renders gallery", onclick: () => setRefImage(r.name, ui.renders[0].blob, "latest render") }, "Latest render")),
+          h("button", { class: "small", disabled: !ui.renders.some((x) => !x.video), title: "Use the newest image in the Renders gallery", onclick: () => setRefImage(r.name, ui.renders.find((x) => !x.video).blob, "latest render") }, "Latest render")),
         h("span", { class: "slot-meta", text: cur ? `ComfyUI input: ${cur}` : "not set: required before generating" })));
   }));
 }
@@ -566,7 +566,7 @@ function assemble(p, initImage, { skipOverrides = false } = {}) {
 function assembleBase(p, initImage) {
   const K = S().comfy;
   if (K.workflow === "custom") {
-    const values = { POSITIVE: p.positive, NEGATIVE: p.negative, SEED: p.seed, STEPS: p.steps, CFG: p.cfg, WIDTH: p.width, HEIGHT: p.height, SAMPLER: p.sampler, SCHEDULER: p.scheduler, DENOISE: K.denoise, CHECKPOINT: K.ckpt, BATCH: K.batch, PREFIX: K.prefix, INIT_IMAGE: initImage || "", DESCRIPTION: p.description, POSE_IMAGE: K.images?.POSE_IMAGE || "", REF_IMAGE: K.images?.REF_IMAGE || "" };
+    const values = { POSITIVE: p.positive, NEGATIVE: p.negative, SEED: p.seed, STEPS: p.steps, CFG: p.cfg, WIDTH: p.width, HEIGHT: p.height, SAMPLER: p.sampler, SCHEDULER: p.scheduler, DENOISE: K.denoise, CHECKPOINT: K.ckpt, BATCH: K.batch, PREFIX: K.prefix, INIT_IMAGE: initImage || "", DESCRIPTION: p.description, POSE_IMAGE: K.images?.POSE_IMAGE || "", REF_IMAGE: K.images?.REF_IMAGE || "", END_IMAGE: K.images?.END_IMAGE || "" };
     const missingRefs = neededImages().filter((r) => !K.images?.[r.name]);
     if (missingRefs.length) throw new Error(`Set the ${missingRefs.map((r) => r.label.toLowerCase()).join(" and ")} first (ComfyUI tab → workflow source).`);
     if (!K.customWorkflow.trim()) throw new Error("Paste or load an API-format workflow first.");
@@ -623,13 +623,21 @@ function ensureSocket() {
     if (m.type === "execution_cached") { ui.progress = { value: 0, max: 1, label: `Cached ${d.nodes?.length || 0} nodes` }; updateProgress(); }
     if (m.type === "progress") { ui.progress = { value: d.value, max: d.max, label: `Sampling ${d.value}/${d.max}` }; updateProgress(); }
     if (m.type === "executing" && d.node) { const nd = job.workflow[d.node]; ui.progress = { ...(ui.progress || { value: 0, max: 1 }), label: `Running ${nd?._meta?.title || nd?.class_type || d.node}` }; updateProgress(); }
-    if (m.type === "executed" && d.output?.images) collect(job, d.output.images);
+    if (m.type === "executed" && mediaOf(d.output).length) collect(job, mediaOf(d.output));
     if (m.type === "execution_error") { job.done = true; ui.progress = { value: 0, max: 1, label: `✕ ${d.exception_type}: ${d.exception_message}` }; updateProgress(); toast("ComfyUI error, see the Renders tab", 3000); }
     if (m.type === "execution_interrupted") { job.done = true; ui.progress = { value: 0, max: 1, label: "Interrupted" }; updateProgress(); }
     if ((m.type === "executing" && d.node === null) || m.type === "execution_success") finish(job);
   };
   ui.ws.onclose = () => { ui.ws = null; };
   return ui.ws;
+}
+const VIDEO_EXT = /\.(mp4|webm|mov|mkv)$/i;
+/** images and videos of one ComfyUI node output (SaveImage → images, SaveVideo → images + animated, VHS → gifs) */
+function mediaOf(o) {
+  if (!o) return [];
+  return [...(o.images || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || "") })),
+    ...(o.gifs || o.videos || o.video || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || "") }))]
+    .filter((x) => x?.filename);
 }
 async function collect(job, images) {
   for (const im of images) {
@@ -638,7 +646,7 @@ async function collect(job, images) {
     job.seen.add(key);
     try {
       const blob = await comfyImage(S().comfy, im);
-      ui.renders.unshift({ url: URL.createObjectURL(blob), blob, ...im, seed: job.seed, prompt: job.positive, time: new Date() });
+      ui.renders.unshift({ url: URL.createObjectURL(blob), blob, ...im, video: im.video || /^video\//.test(blob.type) || /\.(mp4|webm|mov|mkv)$/i.test(im.filename), seed: job.seed, prompt: job.positive, time: new Date() });
       if (ui.renders.length > 60) URL.revokeObjectURL(ui.renders.pop().url);
     } catch (e) { console.warn(e); }
   }
@@ -648,7 +656,7 @@ async function finish(job) {
   if (job.done) return;
   job.done = true;
   if (!job.seen.size) { // websocket missed the outputs: read history
-    try { const hst = await comfyHistory(S().comfy, job.id); const outs = hst?.[job.id]?.outputs || {}; for (const o of Object.values(outs)) if (o.images) await collect(job, o.images); } catch {}
+    try { const hst = await comfyHistory(S().comfy, job.id); const outs = hst?.[job.id]?.outputs || {}; for (const o of Object.values(outs)) if (mediaOf(o).length) await collect(job, mediaOf(o)); } catch {}
   }
   ui.progress = { value: 1, max: 1, label: `✓ Done in ${((Date.now() - job.started) / 1000).toFixed(1)}s · seed ${job.seed}` };
   if (ui.preview) { URL.revokeObjectURL(ui.preview); ui.preview = null; }
@@ -663,7 +671,7 @@ async function poll(job) {
       const hst = await comfyHistory(S().comfy, job.id);
       const entry = hst?.[job.id];
       if (entry) {
-        for (const o of Object.values(entry.outputs || {})) if (o.images) await collect(job, o.images);
+        for (const o of Object.values(entry.outputs || {})) if (mediaOf(o).length) await collect(job, mediaOf(o));
         if (entry.status?.status_str === "error") { job.done = true; ui.progress = { value: 0, max: 1, label: "✕ ComfyUI reported an error (see its console)" }; updateProgress(); return; }
         return finish(job);
       }
@@ -712,12 +720,15 @@ export function renderRendersOutput(body) {
     body.append(h("p", { class: "legend", style: { marginTop: 0 }, text: "Images generated through the ComfyUI tab appear here." }));
     return { text: "", meta: "ComfyUI" };
   }
-  body.append(h("div", { class: "gallery" }, ui.renders.map((r) => h("figure", {},
-    h("a", { href: r.url, target: "_blank", rel: "noopener" }, h("img", { src: r.url, alt: r.filename, loading: "lazy" })),
-    h("figcaption", {}, h("span", { text: `seed ${r.seed}` }),
+  body.append(h("div", { class: "gallery" }, ui.renders.map((r) => h("figure", { class: r.video ? "video" : "" },
+    r.video
+      ? h("video", { src: r.url, controls: true, loop: true, muted: true, autoplay: true, playsinline: true, preload: "metadata", title: r.filename })
+      : h("a", { href: r.url, target: "_blank", rel: "noopener" }, h("img", { src: r.url, alt: r.filename, loading: "lazy" })),
+    h("figcaption", {}, h("span", { text: `${r.video ? "🎬 " : ""}seed ${r.seed}` }),
       h("button", { class: "small ghost", title: "Reuse this seed", onclick: () => C.update((s) => { s.prompt.seed = r.seed; }, { structural: true }) }, "♻"),
-      h("button", { class: "small ghost", title: "Use as character / face reference (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
-      h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
+      r.video ? null : h("button", { class: "small ghost", title: "Use as character reference / start frame / image to edit (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
+      r.video ? null : h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
+      r.video ? null : h("button", { class: "small ghost", title: "Use as the end frame of a video (%END_IMAGE%)", onclick: () => setRefImage("END_IMAGE", r.blob, `render seed ${r.seed}`) }, "🏁"),
       h("button", { class: "small ghost", title: "Download", onclick: () => download(r.filename, r.blob) }, "⬇"))))));
-  return { text: ui.lastWorkflow ? JSON.stringify(ui.lastWorkflow, null, 2) : "", meta: `${ui.renders.length} image${ui.renders.length === 1 ? "" : "s"}`, file: "comfy-api-workflow.json", label: "last workflow" };
+  return { text: ui.lastWorkflow ? JSON.stringify(ui.lastWorkflow, null, 2) : "", meta: `${ui.renders.length} render${ui.renders.length === 1 ? "" : "s"}`, file: "comfy-api-workflow.json", label: "last workflow" };
 }

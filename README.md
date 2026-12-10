@@ -49,13 +49,14 @@ card, JSON export ([schema](schema/character.schema.json)), per-character **asse
 Every task is a Markdown file you can edit or add to.
 
 **ComfyUI.** Built-in graphs (checkpoint, Flux, Z-Image) with LoRAs, hires and img2img from the sprite. There are
-**19 ready workflows**, each a one-click preset, and an editor for every input of every node. Reference images
-(pose, face) can be uploaded or taken from the sprite or a gallery render. You get live progress and a gallery. Every
+**28 ready workflows** (images, edits, utilities and **video with sound**), each a one-click preset, and an editor for every input of every node. Reference images
+(pose, face, video start and end frames) can be uploaded or taken from the sprite or a gallery render. You get live
+progress and a gallery that plays videos. Every
 call goes through `serve.mjs`'s same-origin proxy, so no CORS flags are needed.
 
-| Z-Image Turbo (fast, natural language) | Animagine XL 4.0 (anime, tags) | Other |
-| --- | --- | --- |
-| basic · **transparent PNG** · hires ×1.5 · 2× upscale · sprite → illustration · **pixel art** · **turnaround sheet** · **ControlNet pose** · **sprite-guided ControlNet** | txt2img · hires + upscale · DMD2 6-step · DMD2 transparent · img2img · **ControlNet pose** · **IPAdapter face consistency** · **same character, new pose** · **sprite-guided ControlNet** | Qwen-Image 2.1 |
+| Z-Image Turbo (fast, natural language) | Animagine XL 4.0 (anime, tags) | Qwen-Image 2.1 | LTX-2.5 video + audio | Utilities |
+| --- | --- | --- | --- | --- |
+| basic · **transparent PNG** · hires ×1.5 · 2× upscale · sprite → illustration · **pixel art** · **turnaround sheet** · **ControlNet pose** · **sprite-guided ControlNet** | txt2img · hires + upscale · DMD2 6-step · DMD2 transparent · img2img · **ControlNet pose** · **IPAdapter face consistency** · **same character, new pose** · **sprite-guided ControlNet** · **outpaint** | txt2img · **edit an image to match the description** · **image → turnaround sheet** | **text → video** · **image → video** · **first + last frame → video** · **Z-Image still → video** | upscale ×2 · remove background |
 
 Every workflow is tested on an **RTX 3070 8 GB / 32 GB RAM**. See [workflows/README.md](workflows/README.md) for
 timings, placeholders and model download links.
@@ -90,7 +91,7 @@ npm run validate:run                                       …and render every w
 | `npm run build` / `build:content` | rebuild `data/catalog.json` (from `assets/`) / `data/content.json` (from `content/`, `workflows/`) |
 | `npm test` | generator smoke test: every item × body type, every content option, random characters |
 | `npm run validate` / `validate:run` | content + ComfyUI workflow checks / plus one real render each |
-| `npm run test:ui` | headless Chrome end-to-end (`-- --render --design` also renders and runs an LLM design) |
+| `npm run test:ui` | headless Chrome end-to-end (`-- --render --design --video` also renders an image, runs an LLM design and renders a video) |
 | `npm run test:live` | LM Studio + ComfyUI through the proxy |
 | `npm run new` | scaffold content / workflows |
 | `npm run brand` | regenerate logo, icons and banners from `brand/make_brand.py` (Python + Pillow) |

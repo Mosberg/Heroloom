@@ -9,11 +9,15 @@
    - Latent width, height and batch: `%WIDTH%`, `%HEIGHT%`, `%BATCH%`. SaveImage prefix: `%PREFIX%`.
    - img2img: LoadImage `image`: `%INIT_IMAGE%`, KSampler `denoise`: `%DENOISE%`.
    - Reference images: LoadImage `image`: `%POSE_IMAGE%` (pose for ControlNet) or `%REF_IMAGE%` (character or face for
-     IPAdapter). See `sdxl_pose_face_consistent.json` for both at once.
+     IPAdapter, a video start frame or an image to edit), and `%END_IMAGE%` (last frame of a video). See
+     `sdxl_pose_face_consistent.json` for two at once.
+   - Video: end in `CreateVideo` → `SaveVideo` (`filename_prefix`: `%PREFIX%`) and set `"output": "video"` in the meta.
+     Title the clip-length node "Duration (seconds)" so `validate:run` can shorten it. See `ltx_2_5_img2video.json`.
    - Leave steps, CFG and sampler as literal values tuned for the model, unless you want the Prompt tab to control them.
 3. Write `<id>.meta.json`: `name`, `description`, `family` (a `content/models` id), `mode`, `tags`,
    `recommended` (width, height, steps, cfg, denoise), `requires` (folder → files), `order`, `author`, and
-   `images` (`{ "POSE_IMAGE": { "label", "hint" } }`) for each reference image the user must supply.
+   `images` (`{ "POSE_IMAGE": { "label", "hint" } }`) for each reference image the user must supply, and
+   `output` (`"video"` for video workflows).
 4. **Fit the hardware:** the reference GPU has 8 GB of VRAM. Use fp8 `weight_dtype` for 6B+ UNETs and int8 or GGUF for
    larger models. Keep ≤ ~1.3 MP per pass, and upscale with a model or tiles rather than a bigger latent.
 5. `npm run validate` checks node types, required inputs, installed model files and links against the live ComfyUI.

@@ -31,7 +31,7 @@ try { const r = await fetch(`${COMFY}/object_info`, { signal: AbortSignal.timeou
 console.log(info ? `ComfyUI at ${COMFY}: ${Object.keys(info).length} node types` : `ComfyUI not reachable at ${COMFY}: static checks only`);
 
 const comboOptions = (spec) => (Array.isArray(spec?.[0]) ? spec[0] : spec?.[0] === "COMBO" ? spec[1]?.options || [] : null);
-const SAMPLE = { POSITIVE: "a knight in plate armour, full body, plain white background", NEGATIVE: "blurry, lowres", SEED: 42, STEPS: 8, CFG: 1, WIDTH: 512, HEIGHT: 768, SAMPLER: "euler", SCHEDULER: "simple", DENOISE: 0.6, CHECKPOINT: "", BATCH: 1, PREFIX: "Heroloom/validate", INIT_IMAGE: "heroloom_validate_init.png", POSE_IMAGE: "heroloom_validate_pose.png", REF_IMAGE: "heroloom_validate_ref.png", DESCRIPTION: "A knight." };
+const SAMPLE = { POSITIVE: "a knight in plate armour, full body, plain white background", NEGATIVE: "blurry, lowres", SEED: 42, STEPS: 8, CFG: 1, WIDTH: 512, HEIGHT: 768, SAMPLER: "euler", SCHEDULER: "simple", DENOISE: 0.6, CHECKPOINT: "", BATCH: 1, PREFIX: "Heroloom/validate", INIT_IMAGE: "heroloom_validate_init.png", POSE_IMAGE: "heroloom_validate_pose.png", REF_IMAGE: "heroloom_validate_ref.png", END_IMAGE: "heroloom_validate_end.png", DESCRIPTION: "A knight." };
 const argVal = (n) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args.splice(i, 2)[1] : null; };
 const POSE_FILE = path.resolve(argVal("pose") || path.join(ROOT, "scripts", "fixtures", "pose.png"));
 const REF_FILE = path.resolve(argVal("ref") || path.join(ROOT, "scripts", "fixtures", "reference.png"));
@@ -41,9 +41,11 @@ for (const meta of workflows) {
   const wf = JSON.parse(fs.readFileSync(path.join(ROOT, meta.file), "utf8"));
   // ---- static
   if (!Object.values(wf).some((n) => /^Save|^Preview/.test(n.class_type))) bad("no SaveImage / PreviewImage output node");
+  if (meta.output === "video" && !Object.values(wf).some((n) => /SaveVideo|VideoCombine|SaveAnimated/.test(n.class_type))) bad("meta says output \"video\" but there is no SaveVideo / VHS_VideoCombine node");
   if (!meta.description) note("no .meta.json sidecar (name/description/family/requires): add one so the app can describe it");
   const hasPrompt = meta.placeholders.some((p) => ["POSITIVE", "PROMPT", "TEXT", "POS", "POSITIVE_PROMPT"].includes(p)) || Object.values(wf).some((n) => n.class_type === "CLIPTextEncode");
-  if (!hasPrompt) bad("no %POSITIVE% placeholder and no CLIPTextEncode to auto-patch");
+  const samples = Object.values(wf).some((n) => /KSampler|SamplerCustom/.test(n.class_type)); // utilities (upscale, cut-out) need no prompt
+  if (!hasPrompt && samples) bad("no %POSITIVE% placeholder and no CLIPTextEncode to auto-patch");
   if (meta.mode === "img2img" && !meta.placeholders.includes("INIT_IMAGE") && !Object.values(wf).some((n) => n.class_type === "LoadImage")) bad('mode "img2img" but no %INIT_IMAGE% / LoadImage');
   let filled;
   try { filled = fillWorkflow(wf, SAMPLE).workflow; ok(`fills (${meta.placeholders.length ? meta.placeholders.map((p) => `%${p}%`).join(" ") : "auto-patch"})`); }
@@ -85,11 +87,14 @@ for (const meta of workflows) {
 
   // ---- run once (outputs swapped to PreviewImage → ComfyUI temp folder, nothing saved)
   for (const nd of Object.values(filled)) if (nd.class_type === "SaveImage") { nd.class_type = "PreviewImage"; delete nd.inputs.filename_prefix; }
+  // videos: a short clip is enough to prove the graph runs; SaveVideo has no preview twin, so it writes to output/Heroloom/validate*
+  if (meta.output === "video") for (const nd of Object.values(filled)) if (/^Duration/.test(nd._meta?.title || "") && "value" in nd.inputs) nd.inputs.value = 2;
   // test images: %INIT_IMAGE% = grey pixel, %POSE_IMAGE% / %REF_IMAGE% = scripts/fixtures/*.png (override with --pose / --ref)
   const upload = async (buf, name) => { const fd = new FormData(); fd.append("image", new Blob([buf], { type: "image/png" }), name); fd.append("overwrite", "true"); await fetch(`${COMFY}/upload/image`, { method: "POST", body: fd }); };
   if (meta.placeholders.includes("INIT_IMAGE") || meta.mode === "img2img") await upload(fs.readFileSync(path.join(ROOT, "scripts", "fixtures", "pose.png")), SAMPLE.INIT_IMAGE);
   if (meta.placeholders.includes("POSE_IMAGE")) await upload(fs.readFileSync(POSE_FILE), SAMPLE.POSE_IMAGE);
   if (meta.placeholders.includes("REF_IMAGE")) await upload(fs.readFileSync(REF_FILE), SAMPLE.REF_IMAGE);
+  if (meta.placeholders.includes("END_IMAGE")) await upload(fs.readFileSync(POSE_FILE), SAMPLE.END_IMAGE);
   const t0 = Date.now();
   const r = await fetch(`${COMFY}/prompt`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt: filled, client_id: "validate-workflows" }) });
   const j = await r.json();
@@ -102,8 +107,9 @@ for (const meta of workflows) {
   }
   if (!h) { bad("timed out after 15 min"); continue; }
   if (h.status.status_str === "error") { const m = h.status.messages?.find((x) => x[0] === "execution_error")?.[1]; bad(`execution error in ${m?.node_type}: ${m?.exception_message?.trim()}`); continue; }
-  const imgs = Object.values(h.outputs).flatMap((o) => o.images || []);
-  ok(`rendered ${imgs.length} image(s) in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+  const imgs = Object.values(h.outputs).flatMap((o) => o.images || o.gifs || []);
+  const vids = imgs.filter((x) => /\.(mp4|webm|mov|mkv)$/i.test(x.filename)).length;
+  ok(`rendered ${imgs.length - vids} image(s)${vids ? ` and ${vids} video(s)` : ""} in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 }
 console.log(`\n${failures ? `${failures} problem(s)` : "all workflows valid"}`);
 process.exit(failures ? 1 : 0);

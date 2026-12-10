@@ -1,0 +1,78 @@
+{
+  "11": {
+    "inputs": {
+      "bg_removal_model": [
+        "10",
+        0
+      ],
+      "image": [
+        "100",
+        0
+      ],
+      "resolution": 1024
+    },
+    "class_type": "RemoveBackground",
+    "_meta": {
+      "title": "Remove Background"
+    }
+  },
+  "14": {
+    "inputs": {
+      "filename_prefix": "%PREFIX%",
+      "images": [
+        "13",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image (RGBA)"
+    }
+  },
+  "12": {
+    "inputs": {
+      "mask": [
+        "11",
+        0
+      ]
+    },
+    "class_type": "InvertMask",
+    "_meta": {
+      "title": "Invert Mask (JoinImageWithAlpha expects 1 = transparent)"
+    }
+  },
+  "13": {
+    "inputs": {
+      "image": [
+        "100",
+        0
+      ],
+      "alpha": [
+        "12",
+        0
+      ]
+    },
+    "class_type": "JoinImageWithAlpha",
+    "_meta": {
+      "title": "Join Image With Alpha"
+    }
+  },
+  "10": {
+    "inputs": {
+      "bg_removal_name": "birefnet.safetensors"
+    },
+    "class_type": "LoadBackgroundRemovalModel",
+    "_meta": {
+      "title": "Load Background Removal Model"
+    }
+  },
+  "100": {
+    "inputs": {
+      "image": "%REF_IMAGE%"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Image (%REF_IMAGE%)"
+    }
+  }
+}

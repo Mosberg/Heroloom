@@ -1,6 +1,6 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
 // Headless-Chrome UI test over the DevTools protocol (no dependencies).
-//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design]
+//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video]
 // Screenshots go to data/ui-*.png.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -112,6 +112,17 @@ try {
   await clickText("#pane-comfy .task", "Z-Image Turbo · transparent PNG"); await sleep(800);
   const tp = await ev(`({n:document.querySelectorAll("#node-editor details.node").length, info:document.querySelector("#pane-comfy .wf-info")?.textContent||"", warn:!!document.querySelector("#pane-comfy .wf-info .warn")})`);
   tp.n === 14 && /family: zimage/.test(tp.info) && !tp.warn ? ok("transparent workflow: 14 nodes, meta shown, all models installed") : bad(`transparent workflow: ${JSON.stringify(tp)}`);
+
+  // video preset: GGUF transformer + latent upscaler must be detected, and the start-frame slot shown
+  await clickText("#pane-comfy .task", "LTX-2.5 · image → video (+ audio)"); await sleep(800);
+  const lv = await ev(`({info:document.querySelector("#pane-comfy .wf-info")?.textContent||"", warn:document.querySelector("#pane-comfy .wf-info .warn")?.textContent||"", ref:[...document.querySelectorAll("#pane-comfy .ref b")].map(b=>b.textContent)})`);
+  /family: ltx/.test(lv.info) && !lv.warn && lv.ref.includes("Start frame") ? ok("LTX image → video preset: models installed, start-frame slot shown") : bad(`LTX preset: ${JSON.stringify(lv)}`);
+  if (args.includes("--video")) {
+    await clickText("#pane-comfy .ref button", "Sprite preview"); await sleep(1500);
+    await clickText("#pane-comfy button", "Generate in ComfyUI");
+    (await waitFor(`document.querySelectorAll(".gallery video").length > 0`, 900000)) ? ok("video arrived and plays in the gallery") : bad("no video: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
+    await sleep(1500); await shot("5-video");
+  }
 
   if (args.includes("--render")) {
     await clickText("#pane-comfy .task", "Z-Image Turbo · fast"); await sleep(300);

@@ -4,6 +4,17 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Workflows: video, edits and utilities (28 in all)
+- **Video with sound** on LTX-2.5 22B distilled (GGUF Q4_K_M, two stages, tiled decode): text → video, image → video
+  (`%REF_IMAGE%` start frame), first + last frame (`%END_IMAGE%`, new placeholder) and a one-click Z-Image still →
+  video chain. A 2-second 512×768 clip takes ~2.7 min on the RTX 3070 including model load. New `ltx` prompt family.
+- **Edits**: Qwen-Image 2.1 instruction edit (an image redrawn to match the description), image → turnaround sheet,
+  and Animagine outpainting.
+- **Utilities** without diffusion: upscale ×2 (4x-AnimeSharp) and background removal (BiRefNet) of any image.
+- The Renders gallery plays videos; 🏁 sets a render as the end frame. GGUF diffusion models and latent upscalers are
+  discovered for the "missing models" check. `.meta.json` gains `"output": "video"`.
+- `npm run test:ui -- --video` generates a clip from the sprite in the app (4 s at 512×768 in ~3 min) and checks it plays.
+
 ### Local LLM (Qwen3.5 9B on 8 GB)
 - Default model `qwen3.5-9b-uncensored-hauhaucs-aggressive` with Qwen's non-thinking sampling (0.7 / top-p 0.8 / top-k 20).
 - `npm run lm:setup`: 8192 context, full GPU offload, flash attention, q8_0 KV cache as the model's LM Studio defaults

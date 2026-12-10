@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/content/models.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "id": "ltx",
+  "label": "LTX-2.5 video (natural language)",
+  "quality": "",
+  "negQuality": "blurry, low quality, distorted face, deformed hands, flicker, watermark, text",
+  "size": [512, 768],
+  "cfg": 1,
+  "steps": 8,
+  "sampler": "Euler a",
+  "natural": true,
+  "comfySampler": ["euler_ancestral", "simple"],
+  "order": 80
+}
