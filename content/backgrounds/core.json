@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/content/backgrounds.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "white": {
+      "label": "Plain white",
+      "tags": "simple background, white background",
+      "prose": "against a plain white background",
+      "order": 10
+    },
+    "plain": {
+      "label": "Plain / neutral",
+      "tags": "simple background, plain background",
+      "prose": "against a plain neutral background",
+      "order": 20
+    },
+    "gradient": {
+      "label": "Soft gradient",
+      "tags": "gradient background",
+      "prose": "against a soft gradient backdrop",
+      "order": 30
+    },
+    "forest": {
+      "label": "Enchanted forest",
+      "tags": "forest, dappled sunlight, ancient trees",
+      "prose": "in an ancient, sun-dappled forest",
+      "order": 40
+    },
+    "castle": {
+      "label": "Castle hall",
+      "tags": "castle interior, stone hall, banners",
+      "prose": "inside a stone castle hall hung with banners",
+      "order": 50
+    },
+    "tavern": {
+      "label": "Tavern",
+      "tags": "medieval tavern interior, wooden beams, warm candlelight",
+      "prose": "inside a warm, candlelit tavern",
+      "order": 60
+    },
+    "dungeon": {
+      "label": "Dungeon",
+      "tags": "dark dungeon, stone walls, torches",
+      "prose": "deep in a torch-lit dungeon",
+      "order": 70
+    },
+    "village": {
+      "label": "Village square",
+      "tags": "medieval village, cobblestone street",
+      "prose": "on the cobblestones of a medieval village",
+      "order": 80
+    },
+    "battlefield": {
+      "label": "Battlefield",
+      "tags": "battlefield, smoke, banners, dramatic sky",
+      "prose": "on a smoky battlefield under a dramatic sky",
+      "order": 90
+    },
+    "desert": {
+      "label": "Desert",
+      "tags": "desert dunes, heat haze",
+      "prose": "among windswept desert dunes",
+      "order": 100
+    },
+    "snow": {
+      "label": "Snowy peaks",
+      "tags": "snowy mountains, falling snow",
+      "prose": "on a snowy mountain pass",
+      "order": 110
+    },
+    "coast": {
+      "label": "Coast / harbor",
+      "tags": "harbor, sailing ships, sea",
+      "prose": "on a harbor dock with ships behind",
+      "order": 120
+    },
+    "night": {
+      "label": "Starry night",
+      "tags": "night sky, stars, moon",
+      "prose": "beneath a star-filled night sky",
+      "order": 130
+    },
+    "farm": {
+      "label": "Farmland",
+      "tags": "farm fields, countryside, rolling hills",
+      "prose": "amid rolling farm fields",
+      "order": 140
+    },
+    "arcane": {
+      "label": "Arcane library",
+      "tags": "magical library, floating books, arcane glow",
+      "prose": "in an arcane library of floating books",
+      "order": 150
+    },
+    "custom": {
+      "label": "Custom…",
+      "tags": "",
+      "prose": "",
+      "order": 160
+    }
+  }
+}

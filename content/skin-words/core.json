@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/content/skin-words.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "light": "fair",
+    "amber": "golden-tan",
+    "olive": "olive",
+    "taupe": "taupe-brown",
+    "bronze": "bronze",
+    "brown": "brown",
+    "black": "deep brown",
+    "ivory": "ivory",
+    "porcelain": "porcelain",
+    "peach": "peach",
+    "tan": "tan",
+    "tawny": "tawny",
+    "honey": "honey-brown",
+    "coffee": "dark coffee-brown",
+    "zombie": "gray-green, decaying",
+    "zombie_green": "sickly green"
+  }
+}

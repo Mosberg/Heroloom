@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · IPAdapter face consistency",
+  "description": "Keeps the same face across renders: IPAdapter Plus-Face (weight 0.75) reads %REF_IMAGE%, e.g. your favourite earlier render (gallery → 👤), and the prompt changes outfit, pose and scene.",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "ipadapter",
+    "consistency",
+    "face",
+    "anime",
+    "sdxl"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "ipadapter": [
+      "ip-adapter-plus-face_sdxl_vit-h.safetensors"
+    ],
+    "clip_vision": [
+      "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"
+    ]
+  },
+  "images": {
+    "REF_IMAGE": {
+      "label": "Character / face reference",
+      "hint": "A clear render of this character (Renders gallery → 👤) or a portrait. Best: face visible, plain background."
+    }
+  },
+  "overrideSampling": false,
+  "order": 160,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

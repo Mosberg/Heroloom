@@ -1,0 +1,37 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · sprite-guided ControlNet (canny)",
+  "description": "The live sprite preview's edges guide the composition (Fun ControlNet Union, strength 0.6): the render keeps the sprite's silhouette, pose and gear placement.",
+  "family": "zimage",
+  "mode": "img2img",
+  "tags": [
+    "controlnet",
+    "sprite",
+    "canny",
+    "fast"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1,
+    "denoise": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ],
+    "model_patches": [
+      "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 90,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

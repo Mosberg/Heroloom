@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · 2× upscale (4x-AnimeSharp)",
+  "description": "Render, then upscale with the 4x-AnimeSharp model and resample to 2× the chosen size (832×1216 → 1664×2432). Change the Scale node to 1.0 for full 4×.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "upscale",
+    "print"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ],
+    "upscale_models": [
+      "4x-AnimeSharp.pth"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 40,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

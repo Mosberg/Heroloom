@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/content/cameras.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "eye": {
+      "label": "Eye level",
+      "tags": "",
+      "order": 10
+    },
+    "low": {
+      "label": "Low angle (heroic)",
+      "tags": "from below, low angle",
+      "order": 20
+    },
+    "high": {
+      "label": "High angle",
+      "tags": "from above, high angle",
+      "order": 30
+    },
+    "dutch": {
+      "label": "Dutch angle",
+      "tags": "dutch angle",
+      "order": 40
+    }
+  }
+}

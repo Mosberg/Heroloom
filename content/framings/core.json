@@ -1,0 +1,48 @@
+{
+  "$schema": "../../schema/content/framings.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "full": {
+      "label": "Full body",
+      "tags": "full body",
+      "prose": "shown full-body",
+      "order": 10
+    },
+    "cowboy": {
+      "label": "Cowboy shot (thighs up)",
+      "tags": "cowboy shot",
+      "prose": "framed from the thighs up",
+      "order": 20
+    },
+    "upper": {
+      "label": "Upper body",
+      "tags": "upper body",
+      "prose": "framed from the waist up",
+      "order": 30
+    },
+    "portrait": {
+      "label": "Portrait / close-up",
+      "tags": "portrait, close-up, face focus",
+      "prose": "in a close-up portrait",
+      "order": 40
+    },
+    "turnaround": {
+      "label": "Turnaround sheet",
+      "tags": "character turnaround, reference sheet, multiple views, front view, side view, back view",
+      "prose": "laid out as a character turnaround reference sheet with front, side and back views",
+      "order": 50
+    },
+    "sprite": {
+      "label": "Sprite sheet",
+      "tags": "sprite sheet, multiple poses, game asset, grid layout",
+      "prose": "laid out as a game sprite sheet",
+      "order": 60
+    },
+    "pose": {
+      "label": "Use pose & direction below",
+      "tags": "",
+      "prose": "",
+      "order": 70
+    }
+  }
+}

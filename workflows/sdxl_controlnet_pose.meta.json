@@ -1,0 +1,36 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · ControlNet pose (OpenPose)",
+  "description": "Animagine XL posed by a reference image: an OpenPose skeleton is extracted from %POSE_IMAGE% and enforced with the xinsir ControlNet Union ProMax (strength 0.9 until 80%).",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "controlnet",
+    "pose",
+    "anime",
+    "sdxl"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "controlnet": [
+      "xinsir-controlnet-union-sdxl-promax.safetensors"
+    ]
+  },
+  "images": {
+    "POSE_IMAGE": {
+      "label": "Pose reference",
+      "hint": "A full-body image of anyone in the pose you want; an OpenPose skeleton is extracted from it (shown in the gallery too)."
+    }
+  },
+  "overrideSampling": false,
+  "order": 150,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

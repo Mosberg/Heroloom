@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/named-colors.schema.json",
+  "title": "content/named-colors",
+  "description": "Named colours used to describe raw hex palettes. A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "description": "key → value"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

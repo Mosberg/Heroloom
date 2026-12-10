@@ -1,0 +1,119 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Built-in art styles. Add your own as new files in this folder.",
+  "entries": {
+    "pixel": {
+      "label": "Pixel art (LPC sprite)",
+      "tags": "pixel art, 16-bit, game sprite, limited palette, crisp pixels, clean outlines",
+      "prose": "rendered as crisp 16-bit pixel art",
+      "neg": "blurry, smooth shading, anti-aliasing, gradient, 3d render, photorealistic, jpeg artifacts",
+      "order": 10
+    },
+    "fantasy": {
+      "label": "Fantasy illustration",
+      "tags": "fantasy art, detailed digital illustration, painterly",
+      "prose": "painted as a detailed fantasy illustration",
+      "neg": "photo, 3d render",
+      "order": 20
+    },
+    "concept": {
+      "label": "Character concept art",
+      "tags": "character concept art, character design, clean linework, flat colors",
+      "prose": "presented as clean character concept art",
+      "neg": "photo, busy background",
+      "order": 30
+    },
+    "anime": {
+      "label": "Anime / cel-shaded",
+      "tags": "anime style, cel shading, clean lineart, vibrant colors",
+      "prose": "drawn in a vibrant anime cel-shaded style",
+      "neg": "realistic, photo, 3d",
+      "order": 40
+    },
+    "jrpg": {
+      "label": "JRPG portrait",
+      "tags": "jrpg character art, anime portrait, game art, soft shading",
+      "prose": "styled like a JRPG character portrait",
+      "neg": "realistic, photo",
+      "order": 50
+    },
+    "chibi": {
+      "label": "Chibi",
+      "tags": "chibi, super deformed, cute, big head",
+      "prose": "drawn as a cute chibi figure",
+      "neg": "realistic proportions, photo",
+      "order": 60
+    },
+    "painterly": {
+      "label": "Oil painting",
+      "tags": "oil painting, painterly, visible brushstrokes, classical composition",
+      "prose": "rendered as a classical oil painting",
+      "neg": "photo, 3d, anime, flat colors",
+      "order": 70
+    },
+    "watercolor": {
+      "label": "Watercolor",
+      "tags": "watercolor illustration, soft washes, paper texture",
+      "prose": "painted in soft watercolor washes",
+      "neg": "3d, photo, harsh lines",
+      "order": 80
+    },
+    "ink": {
+      "label": "Ink & wash",
+      "tags": "ink illustration, ink wash, cross-hatching, monochrome accents",
+      "prose": "inked with cross-hatched linework",
+      "neg": "3d, photo",
+      "order": 90
+    },
+    "comic": {
+      "label": "Comic book",
+      "tags": "comic book art, bold inks, halftone, dynamic",
+      "prose": "drawn as bold comic-book art",
+      "neg": "photo, 3d, blurry",
+      "order": 100
+    },
+    "storybook": {
+      "label": "Storybook",
+      "tags": "storybook illustration, whimsical, gouache, soft colors",
+      "prose": "illustrated like a whimsical storybook",
+      "neg": "photo, gritty, 3d",
+      "order": 110
+    },
+    "darkfantasy": {
+      "label": "Dark fantasy",
+      "tags": "dark fantasy, grim, moody, dramatic chiaroscuro, highly detailed",
+      "prose": "depicted in a grim dark-fantasy style",
+      "neg": "cute, chibi, bright cheerful colors",
+      "order": 120
+    },
+    "stylized3d": {
+      "label": "Stylized 3D",
+      "tags": "stylized 3d render, octane render, subsurface scattering, game character",
+      "prose": "rendered as a stylized 3D game character",
+      "neg": "2d, flat, sketch, pixel art",
+      "order": 130
+    },
+    "lowpoly": {
+      "label": "Low-poly 3D",
+      "tags": "low poly, flat shaded 3d, faceted",
+      "prose": "built as a low-poly 3D model",
+      "neg": "high detail texture, photo",
+      "order": 140
+    },
+    "photoreal": {
+      "label": "Photorealistic",
+      "tags": "photorealistic, cinematic photo, realistic skin texture, 85mm lens, sharp focus",
+      "prose": "captured as a photorealistic, cinematic photograph",
+      "neg": "anime, cartoon, illustration, painting, drawing, 3d render, cgi, doll",
+      "order": 150
+    },
+    "none": {
+      "label": "(no style tags)",
+      "tags": "",
+      "prose": "",
+      "neg": "",
+      "order": 160
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · sprite-guided ControlNet (lineart)",
+  "description": "Uses the live sprite preview as a soft layout guide (anime lineart, strength 0.55 until 60%): same silhouette, pose and outfit placement as the sprite, fully redrawn in Animagine style. Unlike img2img, colours come from the prompt.",
+  "family": "illustrious",
+  "mode": "img2img",
+  "tags": [
+    "controlnet",
+    "sprite",
+    "lineart",
+    "anime",
+    "sdxl"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5,
+    "denoise": 1
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "controlnet": [
+      "xinsir-controlnet-union-sdxl-promax.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 180,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

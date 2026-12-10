@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · Animagine hires (model upscale + refine)",
+  "description": "Base render, 4x-AnimeSharp upscale resampled to ×1.5, then an 18-step 0.35-denoise refinement. The classic high-quality anime pipeline; fits 8 GB at 832×1216.",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "anime",
+    "sdxl",
+    "hires",
+    "quality"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "upscale_models": [
+      "4x-AnimeSharp.pth"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 110,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

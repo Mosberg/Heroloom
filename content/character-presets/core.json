@@ -1,0 +1,140 @@
+{
+  "$schema": "../../schema/content/character-presets.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Example characters listed under ★ Presets → Examples. `state` is merged over the default character; slot ids are paths under assets/spritesheet_definitions.",
+  "entries": {
+    "hedge-knight": {
+      "name": "Hedge knight",
+      "description": "A weathered knight-errant in plate",
+      "order": 10,
+      "state": {
+        "bodyType": "muscular",
+        "identity": {
+          "name": "Ser Aldous",
+          "role": "hedge knight",
+          "personality": "weary, honourable, dry-humoured"
+        },
+        "slots": {
+          "hair": {
+            "id": "hair/bald/hair_buzzcut",
+            "variant": "",
+            "weight": 1
+          },
+          "beard": {
+            "id": "hair/beards/beards_medium",
+            "variant": "",
+            "weight": 1
+          },
+          "armour": {
+            "id": "torso/armour/torso_armour_plate",
+            "variant": "",
+            "weight": 1
+          },
+          "legs": {
+            "id": "legs/legs_armour",
+            "variant": "",
+            "weight": 1
+          },
+          "shoes": {
+            "id": "feet/feet_armour",
+            "variant": "",
+            "weight": 1
+          },
+          "weapon": {
+            "id": "weapons/sword/weapon_sword_longsword",
+            "variant": "longsword",
+            "weight": 1
+          },
+          "cape": {
+            "id": "torso/cape/cape_tattered",
+            "variant": "",
+            "weight": 1
+          }
+        },
+        "colors": {
+          "hair": "hair.ulpc.chestnut",
+          "beard": "hair.ulpc.chestnut",
+          "armour": "metal.ulpc.steel",
+          "legs": "metal.ulpc.steel",
+          "shoes": "metal.ulpc.iron",
+          "cape": "cloth.ulpc.maroon"
+        },
+        "traits": {
+          "scar": "cheek",
+          "condition": "travel-worn"
+        },
+        "scene": {
+          "style": "fantasy",
+          "background": "battlefield",
+          "lighting": "dramatic",
+          "animation": "combat"
+        }
+      }
+    },
+    "court-mage": {
+      "name": "Court mage",
+      "description": "An elderly wizard with a crystal staff",
+      "order": 20,
+      "state": {
+        "bodyType": "male",
+        "identity": {
+          "name": "Magister Orrin",
+          "role": "court mage",
+          "personality": "absent-minded, brilliant, kindly"
+        },
+        "slots": {
+          "head": {
+            "id": "head/heads/human/heads_human_male_elderly",
+            "variant": "",
+            "weight": 1
+          },
+          "hair": {
+            "id": "hair/long/hair_long_straight",
+            "variant": "",
+            "weight": 1
+          },
+          "beard": {
+            "id": "hair/beards/beards_winter",
+            "variant": "",
+            "weight": 1
+          },
+          "hat": {
+            "id": "headwear/hats/magic/hat_magic_wizard",
+            "variant": "",
+            "weight": 1
+          },
+          "clothes": {
+            "id": "torso/shirts/torso_clothes_robe",
+            "variant": "",
+            "weight": 1
+          },
+          "weapon": {
+            "id": "weapons/magic/weapon_magic_diamond",
+            "variant": "",
+            "weight": 1
+          },
+          "weapon_magic_crystal": {
+            "id": "weapons/magic/weapon_magic_crystal",
+            "variant": "",
+            "weight": 1
+          }
+        },
+        "colors": {
+          "hair": "hair.ulpc.white",
+          "beard": "hair.ulpc.white",
+          "hat": "cloth.ulpc.navy",
+          "clothes": "cloth.ulpc.navy"
+        },
+        "traits": {
+          "aura": "arcane"
+        },
+        "scene": {
+          "style": "storybook",
+          "background": "arcane",
+          "lighting": "magic",
+          "animation": "spellcast"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "../../schema/content/expressions.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Keyed by the lower-case expression item name without ' alt'.",
+  "entries": {
+    "angry": {
+      "prose": "an angry scowl and furrowed brows",
+      "tags": "angry, furrowed brow, scowling",
+      "order": 10
+    },
+    "blush": {
+      "prose": "flushed, blushing cheeks",
+      "tags": "blush, embarrassed",
+      "order": 20
+    },
+    "closed eyes": {
+      "prose": "peacefully closed eyes",
+      "tags": "closed eyes",
+      "order": 30
+    },
+    "closing eyes": {
+      "prose": "heavy-lidded, half-closed eyes",
+      "tags": "half-closed eyes, sleepy",
+      "order": 40
+    },
+    "rolling eyes": {
+      "prose": "an exasperated eye-roll",
+      "tags": "rolling eyes, exasperated",
+      "order": 50
+    },
+    "happy": {
+      "prose": "a warm, happy smile",
+      "tags": "smile, happy",
+      "order": 60
+    },
+    "looking left": {
+      "prose": "a sidelong glance to the left",
+      "tags": "looking to the side",
+      "order": 70
+    },
+    "looking right": {
+      "prose": "a sidelong glance to the right",
+      "tags": "looking to the side",
+      "order": 80
+    },
+    "neutral": {
+      "prose": "a calm, neutral expression",
+      "tags": "neutral expression, calm",
+      "order": 90
+    },
+    "sad": {
+      "prose": "a downcast, sorrowful expression",
+      "tags": "sad, downcast eyes",
+      "order": 100
+    },
+    "shame": {
+      "prose": "an ashamed, embarrassed look",
+      "tags": "ashamed, looking down",
+      "order": 110
+    },
+    "shock": {
+      "prose": "a shocked, wide-eyed expression",
+      "tags": "surprised, wide-eyed, open mouth",
+      "order": 120
+    },
+    "tears": {
+      "prose": "tears streaming down the cheeks",
+      "tags": "crying, tears",
+      "order": 130
+    }
+  }
+}

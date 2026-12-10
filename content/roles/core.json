@@ -1,0 +1,102 @@
+{
+  "$schema": "../../schema/content/roles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "knight": {
+      "label": "knight",
+      "order": 10
+    },
+    "wizard": {
+      "label": "wizard",
+      "order": 20
+    },
+    "ranger": {
+      "label": "ranger",
+      "order": 30
+    },
+    "rogue": {
+      "label": "rogue",
+      "order": 40
+    },
+    "cleric": {
+      "label": "cleric",
+      "order": 50
+    },
+    "bard": {
+      "label": "bard",
+      "order": 60
+    },
+    "blacksmith": {
+      "label": "blacksmith",
+      "order": 70
+    },
+    "merchant": {
+      "label": "merchant",
+      "order": 80
+    },
+    "farmer": {
+      "label": "farmer",
+      "order": 90
+    },
+    "pirate-captain": {
+      "label": "pirate captain",
+      "order": 100
+    },
+    "noble": {
+      "label": "noble",
+      "order": 110
+    },
+    "monk": {
+      "label": "monk",
+      "order": 120
+    },
+    "necromancer": {
+      "label": "necromancer",
+      "order": 130
+    },
+    "alchemist": {
+      "label": "alchemist",
+      "order": 140
+    },
+    "sellsword": {
+      "label": "sellsword",
+      "order": 150
+    },
+    "innkeeper": {
+      "label": "innkeeper",
+      "order": 160
+    },
+    "scholar": {
+      "label": "scholar",
+      "order": 170
+    },
+    "hunter": {
+      "label": "hunter",
+      "order": 180
+    },
+    "samurai": {
+      "label": "samurai",
+      "order": 190
+    },
+    "gladiator": {
+      "label": "gladiator",
+      "order": 200
+    },
+    "druid": {
+      "label": "druid",
+      "order": 210
+    },
+    "paladin": {
+      "label": "paladin",
+      "order": 220
+    },
+    "sailor": {
+      "label": "sailor",
+      "order": 230
+    },
+    "royal-guard": {
+      "label": "royal guard",
+      "order": 240
+    }
+  }
+}

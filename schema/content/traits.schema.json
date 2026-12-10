@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/traits.schema.json",
+  "title": "content/traits",
+  "description": "Extra appearance traits that are not sprite layers (freckles, scars, tattoos, aura…). Shown in Character → Extra traits. A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Select label."
+              },
+              "section": {
+                "type": "string",
+                "description": "Where it reads in the description: face, body, aura or style."
+              },
+              "options": {
+                "type": "object",
+                "description": "option id → { label, prose, tags }",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "Option label."
+                    },
+                    "prose": {
+                      "type": "string",
+                      "description": "Description fragment, e.g. \"a dusting of freckles\"."
+                    },
+                    "tags": {
+                      "type": "string",
+                      "description": "SD tags."
+                    },
+                    "neg": {
+                      "type": "string",
+                      "description": "Optional negative tags."
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "prose",
+                    "tags"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "label",
+              "section",
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Select label."
+        },
+        "section": {
+          "type": "string",
+          "description": "Where it reads in the description: face, body, aura or style."
+        },
+        "options": {
+          "type": "object",
+          "description": "option id → { label, prose, tags }",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Option label."
+              },
+              "prose": {
+                "type": "string",
+                "description": "Description fragment, e.g. \"a dusting of freckles\"."
+              },
+              "tags": {
+                "type": "string",
+                "description": "SD tags."
+              },
+              "neg": {
+                "type": "string",
+                "description": "Optional negative tags."
+              }
+            },
+            "required": [
+              "label",
+              "prose",
+              "tags"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "section",
+        "options"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/embeddings.schema.json",
+  "title": "content/embeddings",
+  "description": "Negative textual-inversion embeddings offered as checkboxes. The id is the embedding name. A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Optional display label."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Optional display label."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

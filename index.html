@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heroloom: weave sprite heroes into words, prompts & art</title>
+  <meta name="description" content="Heroloom builds characters from every LPC sprite asset and weaves them into detailed visual descriptions, Stable Diffusion prompts, LM Studio tasks and ComfyUI renders.">
+  <meta name="author" content="Mosberg (https://github.com/Mosberg)">
+  <meta name="theme-color" content="#121419">
+  <meta property="og:title" content="Heroloom">
+  <meta property="og:description" content="Weave sprite heroes into words, prompts & art. LPC sprites · SD prompts · LM Studio · ComfyUI.">
+  <meta property="og:image" content="brand/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="app/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="brand/logo.svg" alt="" width="38" height="38">
+      <div>
+        <h1>Hero<span class="accent">loom</span></h1>
+        <p class="tagline">Weave sprite heroes into words, prompts & art · <span id="stat-items">…</span> LPC assets · by <a href="https://github.com/Mosberg" target="_blank" rel="noopener">Mosberg</a></p>
+      </div>
+    </div>
+    <div class="actions">
+      <div class="split">
+        <button id="btn-random" class="primary" title="Randomize unlocked slots (R)">🎲 Randomize</button>
+        <select id="theme" title="Randomizer theme" aria-label="Randomizer theme"></select>
+      </div>
+      <button id="btn-colors" title="Re-roll colours only (C)">🎨 Colors</button>
+      <button id="btn-undo" title="Undo (Ctrl+Z)">↶</button>
+      <button id="btn-redo" title="Redo (Ctrl+Y)">↷</button>
+      <div class="menu">
+        <button id="btn-presets" aria-haspopup="true">★ Presets</button>
+        <div class="menu-pop" id="presets-pop" hidden></div>
+      </div>
+      <button id="btn-share" title="Copy a shareable link">🔗 Share</button>
+      <button id="btn-import" title="Import a character JSON">⇪ Import</button>
+      <button id="btn-reset" class="ghost" title="Reset to the default character">Reset</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ===================== customizer ===================== -->
+    <section class="panel editor" aria-label="Customizer">
+      <nav class="tabs" role="tablist" data-tabs="editor">
+        <button role="tab" data-tab="character" aria-selected="true">Character</button>
+        <button role="tab" data-tab="appearance">Appearance</button>
+        <button role="tab" data-tab="scene">Scene & Style</button>
+        <button role="tab" data-tab="prompt">Prompt</button>
+        <button role="tab" data-tab="batch">Batch</button>
+        <button role="tab" data-tab="lmstudio">LM Studio</button>
+        <button role="tab" data-tab="comfy">ComfyUI</button>
+        <button role="tab" data-tab="assets">Assets</button>
+      </nav>
+      <div class="tab-body" data-pane="character" id="pane-character"></div>
+      <div class="tab-body" data-pane="appearance" id="pane-appearance" hidden>
+        <div class="appearance-tools">
+          <input type="search" id="slot-search" placeholder="Search slots and items, e.g. “katana”, “hood”, “braid”" aria-label="Search slots and items">
+          <label class="chk"><input type="checkbox" id="only-selected"> Equipped only</label>
+          <button id="btn-expand" class="ghost small">Expand all</button>
+          <button id="btn-clear" class="ghost small" title="Unequip every unlocked slot except body and head">Strip</button>
+        </div>
+        <div id="groups"></div>
+      </div>
+      <div class="tab-body" data-pane="scene" id="pane-scene" hidden></div>
+      <div class="tab-body" data-pane="prompt" id="pane-prompt" hidden></div>
+      <div class="tab-body" data-pane="batch" id="pane-batch" hidden></div>
+      <div class="tab-body" data-pane="lmstudio" id="pane-lmstudio" hidden></div>
+      <div class="tab-body" data-pane="comfy" id="pane-comfy" hidden></div>
+      <div class="tab-body" data-pane="assets" id="pane-assets" hidden></div>
+    </section>
+
+    <!-- ===================== preview ===================== -->
+    <section class="panel stage" aria-label="Preview">
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="sprite" width="320" height="320" aria-label="Animated sprite preview"></canvas>
+        <div class="canvas-hud">
+          <span id="hud-layers"></span>
+        </div>
+      </div>
+      <div class="stage-controls">
+        <select id="anim" aria-label="Animation"></select>
+        <div class="dirpad" role="group" aria-label="Direction">
+          <button data-dir="up" title="Back">▲</button>
+          <button data-dir="left" title="Left">◀</button>
+          <button data-dir="down" title="Front">▼</button>
+          <button data-dir="right" title="Right">▶</button>
+        </div>
+        <button id="btn-play" class="small" title="Play / pause">❚❚</button>
+        <select id="bg" aria-label="Preview background">
+          <option value="checker">Checker</option><option value="dark">Dark</option><option value="light">Light</option><option value="grass">Grass</option>
+        </select>
+        <button id="btn-png" class="small" title="Download this frame as a PNG (img2img / ControlNet reference)">⬇ PNG</button>
+      </div>
+      <p class="summary" id="summary"></p>
+      <div id="warnings"></div>
+      <div class="chips" id="chips" aria-label="Equipped"></div>
+    </section>
+
+    <!-- ===================== output ===================== -->
+    <section class="panel output" aria-label="Generated output">
+      <nav class="tabs" role="tablist" data-tabs="output">
+        <button role="tab" data-tab="desc" aria-selected="true">Description</button>
+        <button role="tab" data-tab="pos">Positive</button>
+        <button role="tab" data-tab="neg">Negative</button>
+        <button role="tab" data-tab="params">A1111</button>
+        <button role="tab" data-tab="tags">Tags</button>
+        <button role="tab" data-tab="card">Card</button>
+        <button role="tab" data-tab="json">JSON</button>
+        <button role="tab" data-tab="credits">Credits</button>
+        <button role="tab" data-tab="ai">✦ AI</button>
+        <button role="tab" data-tab="renders">Renders</button>
+      </nav>
+      <div class="out-head">
+        <span class="out-meta" id="out-meta"></span>
+        <div class="out-actions">
+          <button id="btn-copy" class="small primary">Copy</button>
+          <button id="btn-dl" class="small">Download</button>
+        </div>
+      </div>
+      <div class="out-body" id="out-body"></div>
+      <div class="quick">
+        <div class="quick-row"><b>Positive</b><span class="tok" id="tok-pos"></span><button class="small ghost" data-copy="pos">Copy</button></div>
+        <div class="quick-row"><b>Negative</b><span class="tok" id="tok-neg"></span><button class="small ghost" data-copy="neg">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Heroloom © 2026 <a href="https://github.com/Mosberg" target="_blank" rel="noopener">Mosberg</a> · MIT · sprite art by the <a href="https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator" target="_blank" rel="noopener">LPC contributors</a> (see Credits tab)</footer>
+  <div id="popover" class="popover" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">This page needs JavaScript.</p></noscript>
+  <script type="module" src="app/app.js"></script>
+</body>
+</html>

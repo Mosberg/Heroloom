@@ -1,0 +1,25 @@
+{
+  "$schema": "../../schema/content/backgrounds.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Example pack: several entries in one file.",
+  "entries": {
+    "sky-islands": {
+      "label": "Sky islands",
+      "tags": "floating islands, waterfalls, clouds, blue sky",
+      "prose": "on a floating island high above the clouds",
+      "order": 155
+    },
+    "elven-ruins": {
+      "label": "Elven ruins",
+      "tags": "overgrown elven ruins, ivy, marble columns, soft sunlight",
+      "prose": "among overgrown elven ruins",
+      "order": 156
+    },
+    "blacksmith": {
+      "label": "Blacksmith forge",
+      "tags": "blacksmith forge, anvil, glowing coals, sparks",
+      "prose": "beside a glowing blacksmith's forge",
+      "order": 157
+    }
+  }
+}

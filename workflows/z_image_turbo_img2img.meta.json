@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · sprite → illustration (img2img)",
+  "description": "Uploads the live sprite preview as the init image and repaints it at the chosen denoise (0.55–0.75 keeps the pose and colours). Mode switches to img2img automatically.",
+  "family": "zimage",
+  "mode": "img2img",
+  "tags": [
+    "img2img",
+    "sprite"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 10,
+    "cfg": 1,
+    "denoise": 0.65
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 50,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

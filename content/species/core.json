@@ -1,0 +1,147 @@
+{
+  "$schema": "../../schema/content/species.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "First match (by order) against the head item name wins.",
+  "entries": {
+    "human": {
+      "match": "human",
+      "species": "human",
+      "tag": "human",
+      "anthro": false,
+      "order": 10
+    },
+    "boar": {
+      "match": "boar",
+      "species": "boar-folk (anthropomorphic boar)",
+      "tag": "anthro boar, tusks, snout",
+      "anthro": true,
+      "order": 20
+    },
+    "wartotaur": {
+      "match": "wartotaur",
+      "species": "warthog-headed minotaur",
+      "tag": "minotaur, warthog head, tusks",
+      "anthro": true,
+      "order": 30
+    },
+    "minotaur": {
+      "match": "minotaur",
+      "species": "minotaur",
+      "tag": "minotaur, bull head, horns",
+      "anthro": true,
+      "order": 40
+    },
+    "wolf": {
+      "match": "wolf",
+      "species": "wolf-folk (anthropomorphic wolf)",
+      "tag": "anthro wolf, wolf head, muzzle",
+      "anthro": true,
+      "order": 50
+    },
+    "goblin": {
+      "match": "goblin",
+      "species": "goblin",
+      "tag": "goblin, pointy ears",
+      "anthro": false,
+      "order": 60
+    },
+    "orc": {
+      "match": "orc",
+      "species": "orc",
+      "tag": "orc, tusks",
+      "anthro": false,
+      "order": 70
+    },
+    "troll": {
+      "match": "troll",
+      "species": "troll",
+      "tag": "troll, large nose",
+      "anthro": false,
+      "order": 80
+    },
+    "mouse": {
+      "match": "mouse",
+      "species": "mouse-folk (anthropomorphic mouse)",
+      "tag": "anthro mouse, mouse ears",
+      "anthro": true,
+      "order": 90
+    },
+    "rat": {
+      "match": "rat",
+      "species": "rat-folk (anthropomorphic rat)",
+      "tag": "anthro rat, rat snout",
+      "anthro": true,
+      "order": 100
+    },
+    "pig": {
+      "match": "pig",
+      "species": "pig-folk (anthropomorphic pig)",
+      "tag": "anthro pig, pig snout",
+      "anthro": true,
+      "order": 110
+    },
+    "rabbit": {
+      "match": "rabbit",
+      "species": "rabbit-folk (anthropomorphic rabbit)",
+      "tag": "anthro rabbit, long rabbit ears",
+      "anthro": true,
+      "order": 120
+    },
+    "sheep": {
+      "match": "sheep",
+      "species": "sheep-folk (anthropomorphic sheep)",
+      "tag": "anthro sheep, curled horns, wool",
+      "anthro": true,
+      "order": 130
+    },
+    "alien": {
+      "match": "alien",
+      "species": "alien",
+      "tag": "alien, large head",
+      "anthro": false,
+      "order": 140
+    },
+    "lizard": {
+      "match": "lizard",
+      "species": "lizardfolk",
+      "tag": "lizardfolk, reptilian, scales",
+      "anthro": true,
+      "order": 150
+    },
+    "frankenstein": {
+      "match": "frankenstein",
+      "species": "flesh golem",
+      "tag": "flesh golem, stitches, bolts in neck",
+      "anthro": false,
+      "order": 160
+    },
+    "jack": {
+      "match": "jack",
+      "species": "pumpkin-headed being",
+      "tag": "jack-o'-lantern head, pumpkin head",
+      "anthro": false,
+      "order": 170
+    },
+    "skeleton": {
+      "match": "skeleton",
+      "species": "skeleton",
+      "tag": "skeleton, skull",
+      "anthro": false,
+      "order": 180
+    },
+    "vampire": {
+      "match": "vampire",
+      "species": "vampire",
+      "tag": "vampire, pale, fangs",
+      "anthro": false,
+      "order": 190
+    },
+    "zombie": {
+      "match": "zombie",
+      "species": "zombie",
+      "tag": "zombie, undead",
+      "anthro": false,
+      "order": 200
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "$schema": "../../schema/content/hair-tags.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "afro": {
+      "match": "afro|jewfro",
+      "tags": "afro",
+      "order": 10
+    },
+    "cornrows": {
+      "match": "cornrow",
+      "tags": "cornrows",
+      "order": 20
+    },
+    "dreadlocks": {
+      "match": "dread",
+      "tags": "dreadlocks",
+      "order": 30
+    },
+    "flattop": {
+      "match": "flat top",
+      "tags": "flattop",
+      "order": 40
+    },
+    "twists": {
+      "match": "twists",
+      "tags": "twists",
+      "order": 50
+    },
+    "balding": {
+      "match": "balding",
+      "tags": "balding",
+      "order": 60
+    },
+    "buzz-cut": {
+      "match": "buzz",
+      "tags": "buzz cut",
+      "order": 70
+    },
+    "high-and-tight": {
+      "match": "high and tight",
+      "tags": "high and tight",
+      "order": 80
+    },
+    "mohawk": {
+      "match": "hawk",
+      "tags": "mohawk",
+      "order": 90
+    },
+    "bob-cut": {
+      "match": "\\bbob\\b",
+      "tags": "bob cut",
+      "order": 100
+    },
+    "long-bob": {
+      "match": "\\blob\\b",
+      "tags": "long bob",
+      "order": 110
+    },
+    "hair-bun": {
+      "match": "bun",
+      "tags": "hair bun",
+      "order": 120
+    },
+    "braid": {
+      "match": "braid",
+      "tags": "braid",
+      "order": 130
+    },
+    "half-updo": {
+      "match": "half up",
+      "tags": "half updo",
+      "order": 140
+    },
+    "ponytail": {
+      "match": "ponytail",
+      "tags": "ponytail",
+      "order": 150
+    },
+    "topknot": {
+      "match": "topknot",
+      "tags": "topknot",
+      "order": 160
+    },
+    "curly-hair": {
+      "match": "curl",
+      "tags": "curly hair",
+      "order": 170
+    },
+    "wavy-hair": {
+      "match": "wavy",
+      "tags": "wavy hair",
+      "order": 180
+    },
+    "twintails": {
+      "match": "bunches|pigtail",
+      "tags": "twintails",
+      "order": 190
+    },
+    "bangs": {
+      "match": "bangs",
+      "tags": "bangs",
+      "order": 200
+    },
+    "messy-hair": {
+      "match": "bedhead|messy|unkempt",
+      "tags": "messy hair",
+      "order": 210
+    },
+    "cowlick": {
+      "match": "cowlick",
+      "tags": "cowlick",
+      "order": 220
+    },
+    "curtained-hair": {
+      "match": "curtain",
+      "tags": "curtained hair",
+      "order": 230
+    },
+    "idol-hairstyle": {
+      "match": "idol",
+      "tags": "idol hairstyle",
+      "order": 240
+    },
+    "mop-top": {
+      "match": "\\bmop\\b",
+      "tags": "mop-top",
+      "order": 250
+    },
+    "pageboy-cut": {
+      "match": "page",
+      "tags": "pageboy cut",
+      "order": 260
+    },
+    "parted-hair": {
+      "match": "part",
+      "tags": "parted hair",
+      "order": 270
+    },
+    "pixie-cut": {
+      "match": "pixie",
+      "tags": "pixie cut",
+      "order": 280
+    },
+    "swept-bangs": {
+      "match": "swoop",
+      "tags": "swept bangs",
+      "order": 290
+    },
+    "spiked-hair": {
+      "match": "spiked|porcupine|liberty",
+      "tags": "spiked hair",
+      "order": 300
+    },
+    "beehive": {
+      "match": "beehive",
+      "tags": "beehive",
+      "order": 310
+    },
+    "princess-hairstyle": {
+      "match": "princess",
+      "tags": "princess hairstyle",
+      "order": 320
+    },
+    "natural-hair": {
+      "match": "natural",
+      "tags": "natural hair",
+      "order": 330
+    },
+    "tied-hair": {
+      "match": "tied",
+      "tags": "tied hair",
+      "order": 340
+    },
+    "loose-hair": {
+      "match": "loose",
+      "tags": "loose hair",
+      "order": 350
+    },
+    "shoulder-length-hair": {
+      "match": "shoulder",
+      "tags": "shoulder-length hair",
+      "order": 360
+    },
+    "very-long-hair": {
+      "match": "xlong|extra-long",
+      "tags": "very long hair",
+      "order": 370
+    },
+    "long-hair": {
+      "match": "\\blong\\b",
+      "tags": "long hair",
+      "order": 380
+    },
+    "short-hair": {
+      "match": "short|plain|single",
+      "tags": "short hair",
+      "order": 390
+    },
+    "hairband": {
+      "match": "band",
+      "tags": "hairband",
+      "order": 400
+    }
+  }
+}

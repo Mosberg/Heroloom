@@ -1,0 +1,60 @@
+{
+  "$schema": "../../schema/content/lighting.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "soft": {
+      "label": "Soft studio",
+      "tags": "soft lighting",
+      "prose": "soft, even light",
+      "order": 10
+    },
+    "dramatic": {
+      "label": "Dramatic rim light",
+      "tags": "dramatic lighting, rim light",
+      "prose": "dramatic rim lighting",
+      "order": 20
+    },
+    "golden": {
+      "label": "Golden hour",
+      "tags": "golden hour, warm sunlight",
+      "prose": "warm golden-hour sunlight",
+      "order": 30
+    },
+    "moon": {
+      "label": "Moonlight",
+      "tags": "moonlight, cool blue tones",
+      "prose": "cool moonlight",
+      "order": 40
+    },
+    "torch": {
+      "label": "Torch / candlelight",
+      "tags": "torchlight, warm flickering light",
+      "prose": "flickering torchlight",
+      "order": 50
+    },
+    "volumetric": {
+      "label": "Volumetric god rays",
+      "tags": "volumetric lighting, god rays",
+      "prose": "shafts of volumetric light",
+      "order": 60
+    },
+    "magic": {
+      "label": "Magical glow",
+      "tags": "magical glow, glowing particles",
+      "prose": "a magical glow and drifting motes of light",
+      "order": 70
+    },
+    "flat": {
+      "label": "Flat / even",
+      "tags": "flat lighting",
+      "prose": "flat, even lighting",
+      "order": 80
+    },
+    "none": {
+      "label": "(unspecified)",
+      "tags": "",
+      "prose": "",
+      "order": 90
+    }
+  }
+}

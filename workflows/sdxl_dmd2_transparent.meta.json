@@ -1,0 +1,34 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · DMD2 fast + transparent PNG",
+  "description": "6-step Animagine/DMD2 render with BiRefNet background removal: anime character cut-outs with alpha in a few seconds.",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "anime",
+    "sdxl",
+    "fast",
+    "transparent",
+    "game asset"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 6,
+    "cfg": 1
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "loras": [
+      "dmd2_sdxl_4step_lora_fp16.safetensors"
+    ],
+    "background_removal": [
+      "birefnet.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 140,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

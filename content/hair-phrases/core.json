@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schema/content/hair-phrases.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "plain": "short, plain cut",
+    "single": "short single-swept cut",
+    "relm short": "short, layered cut",
+    "relm with ponytail": "layered cut with a ponytail",
+    "relm extra-long": "extra-long layered cut",
+    "shoulderl": "shoulder-length cut swept to the left",
+    "shoulderr": "shoulder-length cut swept to the right",
+    "natural": "natural, voluminous texture",
+    "idol": "glossy idol-style cut",
+    "princess": "long, regal princess style",
+    "sara": "long flowing style with side locks",
+    "page": "pageboy cut",
+    "mop": "shaggy mop-top",
+    "halfmessy": "half-messy style",
+    "long band": "long style held back by a band",
+    "bangsshort": "short cut with bangs",
+    "bangslong": "long hair with bangs",
+    "child wavy": "wavy, playful style",
+    "flat top fade": "flat-top fade",
+    "flat top straight": "flat-top",
+    "bunches": "bunches (twin tails)",
+    "jewfro": "voluminous curly afro",
+    "spiked liberty": "liberty spikes",
+    "spiked porcupine": "porcupine spikes",
+    "spiked beehive": "spiked beehive",
+    "high and tight": "high-and-tight military cut"
+  }
+}

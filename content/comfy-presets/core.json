@@ -1,0 +1,152 @@
+{
+  "$schema": "../../schema/content/comfy-presets.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "ComfyUI → Presets buttons. `match` auto-picks installed model files by regex; `file` loads a workflows/ file as custom workflow; `comfy`/`prompt` are merged into the settings. Every workflows/*.json with a .meta.json also gets a button automatically.",
+  "entries": {
+    "zimage-fast": {
+      "name": "Z-Image Turbo · fast (8 steps)",
+      "desc": "UNET + Qwen3-4B CLIP, AuraFlow shift 3, res_multistep/simple, CFG 1",
+      "order": 10,
+      "match": {
+        "unet": "z.?image",
+        "clip": "qwen_3_4b|qwen3.?4b",
+        "vae": "^ae\\."
+      },
+      "comfy": {
+        "workflow": "builtin",
+        "loader": "zimage",
+        "shift": 3,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "hires": false,
+        "mode": "txt2img",
+        "weightDtype": "fp8_e4m3fn",
+        "loras": []
+      },
+      "prompt": {
+        "model": "zimage",
+        "steps": 8,
+        "cfg": 1,
+        "width": 832,
+        "height": 1216
+      }
+    },
+    "zimage-hires": {
+      "name": "Z-Image Turbo · quality + hires",
+      "desc": "10 steps, then a 1.5× hires pass at 0.35 denoise",
+      "order": 20,
+      "match": {
+        "unet": "z.?image",
+        "clip": "qwen_3_4b|qwen3.?4b",
+        "vae": "^ae\\."
+      },
+      "comfy": {
+        "workflow": "builtin",
+        "loader": "zimage",
+        "shift": 3,
+        "sampler": "res_multistep",
+        "scheduler": "simple",
+        "hires": true,
+        "hiresScale": 1.5,
+        "hiresDenoise": 0.35,
+        "mode": "txt2img",
+        "weightDtype": "fp8_e4m3fn",
+        "loras": []
+      },
+      "prompt": {
+        "model": "zimage",
+        "steps": 10,
+        "cfg": 1,
+        "width": 832,
+        "height": 1216
+      }
+    },
+    "sdxl-anime": {
+      "name": "SDXL anime checkpoint (Animagine / Illustrious)",
+      "desc": "Euler a, 28 steps, CFG 5, CLIP skip 2",
+      "order": 40,
+      "match": {
+        "ckpt": "animagine|illustrious|noob|xl"
+      },
+      "comfy": {
+        "workflow": "builtin",
+        "loader": "checkpoint",
+        "sampler": "euler_ancestral",
+        "scheduler": "normal",
+        "clipSkip": 2,
+        "hires": false,
+        "loras": [],
+        "vae": ""
+      },
+      "prompt": {
+        "model": "illustrious",
+        "steps": 28,
+        "cfg": 5,
+        "width": 832,
+        "height": 1216
+      }
+    },
+    "sdxl-dmd2": {
+      "name": "SDXL + DMD2 4-step LoRA",
+      "desc": "Distilled: LCM / sgm_uniform, 6 steps, CFG 1",
+      "order": 50,
+      "match": {
+        "ckpt": "xl"
+      },
+      "loras": [
+        {
+          "match": "dmd2",
+          "model": 1,
+          "clip": 1
+        }
+      ],
+      "comfy": {
+        "workflow": "builtin",
+        "loader": "checkpoint",
+        "sampler": "lcm",
+        "scheduler": "sgm_uniform",
+        "clipSkip": 2,
+        "hires": false,
+        "vae": ""
+      },
+      "prompt": {
+        "model": "illustrious",
+        "steps": 6,
+        "cfg": 1,
+        "width": 832,
+        "height": 1216
+      }
+    },
+    "sprite-img2img": {
+      "name": "Sprite → image (img2img)",
+      "desc": "Uses the preview sprite as init image at 0.6 denoise",
+      "order": 60,
+      "comfy": {
+        "mode": "img2img",
+        "denoise": 0.6,
+        "initScale": 0.85,
+        "initBg": "#808080"
+      }
+    },
+    "batch-4": {
+      "name": "Batch of 4 variations",
+      "desc": "Batch size 4, random seed",
+      "order": 70,
+      "comfy": {
+        "batch": 4
+      },
+      "prompt": {
+        "seed": -1
+      }
+    },
+    "portrait-square": {
+      "name": "Square portrait",
+      "desc": "1024×1024, portrait framing",
+      "order": 80,
+      "prompt": {
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  }
+}

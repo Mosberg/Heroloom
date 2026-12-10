@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · basic (your workflow)",
+  "description": "The original Z-Image Turbo API workflow: 8 steps, res_multistep/simple, CFG 1. Prompt goes into %prompt%; seed, size and batch are auto-patched.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "fast",
+    "basic"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 10,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

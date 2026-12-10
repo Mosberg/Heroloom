@@ -1,0 +1,163 @@
+{
+  "$schema": "../../schema/content/themes.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "any": {
+      "label": "Anything goes",
+      "slots": {},
+      "order": 10
+    },
+    "knight": {
+      "label": "Knight",
+      "slots": {
+        "hat": "helm|armet|bascinet|barbuta|greathelm|sugarloaf|kettle|nasal|norman|spangen",
+        "armour": "plate",
+        "arms": "armour",
+        "shoulders": "pauldron",
+        "legs": "armour",
+        "shoes": "armour",
+        "weapon": "longsword|arming|sword$|mace|flail|halberd",
+        "shield": "heater|kite|crusader|plus",
+        "cape": ".",
+        "visor": ".",
+        "gloves": "."
+      },
+      "order": 20
+    },
+    "wizard": {
+      "label": "Wizard / Mage",
+      "slots": {
+        "hat": "wizard|celestial",
+        "clothes": "robe",
+        "weapon": "staff|wand",
+        "belt": "mage|robe",
+        "beard": ".",
+        "weapon_magic_crystal": ".",
+        "hat_trim": ".",
+        "hat_buckle": ".",
+        "necklace": "."
+      },
+      "order": 30
+    },
+    "pirate": {
+      "label": "Pirate",
+      "slots": {
+        "hat": "tricorne|bicorne|bonnie|cavalier",
+        "bandana": "pirate|bandana",
+        "weapon": "saber|scimitar|rapier|dagger",
+        "facial_eyes": "eyepatch",
+        "prosthesis_hand": "hook",
+        "prosthesis_leg": "peg",
+        "jacket": "frock|trench",
+        "earrings": ".",
+        "sash": "^sash",
+        "shoes": "boots",
+        "hat_overlay": "skull"
+      },
+      "order": 40
+    },
+    "peasant": {
+      "label": "Farmer / Villager",
+      "slots": {
+        "clothes": "tunic|shortsleeve|longsleeve|sleeveless",
+        "weapon": "hoe|shovel|watering|pickaxe|fishing|axe",
+        "apron": "apron",
+        "hat": "leather cap|large hat|kerchief",
+        "headcover": "kerchief",
+        "backpack": "basket",
+        "cargo": "wood|ore",
+        "overalls": ".",
+        "legs": "pants|skirt"
+      },
+      "order": 50
+    },
+    "noble": {
+      "label": "Noble / Royal",
+      "slots": {
+        "hat": "crown|tiara|tophat|bowler|cavalier",
+        "jacket": "frock|collared",
+        "neck": "cravat|jabot|bowtie",
+        "necklace": ".",
+        "earrings": ".",
+        "charm": "gem",
+        "clothes": "formal|blouse|laced",
+        "legs": "formal|belle|straight skirt",
+        "cape": "solid",
+        "dress": "dress",
+        "ring": ".",
+        "jacket_trim": "."
+      },
+      "order": 60
+    },
+    "rogue": {
+      "label": "Rogue / Ranger",
+      "slots": {
+        "hat": "hood",
+        "weapon": "dagger|crossbow|normal|recurve|great|boomerang|slingshot",
+        "cape": ".",
+        "quiver": ".",
+        "armour": "leather",
+        "belt": "leather|double|loose",
+        "gloves": ".",
+        "bracers": ".",
+        "facial_mask": ".",
+        "shoes": "boots"
+      },
+      "order": 70
+    },
+    "monster": {
+      "label": "Monster / Beastfolk",
+      "slots": {
+        "head": "orc|goblin|troll|zombie|skeleton|vampire|minotaur|wolf|lizard|boar|wartotaur|frankenstein|jack|alien",
+        "tail": ".",
+        "horns": ".",
+        "weapon": "club|waraxe|axe|flail|mace|scythe|trident",
+        "clothes": "sleeveless|tanktop|tunic",
+        "bandages": "."
+      },
+      "order": 80
+    },
+    "samurai": {
+      "label": "Samurai / Eastern",
+      "slots": {
+        "dress": "kimono",
+        "sash": "obi",
+        "sash_tie": ".",
+        "weapon": "katana|spear|scythe",
+        "hair": "topknot|bun|ponytail",
+        "ponytail": ".",
+        "socks": "tabi",
+        "shoes": "sandals|slippers"
+      },
+      "order": 90
+    },
+    "legion": {
+      "label": "Legionary / Gladiator",
+      "slots": {
+        "hat": "legion|maximus|centurion",
+        "armour": "legion",
+        "legs": "legion",
+        "shoulders": "legion",
+        "shield": "scutum|spartan|round",
+        "weapon": "spear|arming|sword|trident",
+        "accessory": "plumage|crest",
+        "shoes": "sandals",
+        "cape": "."
+      },
+      "order": 100
+    },
+    "winter": {
+      "label": "Winter festive",
+      "slots": {
+        "hat": "christmas",
+        "jacket": "santa",
+        "hat_trim": "santa",
+        "beard": "winter",
+        "neck": "scarf",
+        "gloves": ".",
+        "shoes": "boots"
+      },
+      "order": 110
+    }
+  }
+}

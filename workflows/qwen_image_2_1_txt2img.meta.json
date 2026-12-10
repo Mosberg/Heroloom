@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Qwen-Image 2.1 · txt2img (int8)",
+  "description": "Qwen-Image 2.1 with the Qwen3-VL 8B text encoder: excellent prompt following and text rendering, natural-language prompts. Heavy on 8 GB (weights are partly offloaded to RAM): ~20 s at 512×768, roughly a minute at 1 MP, plus first-load time.",
+  "family": "qwen",
+  "mode": "txt2img",
+  "tags": [
+    "qwen",
+    "natural language",
+    "quality"
+  ],
+  "recommended": {
+    "width": 896,
+    "height": 1152,
+    "steps": 25,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "qwen_image_2.1_int8_convrot.safetensors"
+    ],
+    "text_encoders": [
+      "qwen3vl_8b_int8_convrot.safetensors"
+    ],
+    "vae": [
+      "qwen_image_2.1_vae_bf16.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 200,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

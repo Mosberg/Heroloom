@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 Mosberg (https://github.com/Mosberg)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Scope and third-party material
+
+The MIT license above covers everything created for Heroloom by Mosberg: the
+application (app/, index.html, serve.mjs), scripts (scripts/), drop-in content
+(content/), ComfyUI workflows and metadata (workflows/), schemas (schema/),
+documentation and agent prompts (*.md, prompts/), and the brand assets (brand/,
+favicon.ico, site.webmanifest).
+
+It does NOT cover assets/. That folder contains the Liberated Pixel Cup (LPC) /
+Universal LPC Spritesheet Character Generator sprite art, palettes and tools by
+their respective authors, under their own licenses (CC-BY-SA 3.0/4.0, GPL 2.0/3.0,
+OGA-BY 3.0/4.0, CC-BY 3.0/4.0, CC0 and others). Per-item authors, licenses and
+source URLs are listed in each file under assets/spritesheet_definitions and in
+the app's Credits tab. If you distribute images made from these sprites, credit
+the artists as their licenses require. The Credits tab and the "credits" export
+produce that list for any character.
+
+AI models used by the workflows (Z-Image Turbo, Animagine XL 4.0, Qwen-Image,
+DMD2, ControlNet Union, IPAdapter, BiRefNet, 4x-AnimeSharp, ...) are not part of
+this repository. They are downloaded separately under their own licenses (see
+workflows/README.md).

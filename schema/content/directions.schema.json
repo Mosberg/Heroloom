@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/directions.schema.json",
+  "title": "content/directions",
+  "description": "Facing directions (ids: up, down, left, right). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "prose": {
+                "type": "string",
+                "description": "Description phrase."
+              },
+              "tags": {
+                "type": "string",
+                "description": "SD tags."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "prose",
+              "tags"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "prose": {
+          "type": "string",
+          "description": "Description phrase."
+        },
+        "tags": {
+          "type": "string",
+          "description": "SD tags."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "prose",
+        "tags"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

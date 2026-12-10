@@ -1,0 +1,26 @@
+{
+  "$schema": "../../schema/content/directions.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "down": {
+      "prose": "facing the viewer",
+      "tags": "front view, facing viewer",
+      "order": 10
+    },
+    "up": {
+      "prose": "seen from behind",
+      "tags": "from behind, back view",
+      "order": 20
+    },
+    "left": {
+      "prose": "turned in profile to the left",
+      "tags": "side view, profile, facing left",
+      "order": 30
+    },
+    "right": {
+      "prose": "turned in profile to the right",
+      "tags": "side view, profile, facing right",
+      "order": 40
+    }
+  }
+}

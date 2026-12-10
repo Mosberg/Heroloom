@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · pixel art",
+  "description": "Renders, snaps to an 8-px grid, quantizes to 32 colours and saves both the 1:1 sprite and an ×8 nearest-neighbour preview. Pick the Pixel art style for best results.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "pixel art",
+    "sprite",
+    "game asset"
+  ],
+  "recommended": {
+    "width": 768,
+    "height": 1024,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 60,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

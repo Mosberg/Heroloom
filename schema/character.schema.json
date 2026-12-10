@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "character.schema.json",
+  "title": "Heroloom character export",
+  "description": "A character exported from Heroloom (https://github.com/Mosberg/heroloom): the editable state plus everything generated from it.",
+  "type": "object",
+  "required": ["generator", "version", "state", "resolved", "description", "prompt"],
+  "properties": {
+    "generator": { "enum": ["heroloom", "lpc-character-describer"], "description": "lpc-character-describer = exports from before the rename" },
+    "version": { "type": "integer", "minimum": 1 },
+    "state": {
+      "type": "object",
+      "required": ["bodyType", "slots", "colors", "identity", "scene", "prompt"],
+      "properties": {
+        "bodyType": { "enum": ["male", "female", "teen", "child", "muscular", "pregnant"] },
+        "matchBody": { "type": "boolean" },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" }, "gender": { "enum": ["auto", "masculine", "feminine", "androgynous"] },
+            "age": { "type": "string" }, "height": { "type": "string" }, "build": { "type": "string" }, "role": { "type": "string" },
+            "personality": { "type": "string" }, "backstory": { "type": "string" }, "marks": { "type": "string" }, "extraTags": { "type": "string" }
+          }
+        },
+        "traits": {
+          "description": "trait id (content/traits) → option id; non-sprite appearance details such as scars, freckles, tattoos, aura",
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "slots": {
+          "description": "type_name → selected item (id = path under assets/spritesheet_definitions without .json)",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object", "required": ["id"],
+            "properties": { "id": { "type": "string" }, "variant": { "type": "string" }, "weight": { "type": "number", "minimum": 0.1, "maximum": 2 } }
+          }
+        },
+        "colors": {
+          "description": "colour channel → \"<material>.<version>.<name>\" palette key, or \"\" for the item's own colours",
+          "type": "object", "additionalProperties": { "type": "string", "pattern": "^$|^[a-z]+\\.[a-z]+\\.[A-Za-z0-9_ ]+$" }
+        },
+        "scene": { "type": "object" },
+        "prompt": { "type": "object" },
+        "random": { "type": "object" },
+        "locks": { "type": "object", "additionalProperties": { "type": "boolean" } },
+        "lm": { "type": "object", "description": "LM Studio connection & sampling settings" },
+        "comfy": { "type": "object", "description": "ComfyUI connection, loader, workflow and per-node overrides" },
+        "ai": { "type": "object", "description": "Stored LM Studio results and whether they replace the generated text" }
+      }
+    },
+    "resolved": {
+      "type": "object",
+      "properties": {
+        "bodyType": { "type": "string" }, "species": { "type": "string" }, "gender": { "type": "string" }, "age": { "type": "string" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["slot", "id", "name"],
+            "properties": {
+              "slot": { "type": "string" }, "id": { "type": "string" }, "name": { "type": "string" }, "variant": { "type": "string" },
+              "weight": { "type": "number" }, "colors": { "type": "object", "additionalProperties": { "type": "string" } },
+              "description": { "type": "string" }, "available": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "description": { "type": "string" },
+    "summary": { "type": "string" },
+    "prompt": {
+      "type": "object", "required": ["positive", "negative"],
+      "properties": {
+        "positive": { "type": "string" }, "negative": { "type": "string" }, "model": { "type": "string" },
+        "steps": { "type": "integer" }, "cfg": { "type": "number" }, "sampler": { "type": "string" },
+        "seed": { "type": "integer" }, "width": { "type": "integer" }, "height": { "type": "integer" }
+      }
+    }
+  }
+}

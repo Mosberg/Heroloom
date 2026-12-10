@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/models.schema.json",
+  "title": "content/models",
+  "description": "Prompt families / checkpoint conventions (Prompt → Model family). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Name in the UI."
+              },
+              "quality": {
+                "type": "string",
+                "description": "Quality tags prepended to the positive prompt."
+              },
+              "negQuality": {
+                "type": "string",
+                "description": "Quality tags for the negative prompt."
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Default [width, height]."
+              },
+              "cfg": {
+                "type": "number",
+                "description": "Default CFG / guidance."
+              },
+              "steps": {
+                "type": "integer",
+                "description": "Default steps."
+              },
+              "sampler": {
+                "type": "string",
+                "description": "Default A1111 sampler label (Euler a, DPM++ 2M Karras, …)."
+              },
+              "natural": {
+                "type": "boolean",
+                "description": "true = the model reads natural language (positive prompt is written as prose)."
+              },
+              "comfySampler": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 2,
+                "maxItems": 2,
+                "description": "Optional ComfyUI [sampler_name, scheduler] default."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "label",
+              "quality",
+              "negQuality",
+              "size",
+              "cfg",
+              "steps",
+              "sampler",
+              "natural"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Name in the UI."
+        },
+        "quality": {
+          "type": "string",
+          "description": "Quality tags prepended to the positive prompt."
+        },
+        "negQuality": {
+          "type": "string",
+          "description": "Quality tags for the negative prompt."
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Default [width, height]."
+        },
+        "cfg": {
+          "type": "number",
+          "description": "Default CFG / guidance."
+        },
+        "steps": {
+          "type": "integer",
+          "description": "Default steps."
+        },
+        "sampler": {
+          "type": "string",
+          "description": "Default A1111 sampler label (Euler a, DPM++ 2M Karras, …)."
+        },
+        "natural": {
+          "type": "boolean",
+          "description": "true = the model reads natural language (positive prompt is written as prose)."
+        },
+        "comfySampler": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Optional ComfyUI [sampler_name, scheduler] default."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "quality",
+        "negQuality",
+        "size",
+        "cfg",
+        "steps",
+        "sampler",
+        "natural"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

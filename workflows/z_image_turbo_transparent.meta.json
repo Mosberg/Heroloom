@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · transparent PNG",
+  "description": "8-step Z-Image Turbo render, then BiRefNet background removal: saves an RGBA PNG ready to drop into a game. Tip: use a plain background in Scene.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "transparent",
+    "game asset",
+    "fast"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ],
+    "background_removal": [
+      "birefnet.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 20,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

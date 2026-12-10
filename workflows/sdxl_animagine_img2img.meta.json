@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "SDXL · Animagine sprite → anime (img2img)",
+  "description": "Repaints the live sprite preview with Animagine XL at the chosen denoise (0.6–0.75). Keeps silhouette, pose and colour blocking.",
+  "family": "illustrious",
+  "mode": "img2img",
+  "tags": [
+    "anime",
+    "sdxl",
+    "img2img",
+    "sprite"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 30,
+    "cfg": 5,
+    "denoise": 0.68
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 130,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

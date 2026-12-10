@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · ControlNet pose",
+  "description": "Z-Image Turbo posed by a reference image via the Fun ControlNet Union (lite, 8-step): OpenPose skeleton from %POSE_IMAGE%, strength 0.8.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "controlnet",
+    "pose",
+    "fast"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ],
+    "model_patches": [
+      "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors"
+    ]
+  },
+  "images": {
+    "POSE_IMAGE": {
+      "label": "Pose reference",
+      "hint": "A full-body image of anyone in the pose you want; an OpenPose skeleton is extracted from it (shown in the gallery too)."
+    }
+  },
+  "overrideSampling": false,
+  "order": 80,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

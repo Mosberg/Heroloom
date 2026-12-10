@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/content/themes.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "id": "necromancer",
+  "label": "Necromancer",
+  "slots": {
+    "clothes": "robe",
+    "weapon": "scythe|staff|wand",
+    "hat": "hood",
+    "cape": "tattered",
+    "necklace": ".",
+    "head": "human|skeleton|vampire|zombie"
+  },
+  "order": 110
+}

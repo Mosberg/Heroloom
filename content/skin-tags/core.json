@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/content/skin-tags.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "light": "pale skin",
+    "black": "dark skin",
+    "brown": "dark-skinned",
+    "coffee": "dark skin",
+    "olive": "olive skin",
+    "porcelain": "pale skin",
+    "ivory": "pale skin"
+  }
+}

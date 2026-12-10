@@ -1,0 +1,76 @@
+{
+  "$schema": "../../schema/content/groups.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "body": {
+      "label": "Body & Species",
+      "icon": "🧍",
+      "order": 10
+    },
+    "head": {
+      "label": "Head & Face",
+      "icon": "🙂",
+      "order": 20
+    },
+    "hair": {
+      "label": "Hair & Facial Hair",
+      "icon": "💇",
+      "order": 30
+    },
+    "headwear": {
+      "label": "Headwear",
+      "icon": "🎩",
+      "order": 40
+    },
+    "face": {
+      "label": "Face Accessories",
+      "icon": "👓",
+      "order": 50
+    },
+    "neck": {
+      "label": "Neck & Jewelry",
+      "icon": "📿",
+      "order": 60
+    },
+    "torso": {
+      "label": "Torso & Outerwear",
+      "icon": "👕",
+      "order": 70
+    },
+    "arms": {
+      "label": "Arms & Hands",
+      "icon": "🧤",
+      "order": 80
+    },
+    "waist": {
+      "label": "Waist",
+      "icon": "🎗️",
+      "order": 90
+    },
+    "legs": {
+      "label": "Legs",
+      "icon": "👖",
+      "order": 100
+    },
+    "feet": {
+      "label": "Feet",
+      "icon": "👢",
+      "order": 110
+    },
+    "back": {
+      "label": "Back & Carry",
+      "icon": "🎒",
+      "order": 120
+    },
+    "gear": {
+      "label": "Weapons & Shields",
+      "icon": "⚔️",
+      "order": 130
+    },
+    "extras": {
+      "label": "Wounds, Aids & Misc",
+      "icon": "🩹",
+      "order": 140
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/content/color-moods.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "none": {
+      "label": "(unspecified)",
+      "tags": "",
+      "order": 10
+    },
+    "vibrant": {
+      "label": "Vibrant",
+      "tags": "vibrant colors, saturated",
+      "order": 20
+    },
+    "muted": {
+      "label": "Muted / earthy",
+      "tags": "muted colors, earthy tones",
+      "order": 30
+    },
+    "pastel": {
+      "label": "Pastel",
+      "tags": "pastel colors",
+      "order": 40
+    },
+    "dark": {
+      "label": "Dark & moody",
+      "tags": "dark color palette, low key",
+      "order": 50
+    },
+    "mono": {
+      "label": "Monochrome",
+      "tags": "monochrome",
+      "order": 60
+    }
+  }
+}

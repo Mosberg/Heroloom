@@ -1,0 +1,211 @@
+{
+  "$schema": "../../schema/content/traits.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Appearance details that are not sprite layers. Each trait is a select in Character → Extra traits.",
+  "entries": {
+    "skin-detail": {
+      "label": "Skin detail",
+      "section": "face",
+      "order": 10,
+      "options": {
+        "freckles": {
+          "label": "Freckles",
+          "prose": "a dusting of freckles across the nose and cheeks",
+          "tags": "freckles"
+        },
+        "moles": {
+          "label": "Beauty mark",
+          "prose": "a small beauty mark near the mouth",
+          "tags": "mole under mouth"
+        },
+        "weathered": {
+          "label": "Weathered",
+          "prose": "sun-weathered, wind-burned skin",
+          "tags": "weathered skin, tanned"
+        },
+        "scales": {
+          "label": "Patches of scales",
+          "prose": "patches of fine iridescent scales along the cheekbones",
+          "tags": "scales on face, iridescent scales"
+        }
+      }
+    },
+    "scar": {
+      "label": "Scar",
+      "section": "face",
+      "order": 20,
+      "options": {
+        "cheek": {
+          "label": "Cheek scar",
+          "prose": "a pale scar slashing across one cheek",
+          "tags": "scar on cheek"
+        },
+        "eye": {
+          "label": "Scar over eye",
+          "prose": "an old scar running vertically through one eyebrow and eyelid",
+          "tags": "scar across eye"
+        },
+        "lip": {
+          "label": "Split-lip scar",
+          "prose": "a small scar splitting the upper lip",
+          "tags": "scar on lip"
+        },
+        "nose": {
+          "label": "Broken nose",
+          "prose": "a nose that has clearly been broken more than once",
+          "tags": "crooked nose"
+        }
+      }
+    },
+    "eye-detail": {
+      "label": "Eye detail",
+      "section": "face",
+      "order": 30,
+      "options": {
+        "glowing": {
+          "label": "Glowing eyes",
+          "prose": "eyes that glow faintly from within",
+          "tags": "glowing eyes"
+        },
+        "heterochromia": {
+          "label": "Heterochromia",
+          "prose": "mismatched eyes of two different colours",
+          "tags": "heterochromia"
+        },
+        "slit": {
+          "label": "Slit pupils",
+          "prose": "narrow, cat-like slit pupils",
+          "tags": "slit pupils"
+        },
+        "tired": {
+          "label": "Dark circles",
+          "prose": "heavy, sleepless dark circles under the eyes",
+          "tags": "dark circles, tired eyes"
+        },
+        "kohl": {
+          "label": "Kohl-lined",
+          "prose": "eyes rimmed in dark kohl",
+          "tags": "eyeliner, kohl"
+        }
+      }
+    },
+    "tattoo": {
+      "label": "Tattoos & markings",
+      "section": "body",
+      "order": 40,
+      "options": {
+        "tribal": {
+          "label": "Tribal arm tattoos",
+          "prose": "bold tribal tattoos winding down the arms",
+          "tags": "tribal tattoo, arm tattoo"
+        },
+        "runes": {
+          "label": "Glowing runes",
+          "prose": "arcane runes tattooed on the skin, glowing softly",
+          "tags": "glowing runes, rune tattoos"
+        },
+        "face-paint": {
+          "label": "War paint",
+          "prose": "streaks of war paint across the face",
+          "tags": "war paint, facepaint"
+        },
+        "clan-mark": {
+          "label": "Clan mark on brow",
+          "prose": "a small clan sigil inked on the forehead",
+          "tags": "forehead mark"
+        }
+      }
+    },
+    "build-detail": {
+      "label": "Physique detail",
+      "section": "body",
+      "order": 50,
+      "options": {
+        "broad": {
+          "label": "Broad shoulders",
+          "prose": "broad, powerful shoulders",
+          "tags": "broad shoulders"
+        },
+        "wiry": {
+          "label": "Wiry, sinewy",
+          "prose": "a wiry, sinewy frame",
+          "tags": "wiry, lean muscle"
+        },
+        "scarred-body": {
+          "label": "Battle-scarred",
+          "prose": "arms crossed with old battle scars",
+          "tags": "scars on arms"
+        },
+        "posture-proud": {
+          "label": "Proud posture",
+          "prose": "a proud, upright bearing",
+          "tags": "confident pose, upright posture"
+        },
+        "posture-hunched": {
+          "label": "Hunched",
+          "prose": "a slightly hunched, wary posture",
+          "tags": "hunched"
+        }
+      }
+    },
+    "aura": {
+      "label": "Aura / effect",
+      "section": "aura",
+      "order": 60,
+      "options": {
+        "arcane": {
+          "label": "Arcane motes",
+          "prose": "drifting motes of arcane light",
+          "tags": "magic particles, glowing motes"
+        },
+        "fire": {
+          "label": "Embers",
+          "prose": "a swirl of glowing embers",
+          "tags": "embers, fire particles"
+        },
+        "frost": {
+          "label": "Frost",
+          "prose": "a breath of frost and drifting snowflakes",
+          "tags": "frost, snowflakes, cold breath"
+        },
+        "shadow": {
+          "label": "Shadow wisps",
+          "prose": "wisps of shadow curling around the figure",
+          "tags": "dark aura, shadow wisps"
+        },
+        "holy": {
+          "label": "Holy radiance",
+          "prose": "a soft halo of holy radiance",
+          "tags": "holy light, radiant aura, halo"
+        }
+      }
+    },
+    "condition": {
+      "label": "Condition",
+      "section": "style",
+      "order": 70,
+      "options": {
+        "pristine": {
+          "label": "Pristine",
+          "prose": "Their clothes and gear look pristine and well cared for.",
+          "tags": "clean clothes, pristine"
+        },
+        "travel-worn": {
+          "label": "Travel-worn",
+          "prose": "Their gear is dusty and travel-worn.",
+          "tags": "dirty clothes, worn clothing, dust"
+        },
+        "battle-damaged": {
+          "label": "Battle-damaged",
+          "prose": "Their gear is dented, torn and splattered from recent battle.",
+          "tags": "torn clothes, damaged armor, battle-worn"
+        },
+        "rain-soaked": {
+          "label": "Rain-soaked",
+          "prose": "They are soaked through from the rain.",
+          "tags": "wet, wet hair, wet clothes, rain"
+        }
+      }
+    }
+  }
+}

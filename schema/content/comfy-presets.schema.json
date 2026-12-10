@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/comfy-presets.schema.json",
+  "title": "content/comfy-presets",
+  "description": "ComfyUI generation presets (ComfyUI → Presets). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Button title."
+              },
+              "desc": {
+                "type": "string",
+                "description": "Button subtitle."
+              },
+              "match": {
+                "type": "object",
+                "description": "Auto-pick installed files: ckpt / unet / clip / vae → regex.",
+                "additionalProperties": {
+                  "type": "string",
+                  "format": "regex"
+                }
+              },
+              "loras": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "match": {
+                      "type": "string",
+                      "format": "regex",
+                      "description": "LoRA filename (JavaScript regular expression source, matched case-insensitively)"
+                    },
+                    "model": {
+                      "type": "number",
+                      "description": "Model strength."
+                    },
+                    "clip": {
+                      "type": "number",
+                      "description": "CLIP strength."
+                    }
+                  },
+                  "required": [
+                    "match"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "file": {
+                "type": "string",
+                "description": "Optional workflows/… file to load as custom workflow."
+              },
+              "comfy": {
+                "type": "object",
+                "description": "Partial ComfyUI settings (see app/integrations.js COMFY_DEFAULTS)."
+              },
+              "prompt": {
+                "type": "object",
+                "description": "Partial Prompt-tab settings: model, steps, cfg, sampler, width, height, seed."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "name",
+              "desc"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Button title."
+        },
+        "desc": {
+          "type": "string",
+          "description": "Button subtitle."
+        },
+        "match": {
+          "type": "object",
+          "description": "Auto-pick installed files: ckpt / unet / clip / vae → regex.",
+          "additionalProperties": {
+            "type": "string",
+            "format": "regex"
+          }
+        },
+        "loras": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "match": {
+                "type": "string",
+                "format": "regex",
+                "description": "LoRA filename (JavaScript regular expression source, matched case-insensitively)"
+              },
+              "model": {
+                "type": "number",
+                "description": "Model strength."
+              },
+              "clip": {
+                "type": "number",
+                "description": "CLIP strength."
+              }
+            },
+            "required": [
+              "match"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "file": {
+          "type": "string",
+          "description": "Optional workflows/… file to load as custom workflow."
+        },
+        "comfy": {
+          "type": "object",
+          "description": "Partial ComfyUI settings (see app/integrations.js COMFY_DEFAULTS)."
+        },
+        "prompt": {
+          "type": "object",
+          "description": "Partial Prompt-tab settings: model, steps, cfg, sampler, width, height, seed."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "desc"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

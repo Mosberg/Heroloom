@@ -1,0 +1,21 @@
+{
+  "$schema": "../../schema/content/models.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "id": "qwen",
+  "label": "Qwen-Image (natural language)",
+  "quality": "",
+  "negQuality": "low quality, blurry, deformed, watermark, text",
+  "size": [
+    896,
+    1152
+  ],
+  "cfg": 1,
+  "steps": 25,
+  "sampler": "Euler",
+  "natural": true,
+  "comfySampler": [
+    "euler",
+    "simple"
+  ],
+  "order": 75
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "../../schema/content/negative-presets.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "quality": {
+      "label": "Quality",
+      "tags": "jpeg artifacts, blurry, watermark, signature, text, logo, username, error, cropped",
+      "order": 10
+    },
+    "anatomy": {
+      "label": "Anatomy",
+      "tags": "bad anatomy, bad hands, extra fingers, missing fingers, fused fingers, extra limbs, missing limbs, extra arms, deformed, disfigured, mutated, poorly drawn face, long neck",
+      "order": 20
+    },
+    "composition": {
+      "label": "Composition",
+      "tags": "out of frame, cut off, duplicate, multiple views, cluttered background",
+      "order": 30
+    },
+    "style": {
+      "label": "Style conflicts (auto)",
+      "tags": "",
+      "order": 40
+    },
+    "sfw": {
+      "label": "Safe for work",
+      "tags": "nsfw, nudity, explicit, suggestive",
+      "order": 50
+    },
+    "gore": {
+      "label": "No gore",
+      "tags": "gore, blood, guts",
+      "order": 60
+    }
+  }
+}

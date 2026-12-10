@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "workflows/*.meta.json",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "$comment": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name."
+    },
+    "description": {
+      "type": "string",
+      "description": "What it does."
+    },
+    "family": {
+      "type": "string",
+      "description": "Prompt family id (content/models) applied when loaded, e.g. zimage, illustrious."
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "txt2img",
+        "img2img"
+      ],
+      "description": "img2img workflows get the sprite preview uploaded as %INIT_IMAGE%."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recommended": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "description": "Width."
+        },
+        "height": {
+          "type": "integer",
+          "description": "Height."
+        },
+        "steps": {
+          "type": "integer",
+          "description": "Steps."
+        },
+        "cfg": {
+          "type": "number",
+          "description": "CFG."
+        },
+        "denoise": {
+          "type": "number",
+          "description": "Denoise for img2img."
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "requires": {
+      "type": "object",
+      "description": "Model files the workflow needs, per folder (checkpoints, unet, clip, vae, loras, upscale_models).",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "overrideSampling": {
+      "type": "boolean",
+      "description": "true = Prompt-tab steps/CFG/sampler override the workflow's own."
+    },
+    "images": {
+      "type": "object",
+      "description": "Labels/hints for reference-image placeholders the workflow uses (POSE_IMAGE, REF_IMAGE).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Label in the ComfyUI tab."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Help text."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    "author": {
+      "type": "string",
+      "description": "Who made the workflow (name or URL)."
+    },
+    "order": {
+      "type": "integer",
+      "description": "Sort position (lower first). Optional."
+    }
+  },
+  "required": [
+    "name",
+    "description"
+  ],
+  "additionalProperties": false
+}

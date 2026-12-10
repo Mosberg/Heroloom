@@ -1,0 +1,19 @@
+{
+  "$schema": "../../schema/content/color-words.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "bluegray": "blue-gray",
+    "light_brown": "light brown",
+    "dark_brown": "dark brown",
+    "dark_gray": "dark gray",
+    "ash_brown": "ash brown",
+    "blue_violet": "blue-violet",
+    "bright_green": "bright green",
+    "dark_green": "dark green",
+    "pale_green": "pale green",
+    "zombie_green": "sickly zombie green",
+    "redhead": "auburn",
+    "ulpc": "",
+    "lpcr": ""
+  }
+}

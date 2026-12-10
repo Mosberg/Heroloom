@@ -1,0 +1,134 @@
+# workflows/
+
+*Part of [Heroloom](https://github.com/Mosberg/heroloom), © 2026 [Mosberg](https://github.com/Mosberg), MIT.*
+
+ComfyUI **API-format** workflows. Every `*.json` here appears in the app under
+*ComfyUI → Workflow library*. If it has a `*.meta.json` sidecar, it also gets a ⚙ preset button that loads it with
+the right prompt family, size, steps and mode. No rebuild is needed while `serve.mjs` is running: reload the page.
+
+| Workflow | What it does | Family | Measured (RTX 3070 8 GB, 512×768) |
+| --- | --- | --- | --- |
+| `z_image_turbo_api` | Your original Z-Image Turbo graph (8 steps) | zimage | 25 s incl. first model load |
+| `z_image_turbo_transparent` | Z-Image + BiRefNet background removal → **RGBA PNG** | zimage | ~8 s (estimate: the test run reused cached sampling) |
+| `z_image_turbo_hires` | Base pass + latent ×1.5 + 6-step refine | zimage | 11 s |
+| `z_image_turbo_upscale` | Render + 4x-AnimeSharp → 2× output | zimage | 5 s |
+| `z_image_turbo_img2img` | Sprite preview → illustration (`%INIT_IMAGE%`, `%DENOISE%`) | zimage | 9 s |
+| `z_image_turbo_pixel_art` | Snap to 8-px grid, quantize to 32 colours, 1:1 + ×8 outputs | zimage | 7 s |
+| `z_image_turbo_turnaround` | Wide front / side / back reference sheet | zimage | 12 s |
+| `sdxl_animagine_txt2img` | Animagine XL 4.0, Euler a 28 steps, CFG 5, CLIP skip 2 | illustrious | 16 s |
+| `sdxl_animagine_hires_upscale` | Animagine + 4x-AnimeSharp ×1.5 + 0.35 refine | illustrious | 14 s |
+| `sdxl_dmd2_fast` | Animagine + DMD2 LoRA, LCM 6 steps, CFG 1 | illustrious | 6 s |
+| `sdxl_dmd2_transparent` | DMD2 fast + BiRefNet → RGBA PNG | illustrious | 10 s |
+| `sdxl_animagine_img2img` | Sprite preview → anime illustration | illustrious | 10 s |
+| `qwen_image_2_1_txt2img` | Qwen-Image 2.1 int8, natural language, strong prompt following | qwen | 20 s |
+| `z_image_turbo_controlnet_pose` | Z-Image + Fun ControlNet Union (OpenPose from `%POSE_IMAGE%`) | zimage | 40 s incl. patch load |
+| `z_image_turbo_controlnet_sprite` | Z-Image guided by canny edges of the sprite preview | zimage | 14 s |
+| `sdxl_controlnet_pose` | Animagine + xinsir Union ProMax, OpenPose from `%POSE_IMAGE%` | illustrious | 29 s |
+| `sdxl_controlnet_sprite` | Animagine guided by anime lineart of the sprite preview | illustrious | 16 s |
+| `sdxl_ipadapter_face` | Animagine + IPAdapter Plus Face: keeps the face from `%REF_IMAGE%` | illustrious | 20 s |
+| `sdxl_pose_face_consistent` | **Same character, new pose**: IPAdapter face + ControlNet pose | illustrious | 37 s |
+
+Times come from one `npm run validate:run` pass at 512×768 (~0.4 MP), with models already loaded where the previous
+workflow used them. At 832×1216 (~1 MP), expect roughly 2–2.5× longer. The first run after a model switch adds load time
+(Z-Image ~15 s, Qwen-Image longer).
+
+Check everything against your ComfyUI with `npm run validate` (node types, model files, inputs, links). To render
+each one once, use `npm run validate:run`. Its output goes to ComfyUI's temp folder, not your output folder.
+
+## Placeholders
+
+Put these strings anywhere in node inputs. Names are case-insensitive, and a whole-string placeholder in a numeric
+input becomes a number.
+
+| Placeholder | Value | Aliases |
+| --- | --- | --- |
+| `%POSITIVE%` | positive prompt (or the AI prompt when enabled) | `%PROMPT%` `%TEXT%` `%POS%` |
+| `%NEGATIVE%` | negative prompt | `%NEG%` `%NEGATIVE_PROMPT%` |
+| `%SEED%` | seed (random per image when the Prompt tab seed is -1) | `%NOISE_SEED%` |
+| `%WIDTH%` `%HEIGHT%` | Prompt-tab size | |
+| `%BATCH%` | batch size | `%BATCH_SIZE%` |
+| `%STEPS%` `%CFG%` `%SAMPLER%` `%SCHEDULER%` | Prompt-tab sampling (avoid these to keep the workflow's own tuned values) | `%GUIDANCE%` `%SAMPLER_NAME%` |
+| `%DENOISE%` | img2img denoise (ComfyUI tab) | |
+| `%INIT_IMAGE%` | uploaded sprite preview (img2img and sprite-guided workflows) | `%IMAGE%` |
+| `%POSE_IMAGE%` | pose reference image (ComfyUI → Reference images, or 🕺 on a render) | `%POSE%` `%CONTROL_IMAGE%` |
+| `%REF_IMAGE%` | character / face reference image (Reference images, or 👤 on a render) | `%FACE_IMAGE%` `%REFERENCE_IMAGE%` |
+| `%PREFIX%` | output filename prefix | `%FILENAME_PREFIX%` |
+| `%CHECKPOINT%` | checkpoint chosen in the ComfyUI tab | `%CKPT%` |
+| `%DESCRIPTION%` | the written description | |
+
+Inputs without a placeholder are **auto-patched**: KSampler seed, the CLIPTextEncode nodes wired to its
+positive and negative inputs, `Empty*LatentImage` size and batch, and `LoadImage` in img2img mode. Every input of
+every node can also be overridden in *ComfyUI → Node settings*. Overrides are stored per workflow.
+
+## The `.meta.json` sidecar
+
+Optional, but it is what turns a file into a one-click preset. Schema: `schema/workflow-meta.schema.json`.
+
+```json
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · transparent PNG",
+  "description": "What it does and when to use it (shown in the app).",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": ["transparent", "game asset"],
+  "recommended": { "width": 832, "height": 1216, "steps": 8, "cfg": 1 },
+  "requires": { "diffusion_models": ["z_image_turbo_bf16.safetensors"], "background_removal": ["birefnet.safetensors"] },
+  "overrideSampling": false,
+  "order": 20,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}
+```
+
+- `family`: an id from `content/models` (`zimage`, `illustrious`, `sdxl`, `pony`, `flux`, `qwen`…). It selects the prompt style (tags or natural language).
+- `mode: "img2img"`: the app uploads the sprite preview and fills `%INIT_IMAGE%`.
+- `requires`: files per model folder. The app warns when one isn't installed, and `npm run validate` reports it.
+- `overrideSampling: true`: Prompt-tab steps, CFG and sampler replace the workflow's own.
+- `images`: label and hint per reference-image placeholder, e.g.
+  `{ "POSE_IMAGE": { "label": "Pose reference", "hint": "A full-body image in the pose you want" } }`.
+  The app shows an upload slot for each (Upload… / Sprite preview / Latest render) and refuses to queue while one is empty.
+  Placeholders used in the graph get a slot even without this field.
+- `author`: who made the workflow. `npm run new` fills it from `package.json`.
+
+## Adding a workflow
+
+1. Build it in ComfyUI. Enable *Settings → Dev mode*, then use *Workflow → Export (API)*.
+2. Save the file here, or scaffold one: `npm run new -- workflow my_workflow --from workflows/z_image_turbo_api.json`.
+3. Replace the prompt text with `%POSITIVE%` (and `%NEGATIVE%`), and the seed with `%SEED%`. Do the same for width
+   and height, or let auto-patch handle them. Set `SaveImage.filename_prefix` to `%PREFIX%`.
+4. For reference images, put `%POSE_IMAGE%` or `%REF_IMAGE%` in a `LoadImage.image` input and describe them under
+   `images` in the meta.
+5. Add a `.meta.json`, then run `npm run validate`. `npm run validate:run` uploads `scripts/fixtures/pose.png` and
+   `reference.png` for these placeholders (override with `--pose <file>` / `--ref <file>`).
+
+## Models used here
+
+The download URLs are the official ones referenced by ComfyUI's bundled templates.
+
+| File | Folder | Source |
+| --- | --- | --- |
+| `z_image_turbo_bf16.safetensors` | diffusion_models | https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/diffusion_models/z_image_turbo_bf16.safetensors |
+| `qwen_3_4b.safetensors` | text_encoders | https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors |
+| `ae.safetensors` | vae | https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors |
+| `animagine-xl-4.0-opt.safetensors` | checkpoints | https://huggingface.co/cagliostrolab/animagine-xl-4.0 |
+| `dmd2_sdxl_4step_lora_fp16.safetensors` | loras | https://huggingface.co/tianweiy/DMD2/resolve/main/dmd2_sdxl_4step_lora_fp16.safetensors |
+| `4x-AnimeSharp.pth` | upscale_models | https://huggingface.co/Kim2091/AnimeSharp/resolve/main/4x-AnimeSharp.pth |
+| `birefnet.safetensors` | background_removal | https://huggingface.co/Comfy-Org/BiRefNet/resolve/main/background_removal/birefnet.safetensors |
+| `qwen_image_2.1_int8_convrot.safetensors` | diffusion_models | https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_int8_convrot.safetensors |
+| `qwen3vl_8b_int8_convrot.safetensors` | text_encoders | https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors |
+| `qwen_image_2.1_vae_bf16.safetensors` | vae | https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors |
+| `Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors` | model_patches | https://huggingface.co/alibaba-pai/Z-Image-Turbo-Fun-Controlnet-Union-2.1/resolve/main/Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors |
+| `xinsir-controlnet-union-sdxl-promax.safetensors` | controlnet | https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/resolve/main/diffusion_pytorch_model_promax.safetensors (rename) |
+| `ip-adapter-plus-face_sdxl_vit-h.safetensors` | ipadapter | https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors |
+| `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` | clip_vision | https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors (rename) |
+
+The background-removal nodes (`LoadBackgroundRemovalModel`, `RemoveBackground`) and the Z-Image ControlNet nodes
+(`ModelPatchLoader`, `ZImageFunControlnet`) are core ComfyUI nodes (0.4x+). Everything up to `qwen_image_2_1_txt2img`
+needs no custom nodes. The reference-image workflows need two widely used node packs (install them with ComfyUI Manager):
+
+| Pack | Used for | Workflows |
+| --- | --- | --- |
+| [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) | `OpenposePreprocessor`, `AnimeLineArtPreprocessor`, `CannyEdgePreprocessor` | all `*controlnet*`, `sdxl_pose_face_consistent` |
+| [ComfyUI_IPAdapter_plus](https://github.com/cubiq/ComfyUI_IPAdapter_plus) | `IPAdapterUnifiedLoader`, `IPAdapterAdvanced`, `PrepImageForClipVision` | `sdxl_ipadapter_face`, `sdxl_pose_face_consistent` |
+
+The preprocessor (annotator) weights download themselves on first use. `npm run validate` names any missing node or model.

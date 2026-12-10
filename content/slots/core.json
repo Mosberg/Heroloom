@@ -1,0 +1,722 @@
+{
+  "$schema": "../../schema/content/slots.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Keyed by sprite type_name.",
+  "entries": {
+    "body": {
+      "label": "Body",
+      "group": "body",
+      "prob": 1,
+      "order": 10
+    },
+    "shadow": {
+      "label": "Ground Shadow",
+      "group": "extras",
+      "prob": 0,
+      "order": 20
+    },
+    "tail": {
+      "label": "Tail",
+      "group": "body",
+      "noun": "tail",
+      "prob": 0.06,
+      "order": 30
+    },
+    "wings": {
+      "label": "Wings",
+      "group": "body",
+      "noun": "wings",
+      "prob": 0.05,
+      "order": 40
+    },
+    "wings_dots": {
+      "label": "Wing Dots",
+      "group": "body",
+      "noun": "wing spots",
+      "prob": 0.5,
+      "parent": "wings",
+      "order": 50
+    },
+    "wings_edge": {
+      "label": "Wing Edge",
+      "group": "body",
+      "noun": "wing edging",
+      "prob": 0.5,
+      "parent": "wings",
+      "order": 60
+    },
+    "head": {
+      "label": "Head / Species",
+      "group": "head",
+      "prob": 1,
+      "order": 70
+    },
+    "expression": {
+      "label": "Expression",
+      "group": "head",
+      "prob": 0.9,
+      "order": 80
+    },
+    "expression_crying": {
+      "label": "Tears",
+      "group": "head",
+      "prob": 0.03,
+      "order": 90
+    },
+    "eyes": {
+      "label": "Special Eyes",
+      "group": "head",
+      "prob": 0.02,
+      "order": 100
+    },
+    "eyebrows": {
+      "label": "Eyebrows",
+      "group": "head",
+      "noun": "eyebrows",
+      "prob": 0.4,
+      "order": 110
+    },
+    "nose": {
+      "label": "Nose",
+      "group": "head",
+      "noun": "nose",
+      "prob": 0.3,
+      "order": 120
+    },
+    "ears": {
+      "label": "Ears",
+      "group": "head",
+      "noun": "ears",
+      "prob": 0.15,
+      "order": 130
+    },
+    "ears_inner": {
+      "label": "Inner Ears",
+      "group": "head",
+      "noun": "inner ears",
+      "prob": 0.5,
+      "parent": "ears",
+      "order": 140
+    },
+    "furry_ears": {
+      "label": "Animal Ears",
+      "group": "head",
+      "noun": "ears",
+      "prob": 0.05,
+      "order": 150
+    },
+    "furry_ears_skin": {
+      "label": "Animal Ear Skin",
+      "group": "head",
+      "prob": 0.5,
+      "parent": "furry_ears",
+      "order": 160
+    },
+    "horns": {
+      "label": "Horns",
+      "group": "head",
+      "noun": "horns",
+      "prob": 0.05,
+      "order": 170
+    },
+    "fins": {
+      "label": "Fins",
+      "group": "head",
+      "noun": "fins",
+      "prob": 0.03,
+      "order": 180
+    },
+    "wrinkles": {
+      "label": "Wrinkles",
+      "group": "head",
+      "prob": 0.05,
+      "order": 190
+    },
+    "hair": {
+      "label": "Hairstyle",
+      "group": "hair",
+      "prob": 0.92,
+      "order": 200
+    },
+    "hairextl": {
+      "label": "Hair Extension (L)",
+      "group": "hair",
+      "prob": 0.05,
+      "order": 210
+    },
+    "hairextr": {
+      "label": "Hair Extension (R)",
+      "group": "hair",
+      "prob": 0.05,
+      "order": 220
+    },
+    "ponytail": {
+      "label": "Topknot",
+      "group": "hair",
+      "prob": 0.04,
+      "order": 230
+    },
+    "updo": {
+      "label": "Bun",
+      "group": "hair",
+      "prob": 0.04,
+      "order": 240
+    },
+    "hairtie": {
+      "label": "Hair Tie",
+      "group": "hair",
+      "prob": 0.05,
+      "order": 250
+    },
+    "hairtie_rune": {
+      "label": "Hair Tie Rune",
+      "group": "hair",
+      "noun": "rune",
+      "prob": 0.3,
+      "parent": "hairtie",
+      "order": 260
+    },
+    "beard": {
+      "label": "Beard",
+      "group": "hair",
+      "prob": 0.2,
+      "order": 270
+    },
+    "mustache": {
+      "label": "Mustache",
+      "group": "hair",
+      "prob": 0.15,
+      "order": 280
+    },
+    "hat": {
+      "label": "Hat / Helmet / Hood",
+      "group": "headwear",
+      "prob": 0.45,
+      "order": 290
+    },
+    "hat_trim": {
+      "label": "Hat Trim",
+      "group": "headwear",
+      "prob": 0.5,
+      "parent": "hat",
+      "order": 300
+    },
+    "hat_accessory": {
+      "label": "Hat Accessory",
+      "group": "headwear",
+      "prob": 0.4,
+      "parent": "hat",
+      "order": 310
+    },
+    "hat_overlay": {
+      "label": "Hat Emblem",
+      "group": "headwear",
+      "prob": 0.3,
+      "parent": "hat",
+      "order": 320
+    },
+    "hat_buckle": {
+      "label": "Hat Buckle",
+      "group": "headwear",
+      "prob": 0.4,
+      "parent": "hat",
+      "order": 330
+    },
+    "accessory": {
+      "label": "Helmet Ornament",
+      "group": "headwear",
+      "prob": 0.25,
+      "parent": "hat",
+      "order": 340
+    },
+    "visor": {
+      "label": "Helmet Visor",
+      "group": "headwear",
+      "prob": 0.25,
+      "parent": "hat",
+      "order": 350
+    },
+    "bandana": {
+      "label": "Bandana",
+      "group": "headwear",
+      "prob": 0.08,
+      "order": 360
+    },
+    "bandana_overlay": {
+      "label": "Bandana Emblem",
+      "group": "headwear",
+      "prob": 0.3,
+      "parent": "bandana",
+      "order": 370
+    },
+    "headcover": {
+      "label": "Headband / Kerchief",
+      "group": "headwear",
+      "prob": 0.08,
+      "order": 380
+    },
+    "headcover_rune": {
+      "label": "Headband Rune",
+      "group": "headwear",
+      "noun": "rune",
+      "prob": 0.3,
+      "parent": "headcover",
+      "order": 390
+    },
+    "facial_eyes": {
+      "label": "Eyewear / Eyepatch",
+      "group": "face",
+      "prob": 0.1,
+      "order": 400
+    },
+    "facial_mask": {
+      "label": "Mask",
+      "group": "face",
+      "prob": 0.04,
+      "order": 410
+    },
+    "facial_left": {
+      "label": "Monocle (L)",
+      "group": "face",
+      "prob": 0.03,
+      "order": 420
+    },
+    "facial_left_trim": {
+      "label": "Monocle Frame (L)",
+      "group": "face",
+      "prob": 0.5,
+      "parent": "facial_left",
+      "order": 430
+    },
+    "facial_right": {
+      "label": "Monocle (R)",
+      "group": "face",
+      "prob": 0.03,
+      "order": 440
+    },
+    "facial_right_trim": {
+      "label": "Monocle Frame (R)",
+      "group": "face",
+      "prob": 0.5,
+      "parent": "facial_right",
+      "order": 450
+    },
+    "earrings": {
+      "label": "Earrings",
+      "group": "neck",
+      "noun": "earrings",
+      "prob": 0.12,
+      "order": 460
+    },
+    "earring_left": {
+      "label": "Earring (L)",
+      "group": "neck",
+      "prob": 0.05,
+      "order": 470
+    },
+    "earring_right": {
+      "label": "Earring (R)",
+      "group": "neck",
+      "prob": 0.05,
+      "order": 480
+    },
+    "neck": {
+      "label": "Neckwear",
+      "group": "neck",
+      "prob": 0.15,
+      "order": 490
+    },
+    "necklace": {
+      "label": "Necklace",
+      "group": "neck",
+      "prob": 0.15,
+      "order": 500
+    },
+    "charm": {
+      "label": "Amulet / Gem",
+      "group": "neck",
+      "prob": 0.12,
+      "order": 510
+    },
+    "clothes": {
+      "label": "Shirt / Tunic / Robe",
+      "group": "torso",
+      "noun": "shirt",
+      "prob": 0.92,
+      "nounWords": [
+        "shirt",
+        "tunic",
+        "robe",
+        "blouse",
+        "tanktop",
+        "cardigan",
+        "polo",
+        "t-shirt",
+        "scoop",
+        "longsleeve"
+      ],
+      "order": 520
+    },
+    "sleeves": {
+      "label": "Sleeve Overlay",
+      "group": "torso",
+      "noun": "sleeves",
+      "prob": 0.1,
+      "order": 530
+    },
+    "vest": {
+      "label": "Vest / Bodice",
+      "group": "torso",
+      "prob": 0.15,
+      "order": 540
+    },
+    "jacket": {
+      "label": "Coat / Jacket",
+      "group": "torso",
+      "prob": 0.2,
+      "nounWords": [
+        "coat",
+        "cloak",
+        "tabard"
+      ],
+      "order": 550
+    },
+    "jacket_trim": {
+      "label": "Coat Trim",
+      "group": "torso",
+      "prob": 0.5,
+      "parent": "jacket",
+      "order": 560
+    },
+    "jacket_collar": {
+      "label": "Coat Collar",
+      "group": "torso",
+      "prob": 0.5,
+      "parent": "jacket",
+      "order": 570
+    },
+    "jacket_pockets": {
+      "label": "Coat Pockets",
+      "group": "torso",
+      "prob": 0.4,
+      "parent": "jacket",
+      "order": 580
+    },
+    "dress": {
+      "label": "Dress / Kimono",
+      "group": "torso",
+      "prob": 0.12,
+      "nounWords": [
+        "dress",
+        "kimono"
+      ],
+      "order": 590
+    },
+    "dress_sleeves": {
+      "label": "Dress Sleeves",
+      "group": "torso",
+      "prob": 0.5,
+      "parent": "dress",
+      "order": 600
+    },
+    "dress_sleeves_trim": {
+      "label": "Dress Sleeve Trim",
+      "group": "torso",
+      "prob": 0.5,
+      "parent": "dress",
+      "order": 610
+    },
+    "dress_trim": {
+      "label": "Dress Trim",
+      "group": "torso",
+      "prob": 0.5,
+      "parent": "dress",
+      "order": 620
+    },
+    "armour": {
+      "label": "Body Armour",
+      "group": "torso",
+      "noun": "armour",
+      "prob": 0.2,
+      "order": 630
+    },
+    "chainmail": {
+      "label": "Chainmail",
+      "group": "torso",
+      "prob": 0.1,
+      "order": 640
+    },
+    "bandages": {
+      "label": "Bandages",
+      "group": "torso",
+      "prob": 0.03,
+      "order": 650
+    },
+    "cape": {
+      "label": "Cape",
+      "group": "back",
+      "noun": "cape",
+      "prob": 0.18,
+      "order": 660
+    },
+    "cape_trim": {
+      "label": "Cape Trim",
+      "group": "back",
+      "prob": 0.5,
+      "parent": "cape",
+      "order": 670
+    },
+    "overalls": {
+      "label": "Overalls / Suspenders",
+      "group": "torso",
+      "prob": 0.06,
+      "order": 680
+    },
+    "arms": {
+      "label": "Arm Armour",
+      "group": "arms",
+      "noun": "arm armour",
+      "prob": 0.12,
+      "order": 690
+    },
+    "bauldron": {
+      "label": "Bauldron",
+      "group": "arms",
+      "prob": 0.06,
+      "order": 700
+    },
+    "shoulders": {
+      "label": "Shoulder Piece",
+      "group": "arms",
+      "prob": 0.12,
+      "order": 710
+    },
+    "bracers": {
+      "label": "Bracers",
+      "group": "arms",
+      "prob": 0.12,
+      "order": 720
+    },
+    "wrists": {
+      "label": "Cuffs",
+      "group": "arms",
+      "prob": 0.08,
+      "order": 730
+    },
+    "gloves": {
+      "label": "Gloves",
+      "group": "arms",
+      "prob": 0.18,
+      "order": 740
+    },
+    "ring": {
+      "label": "Ring",
+      "group": "arms",
+      "prob": 0.08,
+      "order": 750
+    },
+    "belt": {
+      "label": "Belt",
+      "group": "waist",
+      "prob": 0.4,
+      "nounWords": [
+        "belt"
+      ],
+      "order": 760
+    },
+    "sash": {
+      "label": "Sash / Obi",
+      "group": "waist",
+      "prob": 0.08,
+      "order": 770
+    },
+    "sash_tie": {
+      "label": "Sash Knot",
+      "group": "waist",
+      "prob": 0.5,
+      "parent": "sash",
+      "order": 780
+    },
+    "buckles": {
+      "label": "Buckles",
+      "group": "waist",
+      "prob": 0.1,
+      "order": 790
+    },
+    "apron": {
+      "label": "Apron / Overskirt",
+      "group": "waist",
+      "prob": 0.06,
+      "order": 800
+    },
+    "legs": {
+      "label": "Pants / Skirt",
+      "group": "legs",
+      "prob": 0.95,
+      "nounWords": [
+        "pants",
+        "skirt",
+        "hose",
+        "leggings",
+        "shorts",
+        "pantaloons"
+      ],
+      "order": 810
+    },
+    "socks": {
+      "label": "Socks",
+      "group": "feet",
+      "prob": 0.1,
+      "order": 820
+    },
+    "shoes": {
+      "label": "Footwear",
+      "group": "feet",
+      "prob": 0.9,
+      "nounWords": [
+        "boots",
+        "shoes",
+        "sandals",
+        "slippers",
+        "hoofs",
+        "ghillies"
+      ],
+      "order": 830
+    },
+    "shoes_toe": {
+      "label": "Toe Plating",
+      "group": "feet",
+      "prob": 0.05,
+      "order": 840
+    },
+    "backpack": {
+      "label": "Backpack",
+      "group": "back",
+      "prob": 0.1,
+      "order": 850
+    },
+    "backpack_straps": {
+      "label": "Pack Straps",
+      "group": "back",
+      "prob": 0.5,
+      "parent": "backpack",
+      "order": 860
+    },
+    "cargo": {
+      "label": "Pack Cargo",
+      "group": "back",
+      "prob": 0.4,
+      "parent": "backpack",
+      "order": 870
+    },
+    "quiver": {
+      "label": "Quiver",
+      "group": "back",
+      "noun": "quiver",
+      "prob": 0.08,
+      "order": 880
+    },
+    "weapon": {
+      "label": "Weapon / Tool",
+      "group": "gear",
+      "prob": 0.55,
+      "order": 890
+    },
+    "weapon_magic_crystal": {
+      "label": "Staff Crystal",
+      "group": "gear",
+      "prob": 0.3,
+      "parent": "weapon",
+      "order": 900
+    },
+    "ammo": {
+      "label": "Ammo",
+      "group": "gear",
+      "prob": 0.3,
+      "parent": "weapon",
+      "order": 910
+    },
+    "shield": {
+      "label": "Shield",
+      "group": "gear",
+      "noun": "shield",
+      "prob": 0.15,
+      "order": 920
+    },
+    "shield_trim": {
+      "label": "Shield Trim",
+      "group": "gear",
+      "prob": 0.5,
+      "parent": "shield",
+      "order": 930
+    },
+    "shield_pattern": {
+      "label": "Shield Heraldry",
+      "group": "gear",
+      "prob": 0.5,
+      "parent": "shield",
+      "order": 940
+    },
+    "shield_paint": {
+      "label": "Shield Paint",
+      "group": "gear",
+      "prob": 0.4,
+      "parent": "shield",
+      "order": 950
+    },
+    "prosthesis_hand": {
+      "label": "Prosthetic Hand",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 960
+    },
+    "prosthesis_leg": {
+      "label": "Prosthetic Leg",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 970
+    },
+    "wheelchair": {
+      "label": "Wheelchair",
+      "group": "extras",
+      "prob": 0.01,
+      "order": 980
+    },
+    "wound_arm": {
+      "label": "Wound: Arm",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 990
+    },
+    "wound_brain": {
+      "label": "Wound: Head",
+      "group": "extras",
+      "prob": 0.01,
+      "order": 1000
+    },
+    "wound_eye_left": {
+      "label": "Wound: Left Eye",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 1010
+    },
+    "wound_eye_right": {
+      "label": "Wound: Right Eye",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 1020
+    },
+    "wound_mouth": {
+      "label": "Wound: Mouth",
+      "group": "extras",
+      "prob": 0.02,
+      "order": 1030
+    },
+    "wound_ribs": {
+      "label": "Wound: Ribs",
+      "group": "extras",
+      "prob": 0.01,
+      "order": 1040
+    }
+  }
+}

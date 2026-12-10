@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · hires fix ×1.5",
+  "description": "Base pass at the chosen size, latent upscale ×1.5 and a 6-step 0.4-denoise refinement pass. Sharper faces and details; ~2.5× the time.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "hires",
+    "quality"
+  ],
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 30,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

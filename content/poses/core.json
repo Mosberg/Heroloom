@@ -1,0 +1,92 @@
+{
+  "$schema": "../../schema/content/poses.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Keyed by sprite animation id.",
+  "entries": {
+    "idle": {
+      "prose": "standing in a relaxed idle stance",
+      "tags": "standing, relaxed pose",
+      "order": 10
+    },
+    "walk": {
+      "prose": "walking with an easy stride",
+      "tags": "walking",
+      "order": 20
+    },
+    "run": {
+      "prose": "running at full stride",
+      "tags": "running, dynamic pose",
+      "order": 30
+    },
+    "slash": {
+      "prose": "mid-swing in an overhead slashing attack",
+      "tags": "attacking, slashing, action pose",
+      "order": 40
+    },
+    "thrust": {
+      "prose": "lunging forward in a thrusting attack",
+      "tags": "lunging, thrusting attack, action pose",
+      "order": 50
+    },
+    "spellcast": {
+      "prose": "casting a spell with raised, glowing hands",
+      "tags": "casting spell, raised hands, magic",
+      "order": 60
+    },
+    "shoot": {
+      "prose": "drawing a bowstring and taking aim",
+      "tags": "aiming, drawing bow",
+      "order": 70
+    },
+    "hurt": {
+      "prose": "staggering and collapsing from a wound",
+      "tags": "hurt, falling, injured",
+      "order": 80
+    },
+    "climb": {
+      "prose": "climbing upward",
+      "tags": "climbing",
+      "order": 90
+    },
+    "jump": {
+      "prose": "leaping into the air",
+      "tags": "jumping, midair",
+      "order": 100
+    },
+    "sit": {
+      "prose": "sitting down",
+      "tags": "sitting",
+      "order": 110
+    },
+    "emote": {
+      "prose": "gesturing expressively",
+      "tags": "gesturing, expressive pose",
+      "order": 120
+    },
+    "combat": {
+      "prose": "poised in a ready combat stance",
+      "tags": "fighting stance, ready to fight",
+      "order": 130
+    },
+    "watering": {
+      "prose": "watering plants",
+      "tags": "watering plants, gardening",
+      "order": 140
+    },
+    "1h_slash": {
+      "prose": "swinging a one-handed weapon",
+      "tags": "one-handed swing, action pose",
+      "order": 150
+    },
+    "1h_backslash": {
+      "prose": "delivering a backhanded swing",
+      "tags": "backhand swing, action pose",
+      "order": 160
+    },
+    "1h_halfslash": {
+      "prose": "making a quick, short one-handed swipe",
+      "tags": "quick swipe, action pose",
+      "order": 170
+    }
+  }
+}

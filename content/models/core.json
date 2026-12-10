@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schema/content/models.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "sd15": {
+      "label": "SD 1.5 (tags)",
+      "quality": "masterpiece, best quality, highly detailed",
+      "negQuality": "worst quality, low quality, normal quality, lowres",
+      "size": [
+        512,
+        768
+      ],
+      "cfg": 7,
+      "steps": 28,
+      "sampler": "DPM++ 2M Karras",
+      "natural": false,
+      "order": 10
+    },
+    "sdxl": {
+      "label": "SDXL",
+      "quality": "high quality, highly detailed, sharp focus",
+      "negQuality": "low quality, worst quality, lowres",
+      "size": [
+        832,
+        1216
+      ],
+      "cfg": 6,
+      "steps": 30,
+      "sampler": "DPM++ 2M Karras",
+      "natural": false,
+      "order": 20
+    },
+    "pony": {
+      "label": "Pony Diffusion XL",
+      "quality": "score_9, score_8_up, score_7_up, rating_safe",
+      "negQuality": "score_4, score_5, score_6, low quality",
+      "size": [
+        832,
+        1216
+      ],
+      "cfg": 7,
+      "steps": 25,
+      "sampler": "Euler a",
+      "natural": false,
+      "order": 30
+    },
+    "illustrious": {
+      "label": "Illustrious / NoobAI",
+      "quality": "masterpiece, best quality, very aesthetic, absurdres, newest",
+      "negQuality": "worst quality, low quality, lowres, bad quality, displeasing",
+      "size": [
+        832,
+        1216
+      ],
+      "cfg": 5.5,
+      "steps": 28,
+      "sampler": "Euler a",
+      "natural": false,
+      "order": 40
+    },
+    "sd3": {
+      "label": "SD 3.5 (hybrid)",
+      "quality": "high quality, detailed",
+      "negQuality": "low quality, blurry",
+      "size": [
+        1024,
+        1024
+      ],
+      "cfg": 4.5,
+      "steps": 28,
+      "sampler": "Euler",
+      "natural": true,
+      "order": 50
+    },
+    "zimage": {
+      "label": "Z-Image Turbo (natural language)",
+      "quality": "",
+      "negQuality": "",
+      "size": [
+        832,
+        1216
+      ],
+      "cfg": 1,
+      "steps": 8,
+      "sampler": "Euler",
+      "natural": true,
+      "comfySampler": [
+        "res_multistep",
+        "simple"
+      ],
+      "order": 60
+    },
+    "flux": {
+      "label": "Flux (natural language)",
+      "quality": "",
+      "negQuality": "",
+      "size": [
+        896,
+        1152
+      ],
+      "cfg": 3.5,
+      "steps": 25,
+      "sampler": "Euler",
+      "natural": true,
+      "order": 70
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/species.schema.json",
+  "title": "content/species",
+  "description": "Species detection from the selected head item name (first match by order wins). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "match": {
+                "type": "string",
+                "format": "regex",
+                "description": "Matched against the head item name. (JavaScript regular expression source, matched case-insensitively)"
+              },
+              "species": {
+                "type": "string",
+                "description": "Description noun."
+              },
+              "tag": {
+                "type": "string",
+                "description": "SD tags."
+              },
+              "anthro": {
+                "type": "boolean",
+                "description": "Anthropomorphic animal head (adds muzzle sentence, allows fur)."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "match",
+              "species",
+              "tag"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "match": {
+          "type": "string",
+          "format": "regex",
+          "description": "Matched against the head item name. (JavaScript regular expression source, matched case-insensitively)"
+        },
+        "species": {
+          "type": "string",
+          "description": "Description noun."
+        },
+        "tag": {
+          "type": "string",
+          "description": "SD tags."
+        },
+        "anthro": {
+          "type": "boolean",
+          "description": "Anthropomorphic animal head (adds muzzle sentence, allows fur)."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "match",
+        "species",
+        "tag"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

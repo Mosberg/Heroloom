@@ -1,0 +1,52 @@
+{
+  "name": "heroloom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Weave LPC sprite heroes into detailed visual descriptions, Stable Diffusion prompts, LM Studio tasks and ComfyUI renders. Everything is drop-in content: styles, scenes, traits, prompts, LLM tasks and ComfyUI workflows.",
+  "author": {
+    "name": "Mosberg",
+    "url": "https://github.com/Mosberg"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Mosberg/heroloom#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mosberg/heroloom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mosberg/heroloom/issues"
+  },
+  "keywords": [
+    "lpc",
+    "sprites",
+    "character-generator",
+    "stable-diffusion",
+    "prompt-generator",
+    "comfyui",
+    "lm-studio",
+    "llm",
+    "pixel-art",
+    "rpg",
+    "controlnet",
+    "ipadapter",
+    "z-image",
+    "sdxl"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs && node scripts/build-content.mjs",
+    "build:content": "node scripts/build-content.mjs",
+    "start": "node scripts/build-catalog.mjs && node scripts/build-content.mjs && node serve.mjs",
+    "serve": "node serve.mjs",
+    "test": "node scripts/smoke-test.mjs",
+    "validate": "node scripts/build-content.mjs --check && node scripts/validate-workflows.mjs",
+    "validate:run": "node scripts/validate-workflows.mjs --run",
+    "new": "node scripts/new.mjs",
+    "test:live": "node scripts/live-test.mjs",
+    "test:ui": "node scripts/ui-test.mjs",
+    "brand": "python brand/make_brand.py"
+  }
+}

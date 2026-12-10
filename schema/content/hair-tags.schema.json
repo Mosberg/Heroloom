@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/hair-tags.schema.json",
+  "title": "content/hair-tags",
+  "description": "Rules turning hairstyle names into SD tags. A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "match": {
+                "type": "string",
+                "format": "regex",
+                "description": "Matched against the hairstyle name. (JavaScript regular expression source, matched case-insensitively)"
+              },
+              "tags": {
+                "type": "string",
+                "description": "Tag added when it matches."
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "match",
+              "tags"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "match": {
+          "type": "string",
+          "format": "regex",
+          "description": "Matched against the hairstyle name. (JavaScript regular expression source, matched case-insensitively)"
+        },
+        "tags": {
+          "type": "string",
+          "description": "Tag added when it matches."
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "match",
+        "tags"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

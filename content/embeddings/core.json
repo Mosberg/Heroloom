@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/content/embeddings.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "EasyNegative": {
+      "order": 10
+    },
+    "badhandv4": {
+      "order": 20
+    },
+    "negative_hand-neg": {
+      "order": 30
+    },
+    "ng_deepnegative_v1_75t": {
+      "order": 40
+    },
+    "bad-artist": {
+      "order": 50
+    },
+    "verybadimagenegative_v1.3": {
+      "order": 60
+    }
+  }
+}

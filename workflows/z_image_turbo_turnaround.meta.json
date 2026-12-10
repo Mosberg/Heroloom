@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Z-Image Turbo · turnaround sheet",
+  "description": "Wide 3-view (front / side / back) character reference sheet. The prompt is wrapped with turnaround instructions; set Framing to Turnaround for the best match.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "turnaround",
+    "reference sheet"
+  ],
+  "recommended": {
+    "width": 1536,
+    "height": 864,
+    "steps": 9,
+    "cfg": 1
+  },
+  "requires": {
+    "diffusion_models": [
+      "z_image_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_3_4b.safetensors"
+    ],
+    "vae": [
+      "ae.safetensors"
+    ]
+  },
+  "overrideSampling": false,
+  "order": 70,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}
