@@ -234,7 +234,10 @@ textarea.code { font-family: var(--mono); font-size: 12px; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
 .gallery figure { margin: 0; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .gallery img, .gallery video { display: block; width: 100%; height: auto; }
-.gallery figure.video { grid-column: span 2; }
+.gallery figure.video, .gallery figure.audio { grid-column: span 2; }
+.gallery .audio-card { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px 10px; }
+.gallery .audio-icon { font-size: 34px; }
+.gallery audio { width: 100%; }
 .gallery figcaption { display: flex; align-items: center; gap: 4px; padding: 4px 6px; font-size: 11.5px; color: var(--muted); }
 .gallery figcaption span { flex: 1; font-family: var(--mono); }
 img.live { display: block; max-width: 100%; max-height: 320px; margin: 0 auto 12px; border-radius: 8px; border: 1px solid var(--line); image-rendering: auto; }

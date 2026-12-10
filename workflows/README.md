@@ -40,6 +40,9 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `wan_2_2_14b_img2video` | **Wan 2.2 A14B image → video**, 4 steps | wan | 112 s for 2 s* |
 | `wan_2_2_14b_first_last_frame` | Wan 2.2 A14B first + last frame → video | wan | 123 s for 2 s* |
 | `z_image_to_wan_video` | One click: Z-Image still (saved) → Wan 2.2 A14B video | wan | 142 s for 2 s* |
+| `ace_step_1_5_character_theme` | **Music**: 60 s instrumental theme for the character (ACE-Step 1.5 turbo) | – | 12 s for 60 s |
+| `ace_step_1_5_xl_character_theme` | Character theme on ACE-Step 1.5 XL (4B planner): richer arrangement | – | 144 s for 60 s |
+| `ace_step_1_5_bard_ballad` | **Song with vocals**: a bard sings the character's description | – | 16 s for 55 s |
 | `utility_upscale_image` | Upscale `%REF_IMAGE%` ×2 with 4x-AnimeSharp, no diffusion | – | 5 s |
 | `utility_remove_background` | Cut `%REF_IMAGE%` out as an RGBA PNG (BiRefNet), no diffusion | – | 27 s incl. load |
 
@@ -176,5 +179,15 @@ video models are [QuantStack](https://huggingface.co/QuantStack)'s GGUF conversi
 | `Wan2.2-TI2V-5B-Q8_0.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-TI2V-5B-GGUF |
 | `Wan2.2-I2V-A14B-{HighNoise,LowNoise}-Q4_K_M.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF (HighNoise/, LowNoise/) |
 | `Wan2.2-T2V-A14B-{HighNoise,LowNoise}-Q4_K_M.gguf` | diffusion_models | https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF (HighNoise/, LowNoise/) |
+
+ACE-Step 1.5 (music, core ComfyUI nodes), all from
+[Comfy-Org/ace_step_1.5_ComfyUI_files](https://huggingface.co/Comfy-Org/ace_step_1.5_ComfyUI_files/tree/main/split_files):
+`acestep_v1.5_turbo.safetensors` and `acestep_v1.5_xl_turbo_bf16.safetensors` (diffusion_models),
+`qwen_0.6b_ace15.safetensors`, `qwen_1.7b_ace15.safetensors` and `qwen_4b_ace15.safetensors` (text_encoders),
+`ace_1.5_vae.safetensors` (vae). The music workflows take the character from `%DESCRIPTION%`; caption, lyrics, BPM,
+key and language are inputs of the *Music caption + lyrics* node (Node settings), and length is *Duration (seconds)*.
+Keep instrumentals at 30 s or more: ACE-Step plans an intro, so very short clips can come out silent.
+
+Hugging Face throttles single downloads (~1 MB/s here); a downloader with parallel connections is many times faster.
 
 The preprocessor (annotator) weights download themselves on first use. `npm run validate` names any missing node or model.

@@ -1,6 +1,6 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
 // Headless-Chrome UI test over the DevTools protocol (no dependencies).
-//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video]
+//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video] [--audio]
 // Screenshots go to data/ui-*.png.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -122,6 +122,13 @@ try {
     await clickText("#pane-comfy button", "Generate in ComfyUI");
     (await waitFor(`document.querySelectorAll(".gallery video").length > 0`, 900000)) ? ok("video arrived and plays in the gallery") : bad("no video: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
     await sleep(1500); await shot("5-video");
+  }
+
+  if (args.includes("--audio")) {
+    await clickText("#pane-comfy .task", "ACE-Step 1.5 · character theme"); await sleep(800);
+    await clickText("#pane-comfy button", "Generate in ComfyUI");
+    (await waitFor(`document.querySelectorAll(".gallery audio").length > 0`, 600000)) ? ok("music arrived and plays in the gallery") : bad("no audio: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
+    await sleep(1000); await shot("6-audio");
   }
 
   if (args.includes("--render")) {

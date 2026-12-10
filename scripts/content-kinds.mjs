@@ -131,7 +131,7 @@ export const WORKFLOW_META = obj({
   name: str("Display name."), description: str("What it does."),
   family: str("Prompt family id (content/models) applied when loaded, e.g. zimage, illustrious."),
   mode: { type: "string", enum: ["txt2img", "img2img"], description: "img2img workflows get the sprite preview uploaded as %INIT_IMAGE%." },
-  output: { type: "string", enum: ["image", "video"], description: "What the workflow saves (default image). Video workflows play in the Renders gallery." },
+  output: { type: "string", enum: ["image", "video", "audio"], description: "What the workflow saves (default image). Videos and audio play in the Renders gallery." },
   tags: { type: "array", items: { type: "string" } },
   recommended: obj({ width: int("Width."), height: int("Height."), steps: int("Steps."), cfg: num("CFG."), denoise: num("Denoise for img2img.") }),
   requires: { type: "object", description: "Model files the workflow needs, per folder (checkpoints, diffusion_models, text_encoders, vae, loras, upscale_models, latent_upscale_models, …).", additionalProperties: { type: "array", items: { type: "string" } } },

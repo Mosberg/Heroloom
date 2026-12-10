@@ -1,0 +1,27 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "ACE-Step 1.5 · character theme (instrumental)",
+  "description": "A 60-second instrumental theme written for the current character (from the description), in ~12 s. ACE-Step 1.5 turbo, 8 steps. Its language model plans the song first (generate_audio_codes), so it follows the caption closely. Length is the 'Duration (seconds)' node; BPM, key, language and the caption are inputs of the encoder node.",
+  "tags": [
+    "music",
+    "audio",
+    "ace-step"
+  ],
+  "order": 600,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "diffusion_models": [
+      "acestep_v1.5_turbo.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_0.6b_ace15.safetensors",
+      "qwen_1.7b_ace15.safetensors"
+    ],
+    "vae": [
+      "ace_1.5_vae.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

@@ -33,9 +33,10 @@
       "type": "string",
       "enum": [
         "image",
-        "video"
+        "video",
+        "audio"
       ],
-      "description": "What the workflow saves (default image). Video workflows play in the Renders gallery."
+      "description": "What the workflow saves (default image). Videos and audio play in the Renders gallery."
     },
     "tags": {
       "type": "array",

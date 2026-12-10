@@ -1,0 +1,28 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "ACE-Step 1.5 XL · character theme (instrumental, best quality)",
+  "description": "The character theme on the XL model with the 4B planner: richer arrangement and structure, ~2.5 min for 60 s on 8 GB (turbo: ~12 s). ACE-Step 1.5 XL turbo, 8 steps. Its language model plans the song first (generate_audio_codes), so it follows the caption closely. Length is the 'Duration (seconds)' node; BPM, key, language and the caption are inputs of the encoder node.",
+  "tags": [
+    "music",
+    "audio",
+    "ace-step",
+    "xl"
+  ],
+  "order": 610,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "diffusion_models": [
+      "acestep_v1.5_xl_turbo_bf16.safetensors"
+    ],
+    "text_encoders": [
+      "qwen_0.6b_ace15.safetensors",
+      "qwen_4b_ace15.safetensors"
+    ],
+    "vae": [
+      "ace_1.5_vae.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

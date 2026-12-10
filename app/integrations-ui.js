@@ -525,7 +525,7 @@ function referenceImages() {
         h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap" } },
           h("button", { class: "small", onclick: () => fileIn.click() }, "Upload…"), fileIn,
           h("button", { class: "small", title: "Use the current sprite preview (scaled up, white background)", onclick: async () => setRefImage(r.name, await spriteBlob(), "sprite preview") }, "Sprite preview"),
-          h("button", { class: "small", disabled: !ui.renders.some((x) => !x.video), title: "Use the newest image in the Renders gallery", onclick: () => setRefImage(r.name, ui.renders.find((x) => !x.video).blob, "latest render") }, "Latest render")),
+          h("button", { class: "small", disabled: !ui.renders.some((x) => !x.video && !x.audio), title: "Use the newest image in the Renders gallery", onclick: () => setRefImage(r.name, ui.renders.find((x) => !x.video && !x.audio).blob, "latest render") }, "Latest render")),
         h("span", { class: "slot-meta", text: cur ? `ComfyUI input: ${cur}` : "not set: required before generating" })));
   }));
 }
@@ -631,12 +631,13 @@ function ensureSocket() {
   ui.ws.onclose = () => { ui.ws = null; };
   return ui.ws;
 }
-const VIDEO_EXT = /\.(mp4|webm|mov|mkv)$/i;
+const VIDEO_EXT = /\.(mp4|webm|mov|mkv)$/i, AUDIO_EXT = /\.(mp3|flac|wav|ogg|opus|m4a)$/i;
 /** images and videos of one ComfyUI node output (SaveImage → images, SaveVideo → images + animated, VHS → gifs) */
 function mediaOf(o) {
   if (!o) return [];
-  return [...(o.images || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || "") })),
-    ...(o.gifs || o.videos || o.video || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || "") }))]
+  return [...(o.images || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || ""), audio: AUDIO_EXT.test(x?.filename || "") })),
+    ...(o.gifs || o.videos || o.video || []).map((x) => ({ ...x, video: VIDEO_EXT.test(x?.filename || "") })),
+    ...(o.audio || []).map((x) => ({ ...x, audio: true }))]
     .filter((x) => x?.filename);
 }
 async function collect(job, images) {
@@ -646,7 +647,7 @@ async function collect(job, images) {
     job.seen.add(key);
     try {
       const blob = await comfyImage(S().comfy, im);
-      ui.renders.unshift({ url: URL.createObjectURL(blob), blob, ...im, video: im.video || /^video\//.test(blob.type) || /\.(mp4|webm|mov|mkv)$/i.test(im.filename), seed: job.seed, prompt: job.positive, time: new Date() });
+      ui.renders.unshift({ url: URL.createObjectURL(blob), blob, ...im, video: im.video || /^video\//.test(blob.type) || VIDEO_EXT.test(im.filename), audio: im.audio || /^audio\//.test(blob.type) || AUDIO_EXT.test(im.filename), seed: job.seed, prompt: job.positive, time: new Date() });
       if (ui.renders.length > 60) URL.revokeObjectURL(ui.renders.pop().url);
     } catch (e) { console.warn(e); }
   }
@@ -720,15 +721,17 @@ export function renderRendersOutput(body) {
     body.append(h("p", { class: "legend", style: { marginTop: 0 }, text: "Images generated through the ComfyUI tab appear here." }));
     return { text: "", meta: "ComfyUI" };
   }
-  body.append(h("div", { class: "gallery" }, ui.renders.map((r) => h("figure", { class: r.video ? "video" : "" },
-    r.video
+  body.append(h("div", { class: "gallery" }, ui.renders.map((r) => h("figure", { class: r.video ? "video" : r.audio ? "audio" : "" },
+    r.audio
+      ? h("div", { class: "audio-card" }, h("span", { class: "audio-icon", text: "🎵" }), h("audio", { src: r.url, controls: true, preload: "metadata", title: r.filename }))
+      : r.video
       ? h("video", { src: r.url, controls: true, loop: true, muted: true, autoplay: true, playsinline: true, preload: "metadata", title: r.filename })
       : h("a", { href: r.url, target: "_blank", rel: "noopener" }, h("img", { src: r.url, alt: r.filename, loading: "lazy" })),
-    h("figcaption", {}, h("span", { text: `${r.video ? "🎬 " : ""}seed ${r.seed}` }),
+    h("figcaption", {}, h("span", { text: `${r.video ? "🎬 " : r.audio ? "🎵 " : ""}seed ${r.seed}` }),
       h("button", { class: "small ghost", title: "Reuse this seed", onclick: () => C.update((s) => { s.prompt.seed = r.seed; }, { structural: true }) }, "♻"),
-      r.video ? null : h("button", { class: "small ghost", title: "Use as character reference / start frame / image to edit (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
-      r.video ? null : h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
-      r.video ? null : h("button", { class: "small ghost", title: "Use as the end frame of a video (%END_IMAGE%)", onclick: () => setRefImage("END_IMAGE", r.blob, `render seed ${r.seed}`) }, "🏁"),
+      r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as character reference / start frame / image to edit (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
+      r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
+      r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as the end frame of a video (%END_IMAGE%)", onclick: () => setRefImage("END_IMAGE", r.blob, `render seed ${r.seed}`) }, "🏁"),
       h("button", { class: "small ghost", title: "Download", onclick: () => download(r.filename, r.blob) }, "⬇"))))));
   return { text: ui.lastWorkflow ? JSON.stringify(ui.lastWorkflow, null, 2) : "", meta: `${ui.renders.length} render${ui.renders.length === 1 ? "" : "s"}`, file: "comfy-api-workflow.json", label: "last workflow" };
 }

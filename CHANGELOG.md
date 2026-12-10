@@ -4,6 +4,11 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Music: ACE-Step 1.5 (37 workflows in all)
+- Character theme (instrumental, 60 s in ~12 s), an XL version with the 4B planner, and a bard's ballad that sings the
+  character's description. The Renders gallery plays audio; `.meta.json` `"output": "audio"`.
+- `npm run test:ui -- --audio` makes a theme in the app and checks it plays; `validate:run` renders 30-second clips.
+
 ### Wan 2.2 video (34 workflows in all)
 - Wan 2.2 TI2V 5B (GGUF Q8_0, 20 steps, 24 fps): text → video and image → video.
 - Wan 2.2 A14B (high + low-noise GGUF Q4_K_M experts with the LightX2V 4-step LoRAs, CFG 1, 16 fps): text → video,

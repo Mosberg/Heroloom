@@ -41,7 +41,7 @@ npm run validate          content check + every workflow against the live ComfyU
 npm run validate:run      …and render every workflow once (ComfyUI temp folder, nothing saved)
 npm run new -- <kind> <id> [--label "Name"]   scaffold a content file;  npm run new -- list
 npm test                  generator smoke test (every item × body type, all content options)
-npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --design need ComfyUI / LM Studio)
+npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design need ComfyUI / LM Studio)
 npm run test:live         LM Studio + ComfyUI through the proxy
 npm run brand             regenerate brand/ images and favicon.ico
 ```
@@ -75,7 +75,7 @@ Follow the matching file in `prompts/agents/`:
 - Workflows must be API format and run on the target GPU: the reference machine is an **RTX 3070 8 GB, 32 GB RAM**.
   Keep defaults ≤ ~1.3 MP for SDXL and Z-Image, and use fp8/int8 weights for big models. Video (LTX-2.5) uses the
   GGUF Q4_K_M transformer and streams from RAM: ~2.5–3 min per 2–4 s clip at 512×768. Wan 2.2 uses GGUF experts
-  (5B Q8_0, 14B Q4_K_M) and the LightX2V 4-step LoRAs.
+  (5B Q8_0, 14B Q4_K_M) and the LightX2V 4-step LoRAs. Music (ACE-Step 1.5) saves MP3 with `"output": "audio"`.
 - After any change: `npm run validate && npm test`. For UI changes, also run `npm run test:ui`.
 - No new npm dependencies. The app runs from static files.
 
