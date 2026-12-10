@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "YuE 2 · bard's ballad (song with vocals)",
+  "description": "A full song with sung lyrics: YuE 2 first composes a score (ABC notation), then sings the lyrics over it. The verse is the character's description; edit 'Style' and 'Lyrics' in Node settings for your own song. Slower than ACE-Step but stronger on vocals and song structure. Length is the 'Duration (seconds)' node (a maximum: the song can end earlier).",
+  "tags": [
+    "music",
+    "audio",
+    "yue",
+    "vocals"
+  ],
+  "order": 660,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "checkpoints": [
+      "yue2_3b_int8_convrot.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

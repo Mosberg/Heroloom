@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Stable Audio 3 · character theme (instrumental)",
+  "description": "A 60-second instrumental theme for the current character from Stability's Stable Audio 3 medium (distilled, 8 steps). Steadier and less planned than ACE-Step: good for loops and underscore. Length is the 'Duration (seconds)' node; the prompt is the 'Sound prompt' node.",
+  "tags": [
+    "music",
+    "audio",
+    "stable-audio"
+  ],
+  "order": 630,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "checkpoints": [
+      "stable_audio_3_medium.safetensors"
+    ],
+    "text_encoders": [
+      "t5gemma_b_b_ul2.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

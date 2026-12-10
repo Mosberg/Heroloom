@@ -14,7 +14,8 @@
    - Video: end in `CreateVideo` → `SaveVideo` (`filename_prefix`: `%PREFIX%`) and set `"output": "video"` in the meta.
      Title the clip-length node "Duration (seconds)" so `validate:run` can shorten it. See `ltx_2_5_img2video.json`.
    - Music / audio: end in `SaveAudioMP3` (or `SaveAudio`) and set `"output": "audio"`; take the character from
-     `%DESCRIPTION%`. See `ace_step_1_5_character_theme.json`.
+     `%DESCRIPTION%`. Title the length node "Duration (seconds)" as well. See `ace_step_1_5_character_theme.json`,
+     `stable_audio_3_ambience.json` (sound) and `yue_2_bard_ballad.json` (lyrics in a *Lyrics* node).
    - Leave steps, CFG and sampler as literal values tuned for the model, unless you want the Prompt tab to control them.
 3. Write `<id>.meta.json`: `name`, `description`, `family` (a `content/models` id), `mode`, `tags`,
    `recommended` (width, height, steps, cfg, denoise), `requires` (folder → files), `order`, `author`, and

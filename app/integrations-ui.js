@@ -1,11 +1,12 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
-// UI for the LM Studio and ComfyUI integrations.
+// UI for the LM Studio, ComfyUI and Voicebox integrations.
 import { $, h, toast, copy, download, slug, field, sel, txt, area, chk, seg, fill } from "./dom.js";
 import * as V from "./vocab.js";
 import {
   lmModels, lmChat, extractJSON, stripThink,
   SAMPLER_MAP, PLACEHOLDERS, IMAGE_SLOTS, comfyDiscover, comfyQueue, comfyHistory, comfyInterrupt, comfyFree, comfyUpload, lmUnload, gpuShareOn, comfyImage,
   comfySocketURL, buildWorkflow, fillWorkflow, nodeKeys, applyOverrides, inputSpec, isLink,
+  vbProfiles, vbSpeak, vbDesignVoice, VOICE_LANGS,
 } from "./integrations.js";
 import { applyDesign, designGaps, designRepairMessages } from "./llm-design.js";
 import { taskList, taskVars, buildTaskRequest, joinResult, DEFAULT_SYSTEM } from "./llm-tasks.js";
@@ -19,6 +20,7 @@ const ui = {
   comfyInfo: null, comfyStatus: "", ws: null, clientId: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2),
   jobs: new Map(), // prompt_id -> {seed, started, done}
   progress: null, preview: null, renders: [], refThumbs: {}, lastWorkflow: null, openNodes: new Set(), nodeFilter: "",
+  vbProfiles: null, vbStatus: "", vbBusy: new Set(), vbClips: new Map(), vbText: "", // Voicebox: profiles, status, lines being spoken, text → {url}
 };
 const PRESET_STORE = "heroloom:comfy-presets";
 
@@ -184,8 +186,83 @@ export function renderLMPane(p) {
       chk("Replace SD prompts with the AI versions", st.ai.usePrompts, (v) => C.update((s) => { s.ai.usePrompts = v; }), st.ai.positive ? "" : "Run a prompt task first")),
     h("p", { class: "hint", text: `Stored: ${st.ai.description ? "AI description ✓" : "no AI description"} · ${st.ai.positive ? "AI prompts ✓" : "no AI prompts"}. They stay until you re-run or clear them.` }),
     st.ai.description || st.ai.positive ? h("button", { class: "small ghost", onclick: () => C.update((s) => { s.ai = { description: "", positive: "", negative: "", useDescription: false, usePrompts: false }; }, { structural: true }) }, "Clear AI results") : null,
+    voiceSection(),
   );
 }
+
+// ================================================================== Voicebox (speech)
+function voiceSection() {
+  const st = S(), VB = st.voice || {};
+  const set = (k) => (v) => C.update((s) => { (s.voice ||= {})[k] = v; }, { structural: true, history: false });
+  const profs = ui.vbProfiles;
+  const voiceCtl = profs
+    ? sel([{ value: "", label: profs.length ? "(choose a voice)" : "(no voices yet: design one below)" }, ...profs.map((p) => ({ value: p.id, label: `${p.name}${p.engine ? `  ·  ${p.engine}` : ""}` }))], VB.profile, set("profile"))
+    : txt(VB.profile || "", (v) => C.updateText((s) => { s.voice.profile = v.trim(); }), { placeholder: "Connect to list voices (or paste a profile id)" });
+  const direction = voiceDirection();
+  const sayIn = h("input", { type: "text", "data-voice-input": "", value: ui.vbText, placeholder: "Something for the character to say…", "aria-label": "Text to speak", style: { flex: 1 }, oninput: (e) => { ui.vbText = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") speak(ui.vbText); } });
+  return [
+    h("h3", { class: "section-title", text: "Voicebox (speech)" }),
+    h("p", { class: "hint", style: { margin: "0 0 10px" }, text: "Speak the character's lines with Voicebox, a local voice studio (voicebox.sh: Qwen3-TTS, Kokoro, Chatterbox…). Start the Voicebox app, connect, and pick or design a voice. Run the Voice lines task above to get a 🔊 button per line. Needs the local server (npm start): Voicebox refuses direct calls from other web pages." }),
+    h("div", { class: "row" }, field("Voicebox URL", txt(VB.url || "", (v) => C.updateText((s) => { s.voice.url = v.trim(); }))), field("Voice", voiceCtl)),
+    h("div", { class: "checks" },
+      h("label", { class: "chk" }, "Language", sel(VOICE_LANGS.map((l) => ({ value: l, label: l })), VB.language || "en", set("language"))),
+      chk("Use the voice direction", VB.useDirection !== false, set("useDirection"), "Sends the Voice lines task's voice_direction as Voicebox's delivery instruction (Qwen voices follow it; others ignore it)"),
+      h("button", { class: "small", "data-vb-connect": "", onclick: refreshVoices }, "Connect / refresh voices"),
+      h("span", { class: `status ${ui.vbStatus.startsWith("✓") ? "ok" : ui.vbStatus.startsWith("✕") ? "bad" : ""}`, "data-vb-status": "", text: ui.vbStatus })),
+    h("div", { style: { display: "flex", gap: "8px", margin: "8px 0" } }, sayIn,
+      h("button", { class: "primary", "data-vb-speak": "", disabled: !VB.profile || ui.vbBusy.size > 0, onclick: () => speak(ui.vbText) }, "🔊 Speak")),
+    h("div", { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
+      h("button", { class: "small", disabled: !profs, title: `Creates a Voicebox "designed" voice (Qwen3-TTS VoiceDesign) from: ${direction}`, onclick: designVoice }, "✦ Design a voice for this character"),
+      h("span", { class: "hint", text: ui.ai.data?.voice_direction ? "uses the voice direction from the Voice lines task" : "run Voice lines first for a better voice description" })),
+  ];
+}
+/** a plain-language voice description for Voicebox's voice designer */
+function voiceDirection() {
+  const st = S(), id = st.identity, out = C.getOut();
+  if (ui.ai.data?.voice_direction) return ui.ai.data.voice_direction;
+  return [`The voice of a fantasy RPG character: ${out?.desc?.summary || "an adventurer"}`, id.role && `Role: ${id.role}.`, id.personality && `Personality: ${id.personality}.`].filter(Boolean).join(" ");
+}
+async function refreshVoices() {
+  ui.vbStatus = "connecting…"; C.rerenderPane("lmstudio");
+  try {
+    ui.vbProfiles = await vbProfiles(S().voice);
+    ui.vbStatus = `✓ ${ui.vbProfiles.length} voice${ui.vbProfiles.length === 1 ? "" : "s"}`;
+    if (!S().voice.profile && ui.vbProfiles[0]) C.update((s) => { s.voice.profile = ui.vbProfiles[0].id; }, { history: false });
+  } catch (e) { ui.vbProfiles = null; ui.vbStatus = `✕ ${friendly(e)}`; }
+  C.rerenderPane("lmstudio");
+}
+async function designVoice() {
+  const st = S(), name = (st.identity.name || "Heroloom character").trim();
+  ui.vbStatus = "designing voice…"; C.rerenderPane("lmstudio");
+  try {
+    const p = await vbDesignVoice(st.voice, { name: `${name} (Heroloom)`, prompt: voiceDirection() });
+    C.update((s) => { s.voice.profile = p.id; }, { history: false });
+    await refreshVoices();
+    toast(`Created the voice “${p.name}” in Voicebox`);
+  } catch (e) { ui.vbStatus = `✕ ${friendly(e)}`; C.rerenderPane("lmstudio"); }
+}
+/** speak one line; the clip appears in the AI tab (per line) and in the Renders gallery */
+async function speak(text) {
+  text = String(text || "").trim();
+  if (!text) { toast("Type something to say first"); return; }
+  const st = S(), VB = st.voice;
+  const instruct = VB.useDirection !== false && ui.ai.data?.voice_direction ? ui.ai.data.voice_direction : "";
+  ui.vbBusy.add(text); ui.vbStatus = "speaking…"; C.rerenderPane("lmstudio"); C.renderAll();
+  try {
+    const r = await vbSpeak(VB, { text, instruct, onStatus: (stt, secs) => { const el = $("[data-vb-status]"); if (el) el.textContent = `${stt.replace(/_/g, " ")}… ${Math.round(secs)}s`; } });
+    const voice = ui.vbProfiles?.find((p) => p.id === VB.profile)?.name || "Voicebox";
+    const url = URL.createObjectURL(r.blob);
+    const prev = ui.vbClips.get(text); if (prev && !ui.renders.some((x) => x.url === prev.url)) URL.revokeObjectURL(prev.url);
+    ui.vbClips.set(text, { url, voice });
+    ui.renders.unshift({ url, blob: r.blob, filename: `${slug(st.identity.name || "character")}-${slug(text).slice(0, 40) || "line"}.wav`, audio: true, voice, seed: "", prompt: text, time: new Date() });
+    if (ui.renders.length > 60) URL.revokeObjectURL(ui.renders.pop().url);
+    ui.vbStatus = `✓ ${r.duration ? `${r.duration.toFixed(1)} s of speech` : "spoken"} (${r.engine || voice})`;
+  } catch (e) { ui.vbStatus = `✕ ${friendly(e)}`; toast("Voicebox request failed", 2500); }
+  ui.vbBusy.delete(text);
+  C.rerenderPane("lmstudio"); C.renderAll();
+}
+const speakBtn = (text) => h("button", { class: "small ghost", "data-speak": text, disabled: ui.vbBusy.has(text) || !S().voice?.profile, title: S().voice?.profile ? "Speak this line with Voicebox" : "Choose a Voicebox voice in the LM Studio tab first", onclick: () => speak(text) }, ui.vbBusy.has(text) ? "…" : "🔊");
+const clipEl = (text) => { const c = ui.vbClips.get(text); return c ? h("audio", { src: c.url, controls: true, preload: "metadata", class: "line-audio", title: c.voice }) : null; };
 
 async function refreshLM() {
   ui.lmStatus = "connecting…"; C.rerenderPane("lmstudio");
@@ -315,9 +392,12 @@ export function renderAIOutput(body) {
     } else if (d && typeof d === "object") {
       // generic JSON: string fields as a table, anything else as JSON
       const rows = Object.entries(d);
+      const spoken = a.task === "voice" && !ui.lmBusy; // voice lines: 🔊 per line (Voicebox)
       body.append(rows.every(([, v]) => typeof v !== "object")
-        ? h("table", { class: "tbl" }, h("tbody", {}, rows.map(([k, v]) => h("tr", {}, h("th", { text: k.replace(/_/g, " ") }), h("td", { text: String(v) })))))
+        ? h("table", { class: "tbl" }, h("tbody", {}, rows.map(([k, v]) => h("tr", {}, h("th", { text: k.replace(/_/g, " ") }),
+          h("td", {}, String(v), spoken && k !== "voice_direction" && v ? h("div", { class: "line-speak" }, speakBtn(String(v)), clipEl(String(v))) : null)))))
         : h("pre", { class: "code", text: JSON.stringify(d, null, 2) }));
+      if (spoken) body.append(h("p", { class: "hint", text: S().voice?.profile ? `🔊 speaks a line with Voicebox${S().voice.useDirection !== false ? ", using the voice direction" : ""}.` : "Choose a Voicebox voice in the LM Studio tab to hear these lines." }));
     } else body.append(h("div", { class: t?.output === "json" && !d && ui.lmBusy ? "code" : "prose", id: "ai-stream", text: stripThink(a.text) || "…" }));
   }
   if (st.ai.description && t?.apply !== "description") body.append(h("div", { class: "lbl", style: { marginTop: "14px" }, text: `Stored AI description ${st.ai.useDescription ? "(in use)" : "(not in use)"}` }), h("div", { class: "prose", text: st.ai.description }));
@@ -723,12 +803,12 @@ export function renderRendersOutput(body) {
   }
   body.append(h("div", { class: "gallery" }, ui.renders.map((r) => h("figure", { class: r.video ? "video" : r.audio ? "audio" : "" },
     r.audio
-      ? h("div", { class: "audio-card" }, h("span", { class: "audio-icon", text: "🎵" }), h("audio", { src: r.url, controls: true, preload: "metadata", title: r.filename }))
+      ? h("div", { class: "audio-card" }, h("span", { class: "audio-icon", text: r.voice ? "🗣" : "🎵" }), h("audio", { src: r.url, controls: true, preload: "metadata", title: r.filename }))
       : r.video
       ? h("video", { src: r.url, controls: true, loop: true, muted: true, autoplay: true, playsinline: true, preload: "metadata", title: r.filename })
       : h("a", { href: r.url, target: "_blank", rel: "noopener" }, h("img", { src: r.url, alt: r.filename, loading: "lazy" })),
-    h("figcaption", {}, h("span", { text: `${r.video ? "🎬 " : r.audio ? "🎵 " : ""}seed ${r.seed}` }),
-      h("button", { class: "small ghost", title: "Reuse this seed", onclick: () => C.update((s) => { s.prompt.seed = r.seed; }, { structural: true }) }, "♻"),
+    h("figcaption", {}, h("span", { title: r.prompt || "", text: r.voice ? `🗣 ${r.voice}: “${r.prompt}”` : `${r.video ? "🎬 " : r.audio ? "🎵 " : ""}seed ${r.seed}` }),
+      r.voice ? null : h("button", { class: "small ghost", title: "Reuse this seed", onclick: () => C.update((s) => { s.prompt.seed = r.seed; }, { structural: true }) }, "♻"),
       r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as character reference / start frame / image to edit (%REF_IMAGE%)", onclick: () => setRefImage("REF_IMAGE", r.blob, `render seed ${r.seed}`) }, "👤"),
       r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as pose reference (%POSE_IMAGE%)", onclick: () => setRefImage("POSE_IMAGE", r.blob, `render seed ${r.seed}`) }, "🕺"),
       r.video || r.audio ? null : h("button", { class: "small ghost", title: "Use as the end frame of a video (%END_IMAGE%)", onclick: () => setRefImage("END_IMAGE", r.blob, `render seed ${r.seed}`) }, "🏁"),

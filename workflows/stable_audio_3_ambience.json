@@ -1,0 +1,130 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "stable_audio_3_medium.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Stable Audio 3 medium"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "t5gemma_b_b_ul2.safetensors",
+      "type": "stable_audio",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "T5Gemma (Stable Audio 3)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "Ambient soundscape loop for a fantasy game scene where this character lives: environmental sounds, distant life, soft atmosphere, no music, no voices. The character: %DESCRIPTION%",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Sound prompt"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "music, melody, vocals, speech, low quality, distorted, clipping",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative"
+    }
+  },
+  "5": {
+    "inputs": {
+      "value": 45
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Duration (seconds)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "seconds": [
+        "5",
+        0
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentAudio",
+    "_meta": {
+      "title": "Audio latent"
+    }
+  },
+  "7": {
+    "inputs": {
+      "seed": "%SEED%",
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "lcm",
+      "scheduler": "simple",
+      "denoise": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (8 steps, distilled)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "9": {
+    "inputs": {
+      "audio": [
+        "8",
+        0
+      ],
+      "filename_prefix": "%PREFIX%",
+      "quality": "V0"
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save MP3"
+    }
+  }
+}

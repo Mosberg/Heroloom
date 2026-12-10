@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
-// Zero-dependency static server + local proxy for LM Studio and ComfyUI.
+// Zero-dependency static server + local proxy for LM Studio, ComfyUI and Voicebox.
 //
 //   node serve.mjs [--port 5173] [--host 127.0.0.1]
 //
@@ -128,5 +128,5 @@ const server = http.createServer((req, res) => {
 server.on("upgrade", proxyUpgrade);
 server.listen(PORT, HOST, () => {
   console.log(`Heroloom → http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}`);
-  console.log("  LM Studio & ComfyUI are reached through /proxy (no CORS setup needed).");
+  console.log("  LM Studio, ComfyUI & Voicebox are reached through /proxy (no CORS setup needed).");
 });

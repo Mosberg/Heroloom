@@ -1,5 +1,5 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
-// LM Studio (OpenAI-compatible) and ComfyUI clients + ComfyUI API-workflow builder.
+// LM Studio (OpenAI-compatible), ComfyUI and Voicebox clients + ComfyUI API-workflow builder.
 // Works through serve.mjs' /proxy (default) or directly against the service (needs CORS enabled there).
 
 // ------------------------------------------------------------------ transport
@@ -20,7 +20,7 @@ async function req(service, cfg, path, { method = "GET", body, headers = {}, sig
   const text = await r.text();
   let data; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
   if (!r.ok) {
-    const msg = data?.error?.message || data?.error || (typeof data === "string" ? data : r.statusText);
+    const msg = data?.error?.message || data?.error || data?.detail || (typeof data === "string" ? data : r.statusText);
     const err = new Error(`${service} ${r.status}: ${typeof msg === "string" ? msg : JSON.stringify(msg)}`);
     err.status = r.status; err.data = data; throw err;
   }
@@ -104,6 +104,43 @@ export async function lmUnload(cfg) {
   const ids = (d?.models || []).flatMap((m) => (m.loaded_instances || []).map((i) => i.id));
   for (const id of ids) await req("lmstudio", cfg, "/api/v1/models/unload", { method: "POST", body: { instance_id: id } });
   return ids.length;
+}
+
+// ================================================================== Voicebox (local voice studio, https://voicebox.sh)
+// Its REST server refuses browser origins it doesn't know, so it is reached through serve.mjs' proxy (npm start).
+export const VOICE_DEFAULTS = { url: "http://127.0.0.1:17493", proxy: LOCAL_PROXY, profile: "", language: "en", useDirection: true };
+export const VOICE_LANGS = ["en", "da", "de", "es", "fr", "it", "ja", "ko", "nl", "no", "pl", "pt", "ru", "sv", "zh"];
+
+/** voice profiles: [{id, name, type: cloned|preset|designed, engine}] */
+export async function vbProfiles(cfg) {
+  const d = await req("voicebox", cfg, "/profiles");
+  return (Array.isArray(d) ? d : d?.items || []).map((p) => ({ id: p.id, name: p.name, type: p.voice_type, engine: p.default_engine || p.preset_engine || "", language: p.language }));
+}
+/** create a "designed" voice (Qwen3-TTS VoiceDesign) from a plain-language description */
+export const vbDesignVoice = (cfg, { name, prompt }) => req("voicebox", cfg, "/profiles", {
+  method: "POST", body: { name: name.slice(0, 100), voice_type: "designed", design_prompt: prompt.slice(0, 2000), default_engine: "qwen_voice_design", language: cfg.language || "en" },
+});
+const wait = (ms, signal) => new Promise((res, rej) => { const t = setTimeout(res, ms); signal?.addEventListener("abort", () => { clearTimeout(t); rej(new DOMException("Aborted", "AbortError")); }, { once: true }); });
+/** speak text with the chosen profile: generate → poll history → export WAV. Returns {blob, id, duration, engine}. */
+export async function vbSpeak(cfg, { text, instruct, seed, profile = cfg.profile, signal, onStatus = () => {} }) {
+  if (!profile) throw new Error("Choose a Voicebox voice first");
+  const body = { profile_id: profile, text: String(text).trim(), language: cfg.language || "en" };
+  if (instruct) body.instruct = String(instruct).slice(0, 500); // delivery hint; engines without instruct support ignore it
+  if (Number.isInteger(seed) && seed >= 0) body.seed = seed;
+  const g = await req("voicebox", cfg, "/generate", { method: "POST", body, signal });
+  const t0 = Date.now();
+  for (;;) {
+    const hst = await req("voicebox", cfg, `/history/${encodeURIComponent(g.id)}`, { signal });
+    onStatus(hst.status, (Date.now() - t0) / 1000);
+    if (hst.status === "completed") {
+      const r = await req("voicebox", cfg, `/history/${encodeURIComponent(g.id)}/export-audio`, { signal, raw: true });
+      if (!r.ok) throw new Error(`voicebox ${r.status}: audio export failed`);
+      return { blob: await r.blob(), id: g.id, duration: hst.duration, engine: hst.engine };
+    }
+    if (hst.error || /fail|error|cancel/i.test(hst.status)) throw new Error(`Voicebox: ${hst.error || hst.status}`);
+    if (Date.now() - t0 > 10 * 60e3) throw new Error("Voicebox: no result after 10 minutes");
+    await wait(800, signal);
+  }
 }
 
 // ================================================================== ComfyUI

@@ -1,0 +1,185 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "yue2_3b_int8_convrot.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "YuE 2 3B (int8)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "value": 60
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Duration (seconds)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "value": "medieval folk ballad, warm male tenor vocal, lute, fiddle, frame drum, soft strings, storytelling, tavern"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Style"
+    }
+  },
+  "4": {
+    "inputs": {
+      "value": "[verse]\n%DESCRIPTION%\n\n[chorus]\nSing of the hero, sing of the road\nSing of the burden, sing of the load\n\n[outro]\nSing of the hero"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Lyrics"
+    }
+  },
+  "5": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "style": [
+        "3",
+        0
+      ],
+      "lyrics": [
+        "4",
+        0
+      ],
+      "seed": "%SEED%",
+      "mode": "full",
+      "max_abc_tokens": 8192,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 30,
+      "repetition_penalty": 1.005,
+      "penalty_window": 100
+    },
+    "class_type": "YuE2GenerateABC",
+    "_meta": {
+      "title": "Compose score (ABC)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "style": [
+        "3",
+        0
+      ],
+      "lyrics": [
+        "4",
+        0
+      ],
+      "abc": [
+        "5",
+        0
+      ],
+      "seed": "%SEED%",
+      "mode": "full",
+      "max_duration": [
+        "2",
+        0
+      ],
+      "temperature": 1,
+      "top_p": 0.95,
+      "top_k": 100,
+      "repetition_penalty": 1.2
+    },
+    "class_type": "YuE2GenerateMusic",
+    "_meta": {
+      "title": "Generate music tokens"
+    }
+  },
+  "7": {
+    "inputs": {
+      "conditioning": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "ConditioningZeroOut",
+    "_meta": {
+      "title": "Negative (zeroed)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "seconds": [
+        "6",
+        1
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyYuE2LatentAudio",
+    "_meta": {
+      "title": "Audio latent"
+    }
+  },
+  "9": {
+    "inputs": {
+      "seed": "%SEED%",
+      "steps": 32,
+      "cfg": 1,
+      "sampler_name": "dpm_2",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "6",
+        0
+      ],
+      "negative": [
+        "7",
+        0
+      ],
+      "latent_image": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (32 steps)"
+    }
+  },
+  "10": {
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "11": {
+    "inputs": {
+      "audio": [
+        "10",
+        0
+      ],
+      "filename_prefix": "%PREFIX%",
+      "quality": "V0"
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save MP3"
+    }
+  }
+}

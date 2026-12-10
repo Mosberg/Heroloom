@@ -1,7 +1,7 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
 // Catalog index, palette resolution, selection rules and the randomizer.
 import { SLOTS, GROUPS, CHILD_OF, THEMES, slotInfo } from "./vocab.js";
-import { LM_DEFAULTS, COMFY_DEFAULTS } from "./integrations.js";
+import { LM_DEFAULTS, COMFY_DEFAULTS, VOICE_DEFAULTS } from "./integrations.js";
 
 // Sub-parts (trims, visors, ammo, crystals …) only fit certain parents: same asset folder, plus
 // shared model keywords in the name (e.g. "Frock coat buttons" only fits the Frock coat).
@@ -147,6 +147,7 @@ export function defaultState(ix) {
     locks: {},
     lm: { ...LM_DEFAULTS },
     comfy: { ...COMFY_DEFAULTS, loras: [] },
+    voice: { ...VOICE_DEFAULTS },
     ai: { description: "", positive: "", negative: "", useDescription: false, usePrompts: false },
   };
   const pick = (slot, re) => { const it = byName(ix, slot, re, bt); if (it) st.slots[slot] = { id: it.id, variant: it.variants[0] || "", weight: 1 }; };

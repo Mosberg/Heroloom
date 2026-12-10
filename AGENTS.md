@@ -23,9 +23,9 @@ into character descriptions, Stable Diffusion prompts, LM Studio tasks and Comfy
 | `app/model.js` | Catalog index, state, availability rules, randomizer |
 | `app/generator.js` | State → prose, summary, SD prompts, card, JSON, credits |
 | `app/llm-tasks.js` / `app/llm-design.js` | LM Studio task requests and the catalog-constrained design schema |
-| `app/integrations.js` / `app/integrations-ui.js` | LM Studio and ComfyUI clients (pure) and their UI |
+| `app/integrations.js` / `app/integrations-ui.js` | LM Studio, ComfyUI and Voicebox clients (pure) and their UI |
 | `app/app.js`, `app/dom.js`, `index.html`, `app/styles.css` | UI shell |
-| `serve.mjs` | Static server, same-origin proxy to LM Studio and ComfyUI, live content compile |
+| `serve.mjs` | Static server, same-origin proxy to LM Studio, ComfyUI and Voicebox, live content compile |
 | `prompts/agents/*.md` | Step-by-step recipes for common agent tasks (below) |
 | `brand/` | Logo, icons, banner, social preview. Regenerate with `npm run brand` (Python + Pillow, `brand/make_brand.py`) |
 | `generated/` | Sprite sheets derived by `scripts/derive_sprites.py` (`npm run sprites`), with `manifest.json` and `quality.json`. Regenerate, don't hand-edit |
@@ -41,7 +41,7 @@ npm run validate          content check + every workflow against the live ComfyU
 npm run validate:run      …and render every workflow once (ComfyUI temp folder, nothing saved)
 npm run new -- <kind> <id> [--label "Name"]   scaffold a content file;  npm run new -- list
 npm test                  generator smoke test (every item × body type, all content options)
-npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design need ComfyUI / LM Studio)
+npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design / --voice need ComfyUI / LM Studio / Voicebox)
 npm run test:live         LM Studio + ComfyUI through the proxy
 npm run brand             regenerate brand/ images and favicon.ico
 ```
@@ -75,7 +75,8 @@ Follow the matching file in `prompts/agents/`:
 - Workflows must be API format and run on the target GPU: the reference machine is an **RTX 3070 8 GB, 32 GB RAM**.
   Keep defaults ≤ ~1.3 MP for SDXL and Z-Image, and use fp8/int8 weights for big models. Video (LTX-2.5) uses the
   GGUF Q4_K_M transformer and streams from RAM: ~2.5–3 min per 2–4 s clip at 512×768. Wan 2.2 uses GGUF experts
-  (5B Q8_0, 14B Q4_K_M) and the LightX2V 4-step LoRAs. Music (ACE-Step 1.5) saves MP3 with `"output": "audio"`.
+  (5B Q8_0, 14B Q4_K_M) and the LightX2V 4-step LoRAs. Music and sound (ACE-Step 1.5, YuE 2, Stable Audio)
+  save MP3 with `"output": "audio"`. Speech is Voicebox (a REST app, not ComfyUI).
 - After any change: `npm run validate && npm test`. For UI changes, also run `npm run test:ui`.
 - No new npm dependencies. The app runs from static files.
 

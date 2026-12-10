@@ -1,0 +1,130 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "stable-audio-open-1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple",
+    "_meta": {
+      "title": "Stable Audio Open 1.0"
+    }
+  },
+  "2": {
+    "inputs": {
+      "clip_name": "t5-base.safetensors",
+      "type": "stable_audio",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "T5-base (Stable Audio Open)"
+    }
+  },
+  "3": {
+    "inputs": {
+      "text": "Foley sound effects for a fantasy game character: footsteps, clothing and armour rustle, gear and weapon handling, one after another, dry studio recording. The character: %DESCRIPTION%",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Sound prompt"
+    }
+  },
+  "4": {
+    "inputs": {
+      "text": "music, melody, vocals, speech, low quality, distorted, reverb",
+      "clip": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "Negative"
+    }
+  },
+  "5": {
+    "inputs": {
+      "value": 10
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Duration (seconds)"
+    }
+  },
+  "6": {
+    "inputs": {
+      "seconds": [
+        "5",
+        0
+      ],
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentAudio",
+    "_meta": {
+      "title": "Audio latent"
+    }
+  },
+  "7": {
+    "inputs": {
+      "seed": "%SEED%",
+      "steps": 50,
+      "cfg": 5,
+      "sampler_name": "dpmpp_3m_sde_gpu",
+      "scheduler": "exponential",
+      "denoise": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler (50 steps)"
+    }
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode audio"
+    }
+  },
+  "9": {
+    "inputs": {
+      "audio": [
+        "8",
+        0
+      ],
+      "filename_prefix": "%PREFIX%",
+      "quality": "V0"
+    },
+    "class_type": "SaveAudioMP3",
+    "_meta": {
+      "title": "Save MP3"
+    }
+  }
+}

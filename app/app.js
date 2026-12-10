@@ -87,7 +87,7 @@ async function boot() {
   $("#btn-colors").onclick = doColors;
   $("#btn-undo").onclick = undo;
   $("#btn-redo").onclick = redo;
-  $("#btn-reset").onclick = () => { if (confirm("Reset to the default character? (You can undo.)")) update((s) => { const keep = { lm: s.lm, comfy: s.comfy }; Object.assign(s, defaultState(ix), keep); }, { structural: true }); };
+  $("#btn-reset").onclick = () => { if (confirm("Reset to the default character? (You can undo.)")) update((s) => { const keep = { lm: s.lm, comfy: s.comfy, voice: s.voice }; Object.assign(s, defaultState(ix), keep); }, { structural: true }); };
   $("#btn-share").onclick = share;
   $("#btn-import").onclick = () => $("#import-file").click();
   $("#import-file").onchange = importFile;
@@ -636,7 +636,7 @@ function togglePresets() {
   pop.replaceChildren();
   fill(pop,
     ...(Object.keys(all).length ? Object.entries(all).map(([k, v]) => h("div", { class: "preset" },
-      h("button", { class: "small", title: `Load “${k}”`, onclick: () => { update((s) => { const keep = { lm: s.lm, comfy: s.comfy }; Object.assign(s, sanitize(v), keep); }, { structural: true }); pop.hidden = true; toast(`Loaded ${k}`); } }, k),
+      h("button", { class: "small", title: `Load “${k}”`, onclick: () => { update((s) => { const keep = { lm: s.lm, comfy: s.comfy, voice: s.voice }; Object.assign(s, sanitize(v), keep); }, { structural: true }); pop.hidden = true; toast(`Loaded ${k}`); } }, k),
       h("button", { class: "small ghost", title: "Delete", onclick: (e) => { e.stopPropagation(); const p = presets(); delete p[k]; localStorage.setItem(PRESETS, JSON.stringify(p)); pop.hidden = true; togglePresets(); } }, "✕")))
       : [h("p", { class: "empty", text: "No saved presets yet." })]),
     Object.keys(V.CHARACTER_PRESETS).length ? h("div", { class: "lbl", text: "Examples" }) : null,
@@ -652,7 +652,7 @@ function loadExample(p) {
   const d = defaultState(ix), ps = clone(p.state);
   if (ps.bodyType && ps.bodyType !== d.bodyType) applyBodyType(ix, d, ps.bodyType);
   const merged = { ...ps, slots: { ...d.slots, ...(ps.slots || {}) }, colors: { ...d.colors, ...(ps.colors || {}) } };
-  update((s) => { const keep = { lm: s.lm, comfy: s.comfy }; Object.assign(s, sanitize(merged), keep); }, { structural: true });
+  update((s) => { const keep = { lm: s.lm, comfy: s.comfy, voice: s.voice }; Object.assign(s, sanitize(merged), keep); }, { structural: true });
 }
 function share() {
   const data = btoa(unescape(encodeURIComponent(JSON.stringify(state)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");

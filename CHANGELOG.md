@@ -4,6 +4,14 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Speech, songs and sound: Voicebox, YuE 2, Stable Audio (41 workflows in all)
+- **Voicebox** (local voice studio) in the LM Studio tab: pick a voice or design one from the character, a 🔊 button
+  for every Voice lines result (its voice direction becomes the delivery instruction), and free text to speak. Speech
+  plays inline and in the Renders gallery. It goes through the local proxy; `npm run test:ui -- --voice` tests it.
+- **YuE 2** bard's ballad: composes a score, then sings the character's description (a 49 s song in ~24 s).
+- **Stable Audio 3** medium character theme (60 s in ~8 s) and **ambience** soundscape; **Stable Audio Open 1.0**
+  character foley (footsteps, armour, gear).
+
 ### Music: ACE-Step 1.5 (37 workflows in all)
 - Character theme (instrumental, 60 s in ~12 s), an XL version with the 4B planner, and a bard's ballad that sings the
   character's description. The Renders gallery plays audio; `.meta.json` `"output": "audio"`.

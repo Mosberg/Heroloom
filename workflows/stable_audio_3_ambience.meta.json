@@ -1,0 +1,24 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Stable Audio 3 · ambience (soundscape)",
+  "description": "A 45-second ambient soundscape for the character's world (wind, crowds, forest, dungeon…), no music. Stable Audio 3 medium, 8 steps. Length is the 'Duration (seconds)' node; the prompt is the 'Sound prompt' node.",
+  "tags": [
+    "ambience",
+    "audio",
+    "stable-audio",
+    "sfx"
+  ],
+  "order": 640,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "checkpoints": [
+      "stable_audio_3_medium.safetensors"
+    ],
+    "text_encoders": [
+      "t5gemma_b_b_ul2.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

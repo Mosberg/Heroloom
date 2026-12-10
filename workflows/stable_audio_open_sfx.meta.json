@@ -1,0 +1,23 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Stable Audio Open 1.0 · character foley (sound effects)",
+  "description": "10 seconds of foley for the character: footsteps, armour and cloth, weapon handling. Stable Audio Open 1.0 (50 steps, max 47 s) is trained on sound effects and field recordings, so it suits SFX better than music. Length is the 'Duration (seconds)' node; the prompt is the 'Sound prompt' node.",
+  "tags": [
+    "sfx",
+    "audio",
+    "stable-audio"
+  ],
+  "order": 650,
+  "mode": "txt2img",
+  "output": "audio",
+  "overrideSampling": false,
+  "requires": {
+    "checkpoints": [
+      "stable-audio-open-1.0.safetensors"
+    ],
+    "text_encoders": [
+      "t5-base.safetensors"
+    ]
+  },
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

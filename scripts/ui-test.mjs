@@ -1,6 +1,6 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
 // Headless-Chrome UI test over the DevTools protocol (no dependencies).
-//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video] [--audio]
+//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video] [--audio] [--voice]
 // Screenshots go to data/ui-*.png.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -129,6 +129,25 @@ try {
     await clickText("#pane-comfy button", "Generate in ComfyUI");
     (await waitFor(`document.querySelectorAll(".gallery audio").length > 0`, 600000)) ? ok("music arrived and plays in the gallery") : bad("no audio: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
     await sleep(1000); await shot("6-audio");
+  }
+
+  if (args.includes("--voice")) { // Voicebox (voicebox.sh) running on :17493
+    await click(`[data-tabs="editor"] [data-tab="lmstudio"]`); await sleep(200);
+    await click("#pane-lmstudio [data-vb-connect]");
+    (await waitFor(`/✓/.test(document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent || "")`, 20000)) ? ok("Voicebox: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]").textContent`))) : bad("voicebox connect: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent`)));
+    await ev(`(()=>{const s=[...document.querySelectorAll("#pane-lmstudio select")].find(x=>[...x.options].some(o=>/kokoro/.test(o.textContent)));const o=[...s.options].find(o=>/kokoro/.test(o.textContent));s.value=o.value;s.dispatchEvent(new Event("change"))})()`); await sleep(300);
+    await ev(`(()=>{const i=document.querySelector("#pane-lmstudio [data-voice-input]");i.value="Stand aside, traveller. This road is mine to guard.";i.dispatchEvent(new Event("input"))})()`);
+    await click("#pane-lmstudio [data-vb-speak]");
+    (await waitFor(`/✓ [0-9.]+ s of speech/.test(document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent || "")`, 300000)) ? ok("Voicebox spoke: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]").textContent`))) : bad("voicebox speak: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent`)));
+    await click(`[data-tabs="output"] [data-tab="renders"]`); await sleep(300);
+    (await ev(`[...document.querySelectorAll(".gallery figure.audio figcaption")].some(f=>/🗣/.test(f.textContent)) && document.querySelectorAll(".gallery audio").length > 0`)) ? ok("speech plays in the gallery") : bad("speech not in gallery");
+    await ev(`window.scrollTo(0,0)`); await shot("7-voice");
+    // LM Studio "Voice lines" → 🔊 per line (needs LM Studio too)
+    await click('#pane-lmstudio button[data-task="voice"]');
+    (await waitFor(`document.querySelectorAll("#out-body [data-speak]").length >= 4`, 300000)) ? ok(`voice lines: ${await ev(`document.querySelectorAll("#out-body [data-speak]").length`)} speakable lines`) : bad("voice lines: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
+    await click("#out-body [data-speak]");
+    (await waitFor(`document.querySelectorAll("#out-body audio.line-audio").length > 0`, 300000)) ? ok("voice line spoken inline: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]").textContent`))) : bad("voice line not spoken: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent`)));
+    await shot("8-voice-lines");
   }
 
   if (args.includes("--render")) {

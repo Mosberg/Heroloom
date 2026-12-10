@@ -43,6 +43,10 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `ace_step_1_5_character_theme` | **Music**: 60 s instrumental theme for the character (ACE-Step 1.5 turbo) | – | 12 s for 60 s |
 | `ace_step_1_5_xl_character_theme` | Character theme on ACE-Step 1.5 XL (4B planner): richer arrangement | – | 144 s for 60 s |
 | `ace_step_1_5_bard_ballad` | **Song with vocals**: a bard sings the character's description | – | 16 s for 55 s |
+| `yue_2_bard_ballad` | **Song with vocals** on YuE 2: composes a score (ABC), then sings the lyrics | – | 24 s for a 49 s song |
+| `stable_audio_3_character_theme` | Instrumental theme on Stable Audio 3 medium (distilled, 8 steps) | – | 8 s for 60 s |
+| `stable_audio_3_ambience` | **Ambience**: a soundscape of the character's world, no music | – | 8 s for 45 s |
+| `stable_audio_open_sfx` | **Sound effects**: the character's foley (steps, armour, gear) on Stable Audio Open 1.0 | – | 12 s for 10 s |
 | `utility_upscale_image` | Upscale `%REF_IMAGE%` ×2 with 4x-AnimeSharp, no diffusion | – | 5 s |
 | `utility_remove_background` | Cut `%REF_IMAGE%` out as an RGBA PNG (BiRefNet), no diffusion | – | 27 s incl. load |
 
@@ -187,6 +191,24 @@ ACE-Step 1.5 (music, core ComfyUI nodes), all from
 `ace_1.5_vae.safetensors` (vae). The music workflows take the character from `%DESCRIPTION%`; caption, lyrics, BPM,
 key and language are inputs of the *Music caption + lyrics* node (Node settings), and length is *Duration (seconds)*.
 Keep instrumentals at 30 s or more: ACE-Step plans an intro, so very short clips can come out silent.
+
+Stable Audio and YuE 2 (core ComfyUI nodes; check each model card for its license):
+
+| File | Folder | From |
+| --- | --- | --- |
+| `stable_audio_3_medium.safetensors` | checkpoints | https://huggingface.co/Comfy-Org/stable-audio-3 (checkpoints/) |
+| `t5gemma_b_b_ul2.safetensors` | text_encoders | https://huggingface.co/Comfy-Org/stable-audio-3 (text_encoders/) |
+| `stable-audio-open-1.0.safetensors` | checkpoints | https://huggingface.co/Comfy-Org/stable-audio-open-1.0_repackaged |
+| `t5-base.safetensors` | text_encoders | https://huggingface.co/ComfyUI-Wiki/t5-base |
+| `yue2_3b_int8_convrot.safetensors` | checkpoints | https://huggingface.co/Comfy-Org/YuE2 (checkpoints/) |
+
+Stable Audio takes its prompt in the *Sound prompt* node and the length in *Duration (seconds)*. Stable Audio Open 1.0
+stops at 47 s and is best at sound effects and field recordings, Stable Audio 3 medium at music and ambience. YuE 2's
+*Style* and *Lyrics* nodes hold the song (`[verse]`, `[chorus]`, `[outro]` sections); its *Duration* is a maximum,
+and the song usually ends on its own.
+
+**Speech** is not a ComfyUI workflow: the app talks to [Voicebox](https://voicebox.sh), a local voice studio, from the
+LM Studio tab (see the main README).
 
 Hugging Face throttles single downloads (~1 MB/s here); a downloader with parallel connections is many times faster.
 
