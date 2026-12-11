@@ -30,6 +30,9 @@ into character descriptions, Stable Diffusion prompts, LM Studio tasks and Comfy
 | `brand/` | Logo, icons, banner, social preview. Regenerate with `npm run brand` (Python + Pillow, `brand/make_brand.py`) |
 | `generated/` | Sprite sheets derived by `scripts/derive_sprites.py` (`npm run sprites`), with `manifest.json` and `quality.json`. Regenerate, don't hand-edit |
 | `scripts/lm-setup.mjs` | Writes tuned LM Studio load settings for a model (`npm run lm:setup`) |
+| `scripts/gen_workflows.py` | Generates the video, edit, utility and audio workflows (`npm run workflows:gen`): edit it, not their JSON |
+| `scripts/hf_download.py` | Parallel downloader for big model files (Hugging Face throttles single connections) |
+| `PROJECT_LOG.md` | Where the project stands: what's done, how to verify, known limits, next steps |
 | `scripts/fixtures/` | Pose and reference images used by `npm run validate:run` for `%POSE_IMAGE%` / `%REF_IMAGE%` |
 
 ## Commands

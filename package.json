@@ -49,6 +49,7 @@
     "test:ui": "node scripts/ui-test.mjs",
     "brand": "python brand/make_brand.py",
     "lm:setup": "node scripts/lm-setup.mjs",
-    "sprites": "python scripts/derive_sprites.py"
+    "sprites": "python scripts/derive_sprites.py",
+    "workflows:gen": "python scripts/gen_workflows.py workflows"
   }
 }

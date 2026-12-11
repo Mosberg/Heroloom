@@ -102,6 +102,7 @@ npm run validate:run                                       …and render every w
 | `npm run new` | scaffold content / workflows |
 | `npm run brand` | regenerate logo, icons and banners from `brand/make_brand.py` (Python + Pillow) |
 | `npm run lm:setup` | write tuned LM Studio load settings for the default model (`-- <model> --ctx 8192 --gpu max --kv q8_0 --load`, `--restore` to undo) |
+| `npm run workflows:gen` | regenerate the scripted video / edit / utility / audio workflows from `scripts/gen_workflows.py` (Python) |
 | `npm run sprites` | derive missing head-accessory animation sheets into `generated/` (Python + Pillow + numpy; `-- --validate` re-measures quality) |
 
 ## Local models on an 8 GB GPU
