@@ -11,3 +11,5 @@ or asks for new art.
 4. If the name reads badly in prose, add a phrase to `content/item-phrases/` (`"slot:Name": "phrase"`). If it is a
    hairstyle, add a `hair-tags` rule and/or a `hair-phrases` entry. If it is a new head, add a `species` entry.
 5. Run `npm test`. It describes every item in every body type it supports.
+6. If the item lacks animations its siblings have, `npm run sprites` may derive them into `generated/` (head-attached
+   items only; see the README). The Python studio rebuilds its data on start when `assets/` is newer.

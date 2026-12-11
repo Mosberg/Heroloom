@@ -152,6 +152,9 @@ export function writeSchemas(root = ROOT) {
   }
   const wm = { $schema: "https://json-schema.org/draft/2020-12/schema", title: "workflows/*.meta.json", ...WORKFLOW_META, properties: { $schema: { type: "string" }, $comment: { type: "string" }, ...WORKFLOW_META.properties } };
   fs.writeFileSync(path.join(root, "schema", "workflow-meta.schema.json"), JSON.stringify(wm, null, 2) + "\n");
+  // the whole KINDS table, in order, for the Python port (heroloom/build.py compiles content/ from it)
+  const kinds = { $comment: "Generated from scripts/content-kinds.mjs by build-content.mjs. Do not edit.", kinds: Object.entries(KINDS).map(([id, K]) => ({ id, ...K })), workflowMeta: WORKFLOW_META };
+  fs.writeFileSync(path.join(dir, "kinds.json"), JSON.stringify(kinds, null, 2) + "\n");
 }
 
 export function buildContent(root = ROOT) {

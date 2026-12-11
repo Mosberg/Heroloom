@@ -1,8 +1,9 @@
 {
   "name": "Heroloom",
   "short_name": "Heroloom",
-  "description": "Weave sprite heroes into words, prompts & art.",
-  "start_url": ".",
+  "id": "app/",
+  "description": "Build characters from LPC sprites and weave them into descriptions, Stable Diffusion prompts, LM Studio tasks, ComfyUI renders and comic pages.",
+  "start_url": "app/",
   "display": "standalone",
   "background_color": "#121419",
   "theme_color": "#121419",
@@ -22,5 +23,11 @@
       "sizes": "any",
       "type": "image/svg+xml"
     }
+  ],
+  "scope": "./",
+  "categories": [
+    "graphics",
+    "productivity",
+    "entertainment"
   ]
 }

@@ -1,0 +1,25 @@
+# Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
+# The Python studio (heroloom/). It reads assets/, content/ and workflows/ from this repository, so run it from a
+# checkout: `pip install -r requirements.txt` then `python -m heroloom serve` (or `pip install -e .` for a `heroloom` command).
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "heroloom"
+version = "1.0.0"
+description = "Weave LPC sprite heroes into descriptions, Stable Diffusion prompts, LM Studio tasks, ComfyUI renders and comic pages (Python studio)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mosberg" }]
+requires-python = ">=3.11"
+dependencies = ["pillow>=10"]
+
+[project.urls]
+Homepage = "https://github.com/Mosberg/heroloom"
+
+[project.scripts]
+heroloom = "heroloom.__main__:main"
+
+[tool.setuptools]
+packages = ["heroloom"]

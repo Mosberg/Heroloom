@@ -71,7 +71,7 @@ export function scriptLines(script, name = "") {
   const out = [];
   (script?.panels || []).forEach((p, pi) => (p.bubbles || []).forEach((b, bi) => {
     const sp = String(b.speaker || "").trim().toLowerCase();
-    const narrator = b.type === "narration" || (sp && me && sp !== me && !/^(me|self|character|hero)$/.test(sp));
+    const narrator = b.type === "narration" || !!(sp && me && sp !== me && !/^(me|self|character|hero)$/.test(sp));
     out.push({ panel: pi, bubble: bi, type: b.type, text: b.text, speaker: b.speaker || "", narrator });
   }));
   return out;

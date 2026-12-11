@@ -7,7 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const PAGE = process.env.PAGE || "http://127.0.0.1:5173/";
+const PAGE = process.env.PAGE || "http://127.0.0.1:5173/app/";
 const CHROME = process.env.CHROME || ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((p) => fs.existsSync(p));
 const OUT = new URL("../data/", import.meta.url);
 const args = process.argv.slice(2);

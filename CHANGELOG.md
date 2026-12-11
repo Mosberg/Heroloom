@@ -4,6 +4,27 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Python studio and homepage
+- **Python studio** (`heroloom/`, `python -m heroloom serve` on :5174, Python 3.11+ with Pillow): the whole app in
+  Python, on the same assets, content and workflows. It has the generator, randomizer, palettes, LM Studio tasks
+  (vision, design repair, apply), Voicebox, ComfyUI (built-in graph, workflow library, presets, reference images,
+  node overrides, renders, LoRA training set and dataset zip), comic pages (Pillow lettering, PNG / CBZ) and batch
+  export. Every page is rendered on the server with the app's stylesheet. There is also a CLI (`serve`, `build`,
+  `random`, `describe`, `sprite`, `tasks`) and `pyproject.toml`.
+- **Parity tests:** `scripts/parity-dump.mjs` + `tests/parity.py` check that the Python generator matches the JS
+  generator exactly across random characters, every item × body type, every LLM task request and the ComfyUI
+  workflow builder. The Python build writes the same `data/*.json` as the Node build. `tests/web_test.py` drives the
+  Python studio over HTTP (`--live` against LM Studio, ComfyUI and Voicebox). `npm run test:py` runs both.
+- **Homepage:** the site root is a landing page with screenshots, features, the comic and LoRA flows, and "run it
+  locally" for both studios. The app moved to `/app/`, and old `/#s=` share links are forwarded there.
+- `build-content.mjs` also writes `schema/content/kinds.json` (the content kinds table, for the Python build).
+- Fix: `scriptLines` returned `""` instead of `false` for `narrator` when a bubble had no speaker.
+- Docs and brand: the README badges and counts are current (49 workflows, 15 tasks, Python 3.11+). AGENTS.md covers
+  both studios, the test scripts and doc rules, and a new recipe, `prompts/agents/port-to-python.md`, keeps the
+  ports in step. The LLM-task, workflow, sprite and model-family recipes cover the newer fields and generators. The
+  banner and social preview list comics, speech, LoRAs and both studios, and the web manifest has an id, scope
+  and a fuller description.
+
 ### Manga Studio integration: stories, comics, consistency, character LoRAs (49 workflows in all)
 Features ported from Mosberg's Manga Studio (a Python manga app) into Heroloom's drop-in content and browser app.
 - **28 manga, comic and cartoon art styles**, each in black & white and colour (classic manga, seinen, shonen,

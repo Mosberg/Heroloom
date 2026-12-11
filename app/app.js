@@ -67,7 +67,7 @@ async function boot() {
     V.applyContent(content);
     if (content.errors?.length) { console.warn("content errors:\n" + content.errors.join("\n")); setTimeout(() => toast(`${content.errors.length} content error(s) — invalid entries skipped (see console / npm run validate)`, 6000), 300); }
   } catch (e) {
-    document.querySelector(".layout").innerHTML = `<div class="panel" style="padding:20px;grid-column:1/-1"><h2>Catalog not found</h2><p>Run <code>npm start</code> (or <code>node scripts/build-catalog.mjs</code> then <code>node serve.mjs</code>) and open <code>http://localhost:5173</code>. The page has to be served over HTTP, not opened as a file.</p><p class="hint">${esc(e.message)}</p></div>`;
+    document.querySelector(".layout").innerHTML = `<div class="panel" style="padding:20px;grid-column:1/-1"><h2>Catalog not found</h2><p>Run <code>npm start</code> (or <code>node scripts/build-catalog.mjs</code> then <code>node serve.mjs</code>) and open <code>http://localhost:5173/app/</code>. The page has to be served over HTTP, not opened as a file.</p><p class="hint">${esc(e.message)}</p></div>`;
     return;
   }
   ix = buildIndex(cat);

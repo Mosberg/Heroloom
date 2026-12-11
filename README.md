@@ -2,25 +2,28 @@
 
 <p align="center">
   <b>Heroloom</b> builds characters from every LPC sprite asset and weaves them into detailed visual descriptions,
-  Stable Diffusion prompts, local-LLM writing and ComfyUI renders.<br>
-  by <a href="https://github.com/Mosberg">Mosberg</a> · MIT · zero dependencies<br>
-  <a href="https://mosberg.github.io/Heroloom/"><b>▶ Try it live on GitHub Pages</b></a>
+  Stable Diffusion prompts, local-LLM writing, ComfyUI renders, speech and comic pages.<br>
+  by <a href="https://github.com/Mosberg">Mosberg</a> · MIT · no npm dependencies · JavaScript and Python studios<br>
+  <a href="https://mosberg.github.io/Heroloom/"><b>Homepage</b></a> · <a href="https://mosberg.github.io/Heroloom/app/"><b>▶ Try the studio live on GitHub Pages</b></a>
 </p>
 
 <p align="center">
   <img alt="Node 18+" src="https://img.shields.io/badge/node-%E2%89%A518-5cc8b8">
-  <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-f0b35a">
-  <img alt="ComfyUI" src="https://img.shields.io/badge/ComfyUI-19%20workflows-5cc8b8">
-  <img alt="LM Studio" src="https://img.shields.io/badge/LM%20Studio-8%20tasks-f0b35a">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-%E2%89%A53.11-5cc8b8">
+  <img alt="No npm dependencies" src="https://img.shields.io/badge/npm%20dependencies-0-f0b35a">
+  <img alt="ComfyUI" src="https://img.shields.io/badge/ComfyUI-49%20workflows-5cc8b8">
+  <img alt="LM Studio" src="https://img.shields.io/badge/LM%20Studio-15%20tasks-f0b35a">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-9aa0ab">
 </p>
 
 ```
-npm start        # build data/ from assets/ + content/, then serve http://127.0.0.1:5173
+npm start                   # JavaScript studio: build data/, then serve http://127.0.0.1:5173/app/
+python -m heroloom serve    # Python studio (pip install pillow): http://127.0.0.1:5174
 ```
 
-Requires Node 18+ and no npm packages. Open the page through the server, not as a file. LM Studio and ComfyUI are
-optional: everything except AI writing and rendering works without them.
+The JavaScript studio needs Node 18+ and no npm packages. Open it through the server, not as a file. The
+[Python studio](#python-studio) is a full second implementation of the same app on the same content. LM Studio,
+ComfyUI and Voicebox are optional: everything except AI writing, rendering and speech works without them.
 
 ## Features
 
@@ -36,15 +39,10 @@ auto-negatives, embeddings and size presets. Other outputs: an A1111 parameters 
 card, JSON export ([schema](schema/character.schema.json)), per-character **asset credits**, and batch export
 (txt / jsonl / csv / md). Child and teen characters always get SFW negatives.
 
-**LM Studio** (local LLM, streaming, structured output). Available tasks:
+**LM Studio** (local LLM, streaming, structured output). 15 tasks:
 - **Design from concept**: the JSON schema is built from the real catalog, so the result is equipped directly.
-- Enhance description.
-- Write SD prompt.
-- Invent persona.
-- Voice lines.
-- Outfit variants.
-- Gear lore.
-- Custom instructions.
+- **Character**: enhance description, write SD prompt, invent persona, voice lines, outfit variants, gear lore and
+  custom instructions.
 - **Stories** (from Manga Studio): **comic page script**, story outline (✍ turns any beat into a page), panel
   lettering, character voice sheet, and a continuity check for pasted scripts.
 - **Vision**: a **likeness check** that scores the newest render 0–10 against the sprite, and **describe a reference
@@ -70,13 +68,16 @@ installs the LoRA into ComfyUI.
 in the LM Studio tab and pick a voice, or let **✦ Design a voice for this character** create one from the character
 (or from the Voice lines task's voice direction). Each line of the Voice lines task gets a 🔊 button, and you can
 type any line to speak. The task's voice direction is sent as the delivery instruction, and the speech also lands in the
-Renders gallery as a WAV. This needs the local server (`npm start`): Voicebox refuses direct calls from other web pages.
+Renders gallery as a WAV. This needs a local studio (`npm start` or the Python studio): Voicebox refuses direct
+calls from other web pages, so it can't work from GitHub Pages.
 
 **ComfyUI.** Built-in graphs (checkpoint, Flux, Z-Image) with LoRAs, hires and img2img from the sprite. There are
-**49 ready workflows** (images, edits, utilities, **video**: LTX-2.5 with sound and Wan 2.2, **music**: ACE-Step 1.5, YuE 2 and Stable Audio 3, and **sound**: ambience and foley), each a one-click preset, and an editor for every input of every node. Reference images
+**49 ready workflows** (images, edits, utilities, **video**: LTX-2.5 with sound and Wan 2.2, **music**: ACE-Step
+1.5, YuE 2 and Stable Audio 3, and **sound**: ambience and foley). Each is a one-click preset, and there is an editor
+for every input of every node. Reference images
 (pose, face, video start and end frames) can be uploaded or taken from the sprite or a gallery render. You get live
-progress and a gallery that plays videos and music. Every
-call goes through `serve.mjs`'s same-origin proxy, so no CORS flags are needed.
+progress and a gallery that plays videos and music. The JavaScript studio sends every call through `serve.mjs`'s
+same-origin proxy, and the Python studio calls the services directly, so neither needs CORS flags.
 
 | Z-Image Turbo (fast, natural language) | Animagine XL 4.0 (anime, tags) | Qwen-Image 2.1 | LTX-2.5 video + audio | Wan 2.2 video | Music and sound | Utilities |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -111,18 +112,48 @@ npm run validate:run                                       …and render every w
 
 | Command | |
 | --- | --- |
-| `npm start` | build + serve on http://127.0.0.1:5173 (`node serve.mjs --port 8080 --host 0.0.0.0` to change) |
+| `npm start` | build + serve on http://127.0.0.1:5173 (studio at `/app/`; `node serve.mjs --port 8080 --host 0.0.0.0` to change) |
 | `npm run build` / `build:content` | rebuild `data/catalog.json` (from `assets/`) / `data/content.json` (from `content/`, `workflows/`) |
 | `npm test` | generator smoke test: every item × body type, every content option, random characters |
 | `npm run validate` / `validate:run` | content + ComfyUI workflow checks / plus one real render each |
 | `npm run test:ui` | headless Chrome end-to-end (`-- --render --design --video --audio --voice --comic` also renders an image, runs an LLM design, renders a video, makes music, speaks voice lines with Voicebox, and runs the comic flow: script → panels → page → voiced page → LoRA training set) |
 | `npm run lora:train` | train a character LoRA from a downloaded training set (`-- <dataset.zip> --checkpoint <sdxl.safetensors>`; needs kohya sd-scripts, see the top of `scripts/lora_train.py`) |
 | `npm run test:live` | LM Studio + ComfyUI through the proxy |
+| `npm run py` / `test:py` | the [Python studio](#python-studio) / its parity check and web test |
 | `npm run new` | scaffold content / workflows |
 | `npm run brand` | regenerate logo, icons and banners from `brand/make_brand.py` (Python + Pillow) |
 | `npm run lm:setup` | write tuned LM Studio load settings for the default model (`-- <model> --ctx 8192 --gpu max --kv q8_0 --load`, `--restore` to undo) |
 | `npm run workflows:gen` | regenerate the scripted video / edit / utility / audio workflows from `scripts/gen_workflows.py` (Python) |
 | `npm run sprites` | derive missing head-accessory animation sheets into `generated/` (Python + Pillow + numpy; `-- --validate` re-measures quality) |
+
+## Python studio
+
+`heroloom/` is the whole app again in Python (3.11+, Pillow only), reading the same `assets/`, `content/` and
+`workflows/`:
+
+```
+pip install -r requirements.txt
+python -m heroloom serve [--port 5174] [--open]   # the studio in your browser
+python -m heroloom random --theme pirate --json    # a random character as Heroloom JSON
+python -m heroloom describe my-character.json      # description + prompts for a saved character
+python -m heroloom sprite hero.gif my-character.json --size 256
+python -m heroloom build                           # data/catalog.json + data/content.json, like npm run build
+```
+
+- **Same output.** The generator, randomizer, palettes, LM Studio tasks, design schema, story and ComfyUI workflow
+  builder are ports of `app/*.js`. `python tests/parity.py` runs the JS generator on hundreds of random characters
+  (every item × body type, every task, workflow builds and fills) and checks the Python output matches it exactly.
+  The Python build writes the same `data/*.json` as the Node build.
+- **Same studio.** Every tab is there: character, appearance, scene, prompt, batch, LM Studio (all tasks, vision,
+  design repair, Voicebox), ComfyUI (presets, workflow library, reference images, node settings, renders, LoRA
+  training set), assets and the 📖 Comic page with PNG / CBZ export. The pages are rendered on the server with the
+  browser app's stylesheet. The sprite preview is an animated GIF drawn with Pillow, and the comic is lettered with
+  the bundled fonts.
+- **Differences.** The Python studio talks to LM Studio, ComfyUI and Voicebox directly, so it needs no proxy. It
+  keeps one character, saved with its presets in `~/.heroloom/` (`HEROLOOM_HOME` to move it). Renders stay in memory
+  until you download them. It runs only locally; GitHub Pages serves the JavaScript studio.
+- **Tests.** `npm run test:py` runs the parity check and `tests/web_test.py`, which drives the server over HTTP
+  (`--live` also runs an LM task, a render, a comic panel and a spoken line).
 
 ## Local models on an 8 GB GPU
 
@@ -163,7 +194,9 @@ with the steps. Sleeves and other parts animated independently of the head still
 ## Project layout
 
 ```
-app/          browser app (vanilla ES modules)       content/    drop-in data (29 kinds) + LLM tasks
+index.html    homepage (home.css)                    app/        browser studio (vanilla ES modules), served at /app/
+heroloom/     Python studio (python -m heroloom)     tests/      Python parity + web tests
+content/      drop-in data (29 kinds) + LLM tasks
 assets/       LPC sprites, palettes (third-party)    workflows/  ComfyUI API workflows + .meta.json
 scripts/      build, validate, scaffold, tests       schema/     JSON Schemas (character export, content, workflow meta)
 brand/        logo, icons, banner, generator         prompts/    agent recipes
@@ -180,7 +213,8 @@ generated/    sprite sheets derived by scripts/derive_sprites.py (fallback for a
   **Credits** tab produces the attribution list for any character you make.
 - **AI models** used by the workflows belong to their authors and are downloaded separately. See
   [workflows/README.md](workflows/README.md#models-used-here).
-- The banner art was rendered with Heroloom's own `z_image_turbo_hires` workflow.
+- The banner art was rendered with Heroloom's own `z_image_turbo_hires` workflow. The homepage screenshots in
+  `brand/screens/` are captures of the studio.
 - The story, comic, consistency and LoRA features come from Mosberg's Manga Studio. The lettering fonts in
   `app/fonts/` (Comic Neue, Bangers, Patrick Hand, Permanent Marker, Special Elite) keep their authors and their
   SIL OFL / Apache 2.0 licenses; see [app/fonts/README.md](app/fonts/README.md).

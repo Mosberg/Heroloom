@@ -1,9 +1,11 @@
-"""Heroloom brand assets. (c) 2026 Mosberg - https://github.com/Mosberg - MIT.
+# Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
+"""Heroloom brand assets.
 
-Regenerates every logo / icon / banner in brand/ (and the root favicon.ico) from the pixel grid below and
+Regenerates every logo, icon and banner in brand/ (and the root favicon.ico) from the pixel grid below and
 brand/banner-art.jpg (a Z-Image Turbo render made with workflows/z_image_turbo_hires.json, seed 22).
+The homepage screenshots in brand/screens/ are captures of the app, not generated here.
 
-    python brand/make_brand.py          (needs Pillow; uses Georgia / Segoe UI from Windows, else a fallback)
+    npm run brand   (or: python brand/make_brand.py; needs Pillow, uses Georgia / Segoe UI on Windows, else DejaVu)
 """
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -105,7 +107,7 @@ def font(names, size):
     return ImageFont.load_default(size)
 
 
-def banner(w, h, title_size, out, art_focus_x=0.62, anchor="middle"):
+def banner(w, h, title_size, out, art_focus_x=0.62, anchor="middle", extra=None):
     art = Image.open(os.path.join(HERE, "banner-art.jpg")).convert("RGBA")
     s = max(w / art.width, h / art.height)
     art = art.resize((int(art.width * s + 0.5), int(art.height * s + 0.5)), Image.LANCZOS)
@@ -139,7 +141,11 @@ def banner(w, h, title_size, out, art_focus_x=0.62, anchor="middle"):
     y = top + int(title_size * 1.12)
     d.text((tx, y), "Weave sprite heroes into words, prompts & art.", font=fs, fill=rgba(TEXT, 235))
     y += int(title_size * 0.46)
-    d.text((tx, y), "LPC sprites  ·  SD prompts  ·  LM Studio  ·  ComfyUI", font=fb, fill=rgba(TEAL))
+    d.text((tx, y), "LPC sprites  ·  SD prompts  ·  LM Studio  ·  ComfyUI  ·  Comics", font=fb, fill=rgba(TEAL),
+           stroke_width=3, stroke_fill=rgba(BG, 220))
+    if extra:
+        y += int(title_size * 0.40)
+        d.text((tx, y), extra, font=fb, fill=rgba(TEXT, 210), stroke_width=3, stroke_fill=rgba(BG, 220))
     by = h - int(h * 0.08) - fb.size
     d.text((m, by), "by Mosberg  ·  github.com/Mosberg", font=fb, fill=rgba(MUTED))
     im.convert("RGB").save(os.path.join(HERE, out), optimize=True)
@@ -158,7 +164,8 @@ def main():
     icons = [tile(16), tile(32, scale=1), tile(48, scale=2)]
     icons[2].save(os.path.join(ROOT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)], append_images=icons[:2])
     banner(1280, 400, 92, "banner.png")
-    banner(1280, 640, 104, "social-preview.png", art_focus_x=0.7, anchor="top")
+    banner(1280, 640, 104, "social-preview.png", art_focus_x=0.7, anchor="top",
+           extra="Speech  ·  character LoRAs  ·  JS & Python studios")
     print("brand assets written to", HERE)
 
 

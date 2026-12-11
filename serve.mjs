@@ -127,6 +127,6 @@ const server = http.createServer((req, res) => {
 });
 server.on("upgrade", proxyUpgrade);
 server.listen(PORT, HOST, () => {
-  console.log(`Heroloom → http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}`);
+  console.log(`Heroloom → http://${HOST === "0.0.0.0" ? "localhost" : HOST}:${PORT}/app/  (homepage: /)`);
   console.log("  LM Studio, ComfyUI & Voicebox are reached through /proxy (no CORS setup needed).");
 });

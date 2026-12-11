@@ -1,13 +1,17 @@
 # Project log: where Heroloom stands
 
-Status on **2026-12-11**, at commit `e5e8a8c` plus this log. The released history is in [CHANGELOG.md](CHANGELOG.md).
+Status on **2026-12-11**: the Manga Studio integration (`126be9e`), then the homepage, the Python studio and a
+docs and brand refresh (the commit after it). The released history is in [CHANGELOG.md](CHANGELOG.md).
 This file explains how to pick up the work again.
 
 ## Where it runs
 
 - **Live site:** https://mosberg.github.io/Heroloom/ (GitHub Pages, deployed by Actions on every push to `main`).
-  The site is the static app. LM Studio, ComfyUI and Voicebox only work when you run it locally with `npm start`
-  (http://127.0.0.1:5173), because the local server proxies them.
+  The root is the homepage (`index.html`, `home.css`, screenshots in `brand/screens/`); the static app is at `/app/`
+  (`app/index.html`). Old share links (`/#s=…`) are forwarded to `/app/`. LM Studio, ComfyUI and Voicebox only work
+  when you run it locally with `npm start` (http://127.0.0.1:5173/app/), because the local server proxies them.
+- **Python studio:** `python -m heroloom serve` (http://127.0.0.1:5174), local only. It is a full Python port that
+  reads the same content and talks to the services directly, so it needs no proxy. Its state is in `~/.heroloom/`.
 - **Reference PC:** RTX 3070 8 GB, 32 GB RAM, Ryzen 5 3600, Windows 11. Every workflow default is sized for it.
 - **Local services:**
 
@@ -24,7 +28,7 @@ This file explains how to pick up the work again.
 | **Manga Studio integration** (2026-12-11) | Done. Ported from `..\..\AI\manga_studio` (Python app, not a git repo): see "Manga Studio integration" below |
 | Sprite → description / SD prompts / card / JSON / credits | Done. 657 LPC assets; all content is drop-in files under `content/` |
 | Derived sprites (`npm run sprites`) | 120 extra animation sheets in `generated/`: head accessories, tails, wings, held weapons (bow walk uses the carry pose) |
-| LM Studio tasks | 8 tasks: design from concept (catalog-constrained, feature recall checked), describe, SD prompt, persona, voice lines, outfit variants, gear lore, custom |
+| LM Studio tasks | 15 tasks: design from concept (catalog-constrained, feature recall checked), describe, SD prompt, persona, voice lines, outfit variants, gear lore, custom, plus 5 story tasks and 2 vision tasks from Manga Studio |
 | ComfyUI image | 22 workflows: Z-Image Turbo (9), Animagine / SDXL (10, incl. ControlNet, IPAdapter, outpaint), Qwen-Image 2.1 (3) |
 | ComfyUI video | 10 workflows: LTX-2.5 with sound (4), Wan 2.2 5B and A14B (6) |
 | ComfyUI audio | 7 workflows: ACE-Step 1.5 (3), YuE 2 ballad, Stable Audio 3 theme and ambience, Stable Audio Open foley |
@@ -32,6 +36,8 @@ This file explains how to pick up the work again.
 | Speech | Voicebox in the LM Studio tab: voice picker, "design a voice for this character", 🔊 per voice line, free text; clips go to the gallery |
 | Renders gallery | Shows images and plays video and audio. Any render can become the reference image, pose or end frame |
 | GitHub | Pushed to `main`; Pages deploy green |
+| **Homepage** (2026-12-11) | Done. Landing page at the site root with real screenshots; the app moved to `app/` (`<base href="../">`), the manifest starts at `app/`, and the Pages workflow copies `home.css` |
+| **Python studio** (2026-12-11) | Done. `heroloom/`: every JS module ported (generator output matches the JS exactly, `tests/parity.py`), the Python build writes the same `data/*.json`, the sprites and comic are drawn with Pillow, and a server-rendered web UI has all tabs plus a CLI. Verified live against LM Studio, ComfyUI and Voicebox (`tests/web_test.py --live`) |
 
 That is **49 workflows** in all (41 + 8 from Manga Studio), each rendered at least once on the reference PC and checked. Images and video
 frames were checked by eye. Audio was checked for length, loudness and its spectrogram. Timings are in
@@ -47,6 +53,8 @@ npm run test:ui                    # headless Chrome end-to-end
 npm run test:ui -- --render --video --audio --design --voice   # also needs ComfyUI, LM Studio, Voicebox
 npm run test:ui -- --voice --comic # Manga Studio flow: script → panel renders → comic page → voiced page → training set
 npm run validate:run               # renders every workflow once (long: video takes minutes each)
+npm run test:py                    # Python ⇄ JS parity (757 characters) + Python studio web test
+python tests/web_test.py --live    # …with a real LM task, render, comic panel and spoken line
 ```
 
 All of these passed on 2026-12-11, except `validate:run` on the full set: each new workflow was rendered on its own
@@ -92,7 +100,8 @@ set in 1.8 min. The vision tasks `likeness-check` and `describe-reference` were 
 - **ACE-Step** instrumentals under ~30 s can come out silent, because it plans an intro. `validate:run` uses 30 s.
 - **YuE 2** and **Stable Audio Open** have length caps: YuE's *Duration* is a maximum (songs often end earlier), and
   Stable Audio Open stops at 47 s.
-- **Voicebox** refuses browser origins it doesn't know, so it works only through the local proxy, not on the Pages site.
+- **Voicebox** refuses browser origins it doesn't know, so it works only through the local proxy (or from the Python
+  studio), not on the Pages site.
 - **Kokoro** voices ignore the voice direction; Qwen voices (designed, custom) follow it.
 - **GitHub Pages** deploys sometimes fail with a GitHub-side HTTP 500. Re-run the failed job
   (`gh run rerun <id> --failed`).
@@ -100,6 +109,11 @@ set in 1.8 min. The vision tasks `likeness-check` and `describe-reference` were 
 
 - **Comic tab** bubble placement is automatic (stacked from the top, alternating sides in reading order). There is no
   drag-to-move like Manga Studio's page editor yet.
+- **Python studio** keeps renders in memory (lost on restart; download what you keep) and shows ComfyUI progress by
+  polling `/history` and `/queue`, so there is no live latent preview or per-step bar as in the browser.
+  It has no share links (use ⬇ Save / Import JSON, which both studios read).
+- **Two implementations:** logic changes must land in `app/*.js` and `heroloom/*.py`. `npm run test:py` catches drift
+  in the generator, tasks and workflow builder, but not in the UI.
 - **Comic scripts** come from small local models: Qwen3.5 9B sometimes slips a Chinese word into a panel. Read the
   script before rendering.
 

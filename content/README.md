@@ -4,7 +4,8 @@
 
 Everything the generator says, and every option in the UI that is not a sprite asset, is data in this folder.
 Drop in a file, reload the page, and it's there. `serve.mjs` compiles `content/**` on every request. Without the
-server, run `npm run build:content`.
+server, run `npm run build:content`. The Python studio reads the same files and recompiles them when it starts
+(`python -m heroloom build` does it on demand).
 
 - One folder per **kind**, listed below. The kinds are defined in `scripts/content-kinds.mjs`.
 - A file holds either many entries, `{ "entries": { "<id>": { … } } }`, or **one** entry with an `"id"`:

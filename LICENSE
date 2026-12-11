@@ -24,10 +24,10 @@ SOFTWARE.
 Scope and third-party material
 
 The MIT license above covers everything created for Heroloom by Mosberg: the
-application (app/, index.html, serve.mjs), scripts (scripts/), drop-in content
-(content/), ComfyUI workflows and metadata (workflows/), schemas (schema/),
-documentation and agent prompts (*.md, prompts/), and the brand assets (brand/,
-favicon.ico, site.webmanifest).
+application (app/, heroloom/, index.html, home.css, serve.mjs), scripts and
+tests (scripts/, tests/), drop-in content (content/), ComfyUI workflows and
+metadata (workflows/), schemas (schema/), documentation and agent prompts (*.md,
+prompts/), and the brand assets (brand/, favicon.ico, site.webmanifest).
 
 It does NOT cover assets/. That folder contains the Liberated Pixel Cup (LPC) /
 Universal LPC Spritesheet Character Generator sprite art, palettes and tools by

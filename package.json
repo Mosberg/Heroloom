@@ -51,6 +51,8 @@
     "lm:setup": "node scripts/lm-setup.mjs",
     "sprites": "python scripts/derive_sprites.py",
     "workflows:gen": "python scripts/gen_workflows.py workflows",
-    "lora:train": "python scripts/lora_train.py"
+    "lora:train": "python scripts/lora_train.py",
+    "py": "python -m heroloom serve",
+    "test:py": "python tests/parity.py && python tests/web_test.py"
   }
 }

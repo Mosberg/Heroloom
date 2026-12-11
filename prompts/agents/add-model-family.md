@@ -13,3 +13,6 @@ default size, steps and CFG).
 3. To make a ComfyUI preset auto-pick the files, add a `content/comfy-presets` entry with `match` regexes such as
    `{ "ckpt": "noob|illustrious" }` and `prompt: { "model": "<id>" }`.
 4. Run `npm run validate && npm test`. The smoke test generates prompts for every family.
+5. Only `flux`, `sd3` and `zimage` change the **built-in** ComfyUI graph (`buildWorkflow` in `app/integrations.js`
+   and `heroloom/integrations.py`). A new family that needs its own graph is a code change in both: follow
+   [port-to-python.md](port-to-python.md).
