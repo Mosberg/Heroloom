@@ -8,11 +8,12 @@
 </p>
 
 <p align="center">
-  <img alt="Node 18+" src="https://img.shields.io/badge/node-%E2%89%A518-5cc8b8">
-  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-%E2%89%A53.11-5cc8b8">
-  <img alt="No npm dependencies" src="https://img.shields.io/badge/npm%20dependencies-0-f0b35a">
-  <img alt="ComfyUI" src="https://img.shields.io/badge/ComfyUI-49%20workflows-5cc8b8">
-  <img alt="LM Studio" src="https://img.shields.io/badge/LM%20Studio-15%20tasks-f0b35a">
+  <img alt="Node 18+" src="https://img.shields.io/badge/Node-%E2%89%A518-5cc8b8">
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-%E2%89%A53.11-5cc8b8">
+  <img alt="No NPM dependencies" src="https://img.shields.io/badge/NPM%20dependencies-0-f0b35a">
+  <img alt="ComfyUI" src="https://img.shields.io/badge/ComfyUI-49%20Workflows-5cc8b8">
+  <img alt="LM Studio" src="https://img.shields.io/badge/LM%20Studio-15%20Tasks-f0b35a">
+  <img alt="Voicebox" src="https://img.shields.io/badge/Voicebox-3%20Voices-f0b35a">
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-9aa0ab">
 </p>
 
