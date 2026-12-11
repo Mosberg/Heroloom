@@ -96,6 +96,17 @@ try {
   await click(`[data-tabs="editor"] [data-tab="scene"]`); await sleep(200);
   const mangaStyles = await ev(`[...document.querySelectorAll("#pane-scene option")].filter(o=>/· (B&W|colour)$/.test(o.textContent)).length`);
   mangaStyles >= 28 ? ok(`${mangaStyles} manga / comic / cartoon styles`) : bad(`manga styles: ${mangaStyles}`);
+  // a style with modifiers shows its selects, and the chosen option reaches the prompt
+  const pick = (find, value) => ev(`(() => { const s = [...document.querySelectorAll("#pane-scene select")].find((x) => [...x.options].some((o) => o.value === ${JSON.stringify(find)})); if (!s) return false; s.value = ${JSON.stringify(value)}; s.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
+  await pick("cinematic-still", "cinematic-still"); await sleep(300);
+  const modSelects = await ev(`document.querySelectorAll("#pane-scene select").length`);
+  (await pick("film-noir", "film-noir")) ? (await sleep(300), await click(`[data-tabs="output"] [data-tab="pos"]`), await sleep(200)) : bad("no Genre select for the cinematic style");
+  /film noir/.test(await ev(`document.querySelector("#out-body").textContent`)) ? ok(`style modifiers: ${modSelects} scene selects, genre → prompt`) : bad("style modifier not in prompt");
+  await pick("cinematic-still", "fantasy"); await sleep(200);
+  const sections = await ev(`document.querySelectorAll("#pane-scene optgroup").length`);
+  const cards = await ev(`document.querySelectorAll("#pane-scene .style-card").length`);
+  sections >= 8 ? ok(`art styles in ${sections} sections, ${cards} preview cards`) : bad(`style sections: ${sections}`);
+  if (cards) (await ev(`(async () => { const i = document.querySelector("#pane-scene .style-card img"); i.loading = "eager"; await i.decode().catch(() => {}); return i.naturalWidth; })()`)) > 0 ? ok("style preview image loads") : bad("style preview did not load");
 
   console.log("ComfyUI tab");
   await click(`[data-tabs="editor"] [data-tab="comfy"]`); await sleep(200);

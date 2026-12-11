@@ -4,6 +4,7 @@
   "$comment": "Example of a drop-in single-entry file: one style per file, id required.",
   "id": "ukiyo-e",
   "label": "Ukiyo-e woodblock",
+  "group": "Illustration & drawing",
   "tags": "ukiyo-e, woodblock print, flat colors, bold outlines, japanese art",
   "prose": "rendered as an ukiyo-e woodblock print",
   "neg": "3d render, photo, gradient shading",

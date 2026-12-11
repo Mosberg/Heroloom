@@ -110,6 +110,16 @@ for (const kind of ["ART_STYLES", "FRAMINGS", "BACKGROUNDS", "LIGHTING", "COLOR_
   const dd = describe(ix, s), pp = buildPrompts(ix, s, dd);
   if (JUNK.test(dd.prose + pp.positive + pp.negative)) fail(`${kind} → ${id}: junk in output`);
 }
+// style modifiers: every option of every style that offers it reaches the tag prompt and the natural-language lead
+const natural = Object.keys(V.MODELS).find((m) => V.MODELS[m].natural);
+for (const [sid, st] of Object.entries(V.ART_STYLES)) for (const g of V.styleModifierGroups({ style: sid })) for (const [oid, o] of Object.entries(g.options)) {
+  for (const model of ["sdxl", natural].filter(Boolean)) {
+    const s = defaultState(ix); s.scene.style = sid; s.scene.styleMods = { [g.id]: oid }; s.prompt.model = model;
+    const pp = buildPrompts(ix, s);
+    if (JUNK.test(pp.positive + pp.negative)) fail(`styles → ${sid} + ${g.id}.${oid}: junk in output`);
+    for (const tag of o.tags.split(/\s*,\s*/)) if (!pp.positive.includes(tag)) { fail(`styles → ${sid} + ${g.id}.${oid}: tag "${tag}" missing (${model})`); break; }
+  }
+}
 const outB = { desc: describe(ix, base) }; outB.prompts = buildPrompts(ix, base, outB.desc);
 for (const t of taskList()) {
   const req = buildTaskRequest(ix, t, taskVars(ix, base, outB, { input: "a test concept", structured: true }));

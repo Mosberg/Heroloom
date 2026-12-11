@@ -1,0 +1,127 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Character-design styles converted from a Perchance character pack. Franchise names became descriptions of the look: an animated sitcom, a 3D feature, a fairytale feature, a creature-collecting game, bright and dark superhero comics.",
+  "entries": {
+    "sitcom-cartoon": {
+      "label": "Primetime sitcom cartoon",
+      "group": "Character design",
+      "tags": "primetime animated sitcom style, yellow skin, overbite, large round eyes, black pupils, simple flat shading, bold clean outlines, on-model character design",
+      "prose": "drawn as a primetime animated-sitcom character",
+      "neg": "photo, realistic, 3d render, anime, detailed shading",
+      "modifiers": [
+        "sitcom-look",
+        "cartoon-effect"
+      ],
+      "order": 700
+    },
+    "cg-feature-character": {
+      "label": "3D feature film character",
+      "group": "Character design",
+      "tags": "stylized 3d animated film character, expressive eyes, subsurface scattering, global illumination, detailed hair and fabric, film still, depth of field",
+      "prose": "rendered as a 3D animated feature film character",
+      "neg": "photo, anime, 2d, sketch, flat colors",
+      "modifiers": [
+        "cg-look",
+        "cg-effect"
+      ],
+      "order": 701
+    },
+    "fairytale-feature": {
+      "label": "Fairytale animated feature",
+      "group": "Character design",
+      "tags": "fairytale animated film character design, big expressive eyes, clean lineart, appealing shapes, soft shading, rich color palette, artbook illustration",
+      "prose": "drawn as a fairytale animated-feature character",
+      "neg": "photo, realistic, gritty, horror",
+      "modifiers": [
+        "fairytale-look",
+        "fairytale-effect"
+      ],
+      "order": 702
+    },
+    "tv-cartoon-character": {
+      "label": "TV cartoon character",
+      "group": "Character design",
+      "tags": "cartoon character design, bold clean lineart, exaggerated proportions, expressive face, vibrant colors, strong silhouette, flat cel shading",
+      "prose": "drawn as a modern TV cartoon character",
+      "neg": "photo, realistic, 3d render, painterly",
+      "modifiers": [
+        "tv-cartoon-look",
+        "cartoon-effect"
+      ],
+      "order": 703
+    },
+    "game-character": {
+      "label": "Video game character concept",
+      "group": "Character design",
+      "tags": "video game character concept art, game-ready design, readable silhouette, detailed costume and equipment, painterly shading, key art",
+      "prose": "painted as video game character concept art",
+      "neg": "photo, blurry, messy silhouette",
+      "modifiers": [
+        "game-genre",
+        "game-presentation"
+      ],
+      "order": 704
+    },
+    "comic-character": {
+      "label": "Comic book character",
+      "group": "Character design",
+      "tags": "comic book character art, strong inking, bold shadows, dramatic foreshortening, halftone, detailed costume, high contrast",
+      "prose": "drawn as a comic book character",
+      "neg": "photo, 3d render, soft, blurry",
+      "modifiers": [
+        "comic-school",
+        "comic-presentation"
+      ],
+      "order": 705
+    },
+    "monster-trainer": {
+      "label": "Creature-collector trainer",
+      "group": "Character design",
+      "tags": "creature-collecting game character art, clean anime lineart, simple expressive shapes, bright colors, flat anime shading, official game art",
+      "prose": "drawn as official art for a creature-collecting game",
+      "neg": "photo, realistic, 3d render, gritty",
+      "modifiers": [
+        "trainer-look",
+        "trainer-presentation"
+      ],
+      "order": 706
+    },
+    "superhero-bright": {
+      "label": "Superhero comic · bright",
+      "group": "Character design",
+      "tags": "superhero comic art, heroic proportions, dynamic action pose, costume with emblem, bold inking, vibrant colors, dramatic lighting",
+      "prose": "drawn as a bright, bold superhero comic",
+      "neg": "photo, anime, muted colors",
+      "modifiers": [
+        "hero-era",
+        "hero-presentation"
+      ],
+      "order": 707
+    },
+    "superhero-dark": {
+      "label": "Superhero comic · dark",
+      "group": "Character design",
+      "tags": "superhero comic art, brooding, cape, heroic proportions, bold inked lineart, deep shadows, moody lighting, night city",
+      "prose": "drawn as a dark, brooding superhero comic",
+      "neg": "photo, anime, pastel, cheerful",
+      "modifiers": [
+        "hero-dark-era",
+        "hero-presentation"
+      ],
+      "order": 708
+    },
+    "clean-anime": {
+      "label": "Clean modern anime",
+      "group": "Character design",
+      "tags": "modern anime character design, clean lineart, sharp cel shading, vibrant colors, detailed hair and eyes, key visual",
+      "prose": "drawn as a clean modern anime character design",
+      "neg": "photo, realistic, 3d render, sketch",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 709
+    }
+  }
+}

@@ -1,0 +1,855 @@
+{
+  "$schema": "../../schema/content/style-modifiers.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Modifier selects for the anime, painting, manga and graphic styles (content/styles/anime-plus.json and the built-ins that list them). Converted from a Perchance anime style pack.",
+  "entries": {
+    "quality-finish": {
+      "label": "Finish",
+      "options": {
+        "masterpiece": {
+          "label": "Masterpiece",
+          "tags": "masterpiece"
+        },
+        "best-quality": {
+          "label": "Best quality",
+          "tags": "best quality"
+        },
+        "very-detailed": {
+          "label": "Very detailed",
+          "tags": "very detailed"
+        },
+        "ultra-detailed": {
+          "label": "Ultra detailed",
+          "tags": "ultra detailed"
+        },
+        "sharp-focus": {
+          "label": "Sharp focus",
+          "tags": "sharp focus"
+        },
+        "crisp-details": {
+          "label": "Crisp details",
+          "tags": "crisp details"
+        },
+        "polished": {
+          "label": "Polished",
+          "tags": "polished finish"
+        },
+        "professional": {
+          "label": "Professional",
+          "tags": "professional-grade rendering"
+        }
+      },
+      "order": 200
+    },
+    "cinematic-shot": {
+      "label": "Cinematic shot",
+      "options": {
+        "close-up": {
+          "label": "Close-up",
+          "tags": "cinematic close-up"
+        },
+        "medium-shot": {
+          "label": "Medium shot",
+          "tags": "cinematic medium shot"
+        },
+        "wide-shot": {
+          "label": "Wide shot",
+          "tags": "cinematic wide shot"
+        },
+        "over-the-shoulder": {
+          "label": "Over the shoulder",
+          "tags": "over-the-shoulder composition"
+        },
+        "low-angle": {
+          "label": "Low angle",
+          "tags": "dramatic low-angle shot"
+        },
+        "high-angle": {
+          "label": "High angle",
+          "tags": "high-angle cinematic framing"
+        }
+      },
+      "order": 210
+    },
+    "cinematic-effect": {
+      "label": "Film effect",
+      "options": {
+        "anamorphic": {
+          "label": "Anamorphic",
+          "tags": "anamorphic lens, cinematic bokeh"
+        },
+        "film-grain": {
+          "label": "Film grain",
+          "tags": "subtle film grain"
+        },
+        "movie-still": {
+          "label": "Movie still",
+          "tags": "movie still composition, letterbox"
+        },
+        "motion-blur": {
+          "label": "Motion blur",
+          "tags": "dynamic motion blur"
+        }
+      },
+      "order": 220
+    },
+    "lighting-time": {
+      "label": "Time of day",
+      "options": {
+        "sunrise": {
+          "label": "Sunrise",
+          "tags": "sunrise lighting"
+        },
+        "daylight": {
+          "label": "Daylight",
+          "tags": "natural daylight"
+        },
+        "sunset": {
+          "label": "Sunset",
+          "tags": "sunset glow"
+        },
+        "night": {
+          "label": "Night",
+          "tags": "night scene lighting"
+        },
+        "moonlight": {
+          "label": "Moonlight",
+          "tags": "moonlit atmosphere"
+        }
+      },
+      "order": 230
+    },
+    "lighting-quality": {
+      "label": "Light quality",
+      "options": {
+        "soft": {
+          "label": "Soft",
+          "tags": "soft diffused light"
+        },
+        "dramatic": {
+          "label": "Dramatic",
+          "tags": "dramatic contrast lighting"
+        },
+        "backlit": {
+          "label": "Backlit",
+          "tags": "strong backlighting"
+        },
+        "ambient": {
+          "label": "Ambient",
+          "tags": "ambient cinematic light"
+        }
+      },
+      "order": 240
+    },
+    "lighting-effect": {
+      "label": "Light effect",
+      "options": {
+        "god-rays": {
+          "label": "God rays",
+          "tags": "god rays"
+        },
+        "bloom": {
+          "label": "Bloom",
+          "tags": "soft bloom"
+        },
+        "lens-flare": {
+          "label": "Lens flare",
+          "tags": "subtle lens flare"
+        }
+      },
+      "order": 250
+    },
+    "mood": {
+      "label": "Mood",
+      "options": {
+        "cozy": {
+          "label": "Cozy",
+          "tags": "cozy warm atmosphere"
+        },
+        "dreamy": {
+          "label": "Dreamy",
+          "tags": "dreamy mood"
+        },
+        "melancholy": {
+          "label": "Melancholy",
+          "tags": "soft melancholic feeling"
+        },
+        "romantic": {
+          "label": "Romantic",
+          "tags": "romantic atmosphere"
+        },
+        "peaceful": {
+          "label": "Peaceful",
+          "tags": "peaceful everyday mood"
+        }
+      },
+      "order": 260
+    },
+    "mood-color": {
+      "label": "Palette",
+      "options": {
+        "pastel": {
+          "label": "Pastel",
+          "tags": "pastel tones"
+        },
+        "warm": {
+          "label": "Warm",
+          "tags": "warm color palette"
+        },
+        "cool": {
+          "label": "Cool",
+          "tags": "cool soft tones"
+        }
+      },
+      "order": 270
+    },
+    "mood-effect": {
+      "label": "Atmosphere",
+      "options": {
+        "glow": {
+          "label": "Glow",
+          "tags": "soft glow"
+        },
+        "haze": {
+          "label": "Haze",
+          "tags": "atmospheric haze"
+        },
+        "sparkle": {
+          "label": "Sparkle",
+          "tags": "subtle sparkles"
+        }
+      },
+      "order": 280
+    },
+    "portrait-focus": {
+      "label": "Portrait focus",
+      "options": {
+        "face": {
+          "label": "Face",
+          "tags": "face focus"
+        },
+        "bust": {
+          "label": "Bust",
+          "tags": "bust portrait"
+        },
+        "expressive-eyes": {
+          "label": "Expressive eyes",
+          "tags": "expressive eyes"
+        },
+        "detailed-face": {
+          "label": "Detailed face",
+          "tags": "highly detailed face"
+        }
+      },
+      "order": 290
+    },
+    "portrait-pose": {
+      "label": "Portrait pose",
+      "options": {
+        "elegant": {
+          "label": "Elegant",
+          "tags": "elegant pose"
+        },
+        "natural": {
+          "label": "Natural",
+          "tags": "natural pose"
+        },
+        "profile": {
+          "label": "Profile",
+          "tags": "profile view"
+        },
+        "three-quarter": {
+          "label": "Three-quarter",
+          "tags": "three-quarter view"
+        }
+      },
+      "order": 300
+    },
+    "fantasy-theme": {
+      "label": "Fantasy theme",
+      "options": {
+        "gothic": {
+          "label": "Gothic",
+          "tags": "gothic fantasy aesthetic"
+        },
+        "holy": {
+          "label": "Holy",
+          "tags": "holy light, divine fantasy atmosphere"
+        },
+        "cursed": {
+          "label": "Cursed",
+          "tags": "cursed aura, ominous fantasy mood"
+        },
+        "arcane": {
+          "label": "Arcane",
+          "tags": "arcane symbols, magical energy"
+        },
+        "royal": {
+          "label": "Royal",
+          "tags": "regal fantasy styling, ornate details"
+        }
+      },
+      "order": 310
+    },
+    "fantasy-environment": {
+      "label": "Fantasy setting",
+      "options": {
+        "ruins": {
+          "label": "Ruins",
+          "tags": "ancient ruins"
+        },
+        "cathedral": {
+          "label": "Cathedral",
+          "tags": "gothic cathedral"
+        },
+        "enchanted-forest": {
+          "label": "Enchanted forest",
+          "tags": "enchanted forest"
+        },
+        "dark-castle": {
+          "label": "Dark castle",
+          "tags": "dark fantasy castle"
+        },
+        "underworld": {
+          "label": "Underworld",
+          "tags": "infernal underworld"
+        }
+      },
+      "order": 320
+    },
+    "fantasy-effect": {
+      "label": "Fantasy effect",
+      "options": {
+        "magic-glow": {
+          "label": "Magic glow",
+          "tags": "glowing magic effects"
+        },
+        "embers": {
+          "label": "Embers",
+          "tags": "drifting embers"
+        },
+        "mist": {
+          "label": "Mist",
+          "tags": "heavy mist"
+        },
+        "aura": {
+          "label": "Aura",
+          "tags": "powerful aura"
+        }
+      },
+      "order": 330
+    },
+    "scifi-style": {
+      "label": "Sci-fi style",
+      "options": {
+        "cyberpunk": {
+          "label": "Cyberpunk",
+          "tags": "cyberpunk aesthetic"
+        },
+        "clean-futurism": {
+          "label": "Clean futurism",
+          "tags": "sleek futuristic design"
+        },
+        "military-sci-fi": {
+          "label": "Military sci-fi",
+          "tags": "military science fiction design"
+        },
+        "space-opera": {
+          "label": "Space opera",
+          "tags": "grand space opera aesthetic"
+        }
+      },
+      "order": 340
+    },
+    "scifi-elements": {
+      "label": "Sci-fi elements",
+      "options": {
+        "holograms": {
+          "label": "Holograms",
+          "tags": "holographic interface"
+        },
+        "neon-tech": {
+          "label": "Neon tech",
+          "tags": "glowing technological accents"
+        },
+        "exosuit": {
+          "label": "Exosuit",
+          "tags": "detailed powered armor"
+        },
+        "spaceship": {
+          "label": "Spaceship",
+          "tags": "futuristic spacecraft"
+        },
+        "robotics": {
+          "label": "Robotics",
+          "tags": "advanced robotics"
+        }
+      },
+      "order": 350
+    },
+    "scifi-effect": {
+      "label": "Sci-fi effect",
+      "options": {
+        "energy-core": {
+          "label": "Energy core",
+          "tags": "glowing energy core"
+        },
+        "scanlines": {
+          "label": "Scanlines",
+          "tags": "subtle scanlines"
+        },
+        "digital-haze": {
+          "label": "Digital haze",
+          "tags": "digital atmosphere"
+        },
+        "plasma": {
+          "label": "Plasma",
+          "tags": "plasma glow"
+        }
+      },
+      "order": 360
+    },
+    "manga-ink": {
+      "label": "Ink",
+      "options": {
+        "hatching": {
+          "label": "Hatching",
+          "tags": "detailed cross-hatching"
+        },
+        "screentone": {
+          "label": "Screentone",
+          "tags": "screentone shading"
+        },
+        "heavy-blacks": {
+          "label": "Heavy blacks",
+          "tags": "bold black ink shadows"
+        },
+        "clean-ink": {
+          "label": "Clean ink",
+          "tags": "clean crisp ink lines"
+        }
+      },
+      "order": 370
+    },
+    "manga-layout": {
+      "label": "Page feel",
+      "options": {
+        "panel": {
+          "label": "Panel",
+          "tags": "manga panel composition"
+        },
+        "splash-page": {
+          "label": "Splash page",
+          "tags": "dramatic splash page"
+        },
+        "speed-lines": {
+          "label": "Speed lines",
+          "tags": "speed lines"
+        },
+        "impact-frame": {
+          "label": "Impact frame",
+          "tags": "impact frame"
+        }
+      },
+      "order": 380
+    },
+    "manga-tone": {
+      "label": "Manga tone",
+      "options": {
+        "seinen": {
+          "label": "Seinen",
+          "tags": "seinen manga tone"
+        },
+        "shonen": {
+          "label": "Shonen",
+          "tags": "shonen manga intensity"
+        },
+        "josei": {
+          "label": "Josei",
+          "tags": "josei manga elegance"
+        }
+      },
+      "order": 390
+    },
+    "painting-medium": {
+      "label": "Medium",
+      "options": {
+        "gouache": {
+          "label": "Gouache",
+          "tags": "gouache painting texture"
+        },
+        "watercolor-bloom": {
+          "label": "Watercolor bloom",
+          "tags": "watercolor bloom effects"
+        },
+        "ink-wash": {
+          "label": "Ink wash",
+          "tags": "watercolor and ink wash"
+        },
+        "textured-paper": {
+          "label": "Textured paper",
+          "tags": "textured paper"
+        },
+        "oil-paint": {
+          "label": "Oil paint",
+          "tags": "rich oil paint texture"
+        }
+      },
+      "order": 400
+    },
+    "painting-brushwork": {
+      "label": "Brushwork",
+      "options": {
+        "loose": {
+          "label": "Loose",
+          "tags": "loose expressive brushwork"
+        },
+        "refined": {
+          "label": "Refined",
+          "tags": "refined painterly detailing"
+        },
+        "soft-blend": {
+          "label": "Soft blend",
+          "tags": "soft color blending"
+        },
+        "visible-strokes": {
+          "label": "Visible strokes",
+          "tags": "visible brush strokes"
+        }
+      },
+      "order": 410
+    },
+    "painting-mood": {
+      "label": "Painted mood",
+      "options": {
+        "airy": {
+          "label": "Airy",
+          "tags": "airy painterly atmosphere"
+        },
+        "luminous": {
+          "label": "Luminous",
+          "tags": "luminous painted lighting"
+        },
+        "poetic": {
+          "label": "Poetic",
+          "tags": "poetic visual mood"
+        }
+      },
+      "order": 420
+    },
+    "retro-era": {
+      "label": "Era",
+      "options": {
+        "1980s": {
+          "label": "1980s",
+          "tags": "1980s anime aesthetic"
+        },
+        "1990s": {
+          "label": "1990s",
+          "tags": "1990s anime aesthetic"
+        },
+        "early-2000s": {
+          "label": "Early 2000s",
+          "tags": "early 2000s anime"
+        }
+      },
+      "order": 430
+    },
+    "retro-look": {
+      "label": "Retro look",
+      "options": {
+        "hand-painted-cel": {
+          "label": "Hand-painted cel",
+          "tags": "hand-painted cel look"
+        },
+        "vhs": {
+          "label": "VHS",
+          "tags": "vhs artifacts"
+        },
+        "old-print": {
+          "label": "Old print",
+          "tags": "vintage print texture"
+        },
+        "tv-broadcast": {
+          "label": "TV broadcast",
+          "tags": "classic tv anime look"
+        }
+      },
+      "order": 440
+    },
+    "retro-color": {
+      "label": "Retro colours",
+      "options": {
+        "muted": {
+          "label": "Muted",
+          "tags": "nostalgic muted color palette"
+        },
+        "saturated": {
+          "label": "Saturated",
+          "tags": "bold retro colors"
+        }
+      },
+      "order": 450
+    },
+    "cute-expression": {
+      "label": "Cute expression",
+      "options": {
+        "sparkly-eyes": {
+          "label": "Sparkly eyes",
+          "tags": "sparkling eyes"
+        },
+        "blush": {
+          "label": "Blush",
+          "tags": "blush"
+        },
+        "happy": {
+          "label": "Happy",
+          "tags": "cheerful expression"
+        },
+        "pout": {
+          "label": "Pout",
+          "tags": "pout"
+        }
+      },
+      "order": 460
+    },
+    "cute-styling": {
+      "label": "Cute styling",
+      "options": {
+        "mascot": {
+          "label": "Mascot",
+          "tags": "mascot-like"
+        },
+        "pastel": {
+          "label": "Pastel",
+          "tags": "pastel colors"
+        },
+        "plush": {
+          "label": "Plush",
+          "tags": "plush-like softness"
+        },
+        "sticker": {
+          "label": "Sticker",
+          "tags": "sticker, clean silhouette"
+        }
+      },
+      "order": 470
+    },
+    "cute-effect": {
+      "label": "Cute effect",
+      "options": {
+        "hearts": {
+          "label": "Hearts",
+          "tags": "floating hearts"
+        },
+        "sparkles": {
+          "label": "Sparkles",
+          "tags": "sparkles"
+        },
+        "bubbly": {
+          "label": "Bubbly",
+          "tags": "bubbly playful energy"
+        }
+      },
+      "order": 480
+    },
+    "composition-framing": {
+      "label": "Composition",
+      "options": {
+        "centered": {
+          "label": "Centered",
+          "tags": "centered composition"
+        },
+        "dynamic": {
+          "label": "Dynamic",
+          "tags": "dynamic composition"
+        },
+        "diagonal": {
+          "label": "Diagonal",
+          "tags": "diagonal composition"
+        },
+        "portrait": {
+          "label": "Portrait",
+          "tags": "portrait framing"
+        },
+        "full-body": {
+          "label": "Full body",
+          "tags": "full body"
+        }
+      },
+      "order": 490
+    },
+    "composition-perspective": {
+      "label": "Perspective",
+      "options": {
+        "foreshortening": {
+          "label": "Foreshortening",
+          "tags": "dramatic foreshortening"
+        },
+        "wide": {
+          "label": "Wide",
+          "tags": "wide perspective"
+        },
+        "heroic": {
+          "label": "Heroic",
+          "tags": "heroic low perspective"
+        },
+        "intimate": {
+          "label": "Intimate",
+          "tags": "close intimate framing"
+        }
+      },
+      "order": 500
+    },
+    "composition-motion": {
+      "label": "Motion",
+      "options": {
+        "action-pose": {
+          "label": "Action pose",
+          "tags": "dynamic action pose"
+        },
+        "flowing-fabric": {
+          "label": "Flowing fabric",
+          "tags": "flowing clothes"
+        },
+        "wind": {
+          "label": "Wind",
+          "tags": "wind-swept"
+        }
+      },
+      "order": 510
+    },
+    "fashion-styling": {
+      "label": "Styling",
+      "options": {
+        "couture": {
+          "label": "Couture",
+          "tags": "couture fashion"
+        },
+        "streetwear": {
+          "label": "Streetwear",
+          "tags": "streetwear"
+        },
+        "layered": {
+          "label": "Layered",
+          "tags": "layered garments"
+        },
+        "luxury-textiles": {
+          "label": "Luxury textiles",
+          "tags": "luxurious textiles"
+        }
+      },
+      "order": 520
+    },
+    "fashion-presentation": {
+      "label": "Presentation",
+      "options": {
+        "runway": {
+          "label": "Runway",
+          "tags": "runway presentation"
+        },
+        "editorial": {
+          "label": "Editorial",
+          "tags": "editorial fashion mood"
+        },
+        "catalog": {
+          "label": "Catalog",
+          "tags": "clean fashion catalog look"
+        },
+        "premium": {
+          "label": "Premium",
+          "tags": "premium styling"
+        }
+      },
+      "order": 530
+    },
+    "action-energy": {
+      "label": "Energy",
+      "options": {
+        "explosive": {
+          "label": "Explosive",
+          "tags": "explosive action"
+        },
+        "speed": {
+          "label": "Speed",
+          "tags": "sense of speed"
+        },
+        "battle": {
+          "label": "Battle",
+          "tags": "battle intensity"
+        },
+        "impact": {
+          "label": "Impact",
+          "tags": "high-impact motion"
+        }
+      },
+      "order": 540
+    },
+    "action-effects": {
+      "label": "Action effects",
+      "options": {
+        "debris": {
+          "label": "Debris",
+          "tags": "flying debris"
+        },
+        "sparks": {
+          "label": "Sparks",
+          "tags": "sparks, impact effects"
+        },
+        "shockwave": {
+          "label": "Shockwave",
+          "tags": "shockwave"
+        },
+        "streaks": {
+          "label": "Streaks",
+          "tags": "motion streaks"
+        }
+      },
+      "order": 550
+    },
+    "graphic-style": {
+      "label": "Graphic style",
+      "options": {
+        "bold-shapes": {
+          "label": "Bold shapes",
+          "tags": "bold graphic shapes"
+        },
+        "limited-palette": {
+          "label": "Limited palette",
+          "tags": "limited color palette"
+        },
+        "clean-edges": {
+          "label": "Clean edges",
+          "tags": "clean hard edges"
+        },
+        "print-ready": {
+          "label": "Print-ready",
+          "tags": "print-ready clarity"
+        }
+      },
+      "order": 560
+    },
+    "graphic-layout": {
+      "label": "Layout",
+      "options": {
+        "poster": {
+          "label": "Poster",
+          "tags": "poster layout"
+        },
+        "centered-graphic": {
+          "label": "Centered graphic",
+          "tags": "strong centered composition"
+        },
+        "asymmetric": {
+          "label": "Asymmetric",
+          "tags": "asymmetric balance"
+        },
+        "negative-space": {
+          "label": "Negative space",
+          "tags": "negative space"
+        }
+      },
+      "order": 570
+    }
+  }
+}

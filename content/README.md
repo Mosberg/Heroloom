@@ -26,7 +26,8 @@ server, run `npm run build:content`. The Python studio reads the same files and 
 
 | Kind | Entry fields | Used for |
 | --- | --- | --- |
-| `styles` | `label, tags, prose, neg` | Scene → Art style. `prose` reads "The image is *rendered as …*". `neg` is added when the *Style conflicts* negative preset is on |
+| `styles` | `label, tags, prose, neg, group, modifiers, image` | Scene → Art style. `prose` reads "The image is *rendered as …*". `neg` is added when the *Style conflicts* negative preset is on. `group` is the section in the select and gallery. `modifiers` lists `style-modifiers` ids to show with this style. `image` is the preview; leave it out and the build uses `content/styles/previews/<id>.webp` (made by `npm run previews`) |
+| `style-modifiers` | `label, options: { id: { label, tags } }` | Extra selects under Art style (shot, colour grading, effect, genre…). The chosen option's tags follow the style tags, and lead the natural-language prompt |
 | `framings` | `label, tags, prose` | Scene → Framing (`prose`: "framed from the thighs up") |
 | `backgrounds` | `label, tags, prose` | Scene → Background. Start `prose` with in/on/against/inside/among/beneath/amid, otherwise "with a backdrop of …" is used |
 | `lighting` | `label, tags, prose` | "lit by *prose*" |

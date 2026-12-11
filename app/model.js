@@ -137,7 +137,7 @@ export function defaultState(ix) {
     slots: {},
     traits: {},
     colors: { body: "body.ulpc.light", eyes: "eye.ulpc.brown", hair: "hair.ulpc.dark_brown" },
-    scene: { style: "fantasy", framing: "full", background: "plain", bgCustom: "", lighting: "soft", camera: "eye", colorMood: "none", animation: "idle", direction: "down", mood: "" },
+    scene: { style: "fantasy", framing: "full", background: "plain", bgCustom: "", lighting: "soft", camera: "eye", colorMood: "none", animation: "idle", direction: "down", mood: "", styleMods: {} },
     prompt: {
       model: "sdxl", weightSyntax: "a1111", detail: "standard", quality: true, includeColors: true, emphasizeKey: true,
       autoNeg: true, negPresets: ["quality", "anatomy", "composition", "style", "sfw"], embeddings: [],

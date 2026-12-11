@@ -36,6 +36,7 @@ for (let i = 0; i < N; i++) {
   s.prompt.quality = Math.random() < 0.8;
   s.scene.style = pick(STYLES); s.scene.framing = pick(FRAMINGS); s.scene.background = pick(BGS);
   s.scene.lighting = pick(LIGHTS); s.scene.camera = pick(CAMS); s.scene.colorMood = pick(MOODS);
+  for (const g of V.styleModifierGroups(s.scene)) if (Math.random() < 0.5) s.scene.styleMods[g.id] = pick(Object.keys(g.options));
   if (Math.random() < 0.3) { s.scene.background = "custom"; s.scene.bgCustom = "in a rainy harbour town"; }
   if (Math.random() < 0.3) s.scene.mood = "grim determination";
   if (Math.random() < 0.4) Object.assign(s.identity, { name: pick(["Ser Aldous", "Mira", "Kael"]), role: pick(["hedge knight", "a wandering bard", "Smith"]), personality: "gruff but kind." });

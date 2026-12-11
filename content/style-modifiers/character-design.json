@@ -1,0 +1,299 @@
+{
+  "$schema": "../../schema/content/style-modifiers.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Modifier selects for the character-design styles (content/styles/character-design.json). Converted from a Perchance character-style pack; franchise names became descriptions of the look, and team / versus options were dropped since Heroloom draws one character.",
+  "entries": {
+    "sitcom-look": {
+      "label": "Sitcom look",
+      "options": {
+        "early-seasons": {
+          "label": "Early seasons",
+          "tags": "early-1990s tv animation, rougher lines, flat colors"
+        },
+        "modern-hd": {
+          "label": "Modern HD",
+          "tags": "modern hd tv animation, crisp lines"
+        },
+        "sci-fi-sitcom": {
+          "label": "Sci-fi sitcom",
+          "tags": "retro-futuristic sci-fi sitcom cartoon"
+        }
+      },
+      "order": 500
+    },
+    "cartoon-effect": {
+      "label": "Cartoon effect",
+      "options": {
+        "toon": {
+          "label": "Toon",
+          "tags": "bold black outlines, flat cel shading, vibrant colors"
+        },
+        "storyboard": {
+          "label": "Storyboard",
+          "tags": "storyboard pose, expressive gesture drawing"
+        },
+        "turnaround": {
+          "label": "Turnaround",
+          "tags": "character turnaround, front and side views"
+        },
+        "motion-lines": {
+          "label": "Motion lines",
+          "tags": "action pose, motion lines, dynamic perspective"
+        }
+      },
+      "order": 510
+    },
+    "cg-look": {
+      "label": "Feature look",
+      "options": {
+        "toy-box-adventure": {
+          "label": "Toy-box adventure",
+          "tags": "plastic toy look, bright playroom colors"
+        },
+        "emotion-world": {
+          "label": "Emotion world",
+          "tags": "vibrant glowing stylized world, soft particles"
+        },
+        "retro-super-family": {
+          "label": "Retro super-family",
+          "tags": "mid-century modern design, retro superhero 3d"
+        },
+        "modern-teen": {
+          "label": "Modern teen",
+          "tags": "anime-influenced 3d, expressive teen character"
+        }
+      },
+      "order": 520
+    },
+    "cg-effect": {
+      "label": "Render effect",
+      "options": {
+        "cinematic": {
+          "label": "Cinematic",
+          "tags": "volumetric lighting, filmic color grading, shallow depth of field"
+        },
+        "clay-shader": {
+          "label": "Clay shader",
+          "tags": "clay-like shader, soft sculpted forms"
+        },
+        "concept-sheet": {
+          "label": "Concept sheet",
+          "tags": "character sheet, multiple expressions, turnaround"
+        }
+      },
+      "order": 530
+    },
+    "fairytale-look": {
+      "label": "Feature era",
+      "options": {
+        "classic-2d": {
+          "label": "Classic 2D",
+          "tags": "classic hand-drawn 2d animation"
+        },
+        "modern-3d": {
+          "label": "Modern 3D",
+          "tags": "modern 3d animated musical film"
+        },
+        "1990s-renaissance": {
+          "label": "1990s renaissance",
+          "tags": "1990s hand-drawn animated musical, painted backgrounds"
+        }
+      },
+      "order": 540
+    },
+    "fairytale-effect": {
+      "label": "Fairytale effect",
+      "options": {
+        "storybook": {
+          "label": "Storybook",
+          "tags": "illustrated storybook, textured paper, soft watercolor"
+        },
+        "musical-number": {
+          "label": "Musical number",
+          "tags": "singing pose, stage lighting, sparkles"
+        },
+        "royal": {
+          "label": "Royal",
+          "tags": "regal composition, ornate costume, golden lighting"
+        }
+      },
+      "order": 550
+    },
+    "tv-cartoon-look": {
+      "label": "Cartoon look",
+      "options": {
+        "western-tv": {
+          "label": "Western TV",
+          "tags": "western tv cartoon, thick outlines, simple shapes"
+        },
+        "minimal": {
+          "label": "Minimal",
+          "tags": "minimalist cartoon, very simple shapes"
+        },
+        "detailed": {
+          "label": "Detailed",
+          "tags": "detailed cartoon, intricate costume, refined shading"
+        }
+      },
+      "order": 560
+    },
+    "game-genre": {
+      "label": "Game genre",
+      "options": {
+        "jrpg": {
+          "label": "JRPG",
+          "tags": "jrpg character design, anime-inspired game art"
+        },
+        "western-rpg": {
+          "label": "Western RPG",
+          "tags": "western rpg, gritty, realistic proportions"
+        },
+        "hero-shooter": {
+          "label": "Hero shooter",
+          "tags": "hero shooter character, tactical gear, stylized realistic materials"
+        },
+        "platformer": {
+          "label": "Platformer",
+          "tags": "platformer character, cute simplified shapes"
+        }
+      },
+      "order": 570
+    },
+    "game-presentation": {
+      "label": "Game presentation",
+      "options": {
+        "splash-art": {
+          "label": "Splash art",
+          "tags": "splash art, dramatic lighting, dynamic composition"
+        },
+        "turnaround": {
+          "label": "Turnaround",
+          "tags": "character turnaround sheet, front, side and back views"
+        },
+        "ui-portrait": {
+          "label": "UI portrait",
+          "tags": "in-game portrait, upper body, clean background"
+        }
+      },
+      "order": 580
+    },
+    "comic-school": {
+      "label": "Comic school",
+      "options": {
+        "american": {
+          "label": "American",
+          "tags": "american superhero comic, bold inks"
+        },
+        "indie": {
+          "label": "Indie",
+          "tags": "indie comic, loose linework, experimental composition"
+        },
+        "manga": {
+          "label": "Manga",
+          "tags": "manga, black and white, screentones"
+        }
+      },
+      "order": 590
+    },
+    "comic-presentation": {
+      "label": "Comic presentation",
+      "options": {
+        "cover": {
+          "label": "Cover",
+          "tags": "comic book cover, title space, centered composition"
+        },
+        "panel-page": {
+          "label": "Panel page",
+          "tags": "comic panel layout, sequential art"
+        },
+        "noir": {
+          "label": "Noir",
+          "tags": "noir lighting, high contrast, heavy shadows"
+        }
+      },
+      "order": 600
+    },
+    "trainer-look": {
+      "label": "Trainer art",
+      "options": {
+        "classic": {
+          "label": "Classic",
+          "tags": "classic official creature-game art, soft watercolor-like shading"
+        },
+        "modern": {
+          "label": "Modern",
+          "tags": "modern creature-game artwork, clean digital shading"
+        },
+        "chibi": {
+          "label": "Chibi",
+          "tags": "chibi, super deformed"
+        }
+      },
+      "order": 610
+    },
+    "trainer-presentation": {
+      "label": "Trainer pose",
+      "options": {
+        "field-guide": {
+          "label": "Field guide",
+          "tags": "neutral stance, white background, reference pose"
+        },
+        "battle": {
+          "label": "Battle",
+          "tags": "battle pose, dynamic action, speed lines"
+        }
+      },
+      "order": 620
+    },
+    "hero-era": {
+      "label": "Comic era",
+      "options": {
+        "silver-age": {
+          "label": "Silver age",
+          "tags": "silver age comics, halftone dots, flat colors"
+        },
+        "cinematic": {
+          "label": "Cinematic",
+          "tags": "superhero film look, realistic materials and lighting"
+        },
+        "modern": {
+          "label": "Modern",
+          "tags": "modern superhero comic, sleek digital coloring"
+        }
+      },
+      "order": 630
+    },
+    "hero-dark-era": {
+      "label": "Comic era",
+      "options": {
+        "classic": {
+          "label": "Classic",
+          "tags": "classic superhero comic, flat coloring, halftone print"
+        },
+        "modern-gritty": {
+          "label": "Modern gritty",
+          "tags": "gritty modern comic, realistic rendering, dark palette"
+        },
+        "90s-animated": {
+          "label": "90s animated",
+          "tags": "1990s animated series style, angular shapes, flat shadows"
+        }
+      },
+      "order": 640
+    },
+    "hero-presentation": {
+      "label": "Hero presentation",
+      "options": {
+        "cover": {
+          "label": "Cover",
+          "tags": "variant cover, title space, dramatic centered composition"
+        },
+        "rooftop": {
+          "label": "Rooftop",
+          "tags": "perched on a rooftop, city skyline, moonlit night"
+        }
+      },
+      "order": 650
+    }
+  }
+}

@@ -60,6 +60,11 @@ true-greyscale B&W. Export it as PNG or CBZ. There are 28 **manga, comic and car
 shonen, shoujo, seinen, webtoon, superhero, golden age, noir, ligne claire, Saturday-morning cartoon, storybook…),
 each in black & white and in colour.
 
+**136 art styles** in all, sorted into sections (photo, painting, anime, manga & comics, character design,
+animation & 3D, illustration, icons…), each with a **preview image** of the same knight, and a 🖼 gallery to pick
+from. Many offer **style modifiers** (68 selects): shot, colour grading, lighting, mood, fantasy or sci-fi theme,
+ink, brushwork, era, finish and more.
+
 **Character LoRA** (from Manga Studio). The ComfyUI tab renders a **training set**: the character in varied shots,
 angles, expressions and backgrounds, captioned so that the trigger word absorbs the identity. Untick the images that
 drifted and download the dataset. `npm run lora:train` trains it with kohya sd-scripts (SDXL, sized for 8 GB) and
@@ -118,6 +123,7 @@ npm run validate:run                                       …and render every w
 | `npm test` | generator smoke test: every item × body type, every content option, random characters |
 | `npm run validate` / `validate:run` | content + ComfyUI workflow checks / plus one real render each |
 | `npm run test:ui` | headless Chrome end-to-end (`-- --render --design --video --audio --voice --comic` also renders an image, runs an LLM design, renders a video, makes music, speaks voice lines with Voicebox, and runs the comic flow: script → panels → page → voiced page → LoRA training set) |
+| `npm run previews` | render a preview image for every art style that has none (ComfyUI + Z-Image Turbo, ~1 min each on 8 GB; `-- --force` redoes all, `-- --only id,id` picks some), then `npm run build:content` |
 | `npm run lora:train` | train a character LoRA from a downloaded training set (`-- <dataset.zip> --checkpoint <sdxl.safetensors>`; needs kohya sd-scripts, see the top of `scripts/lora_train.py`) |
 | `npm run test:live` | LM Studio + ComfyUI through the proxy |
 | `npm run py` / `test:py` | the [Python studio](#python-studio) / its parity check and web test |

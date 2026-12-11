@@ -28,7 +28,8 @@ from .studio import DEFAULT_SYSTEM, Studio, slug, task_groups
 
 STUDIO: Studio | None = None
 STATIC = {"app/styles.css", "home.css", "favicon.ico", "site.webmanifest"}
-STATIC_DIRS = ("app/fonts/", "brand/")
+STATIC_DIRS = ("app/fonts/", "brand/", "content/styles/previews/")
+mimetypes.add_type("image/webp", ".webp")
 EDITOR_TABS = [("character", "Character"), ("appearance", "Appearance"), ("scene", "Scene & Style"), ("prompt", "Prompt"), ("batch", "Batch"),
                ("lmstudio", "LM Studio"), ("comfy", "ComfyUI"), ("assets", "Assets")]
 OUT_TABS = [("desc", "Description"), ("pos", "Positive"), ("neg", "Negative"), ("params", "A1111"), ("tags", "Tags"), ("card", "Card"), ("json", "JSON"),
@@ -264,11 +265,57 @@ def slot_row(st: Studio, slot: dict, tags) -> str:
     return f'<div class="{cls}" id="slot-{esc(t)}" data-slot="{esc(t)}">{lock}{head}{extra}</div>'
 
 
+def style_options() -> list:
+    """Art styles for select(): ungrouped first, then one optgroup per `group`, in style order."""
+    flat, groups = [], {}
+    for k, st in V.ART_STYLES.items():
+        if st.get("group"):
+            groups.setdefault(st["group"], []).append((k, st.get("label") or k))
+        else:
+            flat.append((k, st.get("label") or k))
+    return flat + [("group", g, items) for g, items in groups.items()]
+
+
+def img_src(path: str) -> str:
+    return path if re.match(r"https?:", path) else "/" + path.lstrip("/")
+
+
+def style_previews(st: Studio) -> str:
+    """Preview of the chosen style, and a gallery of every style that has one (click to pick)."""
+    cur_id = st.state["scene"]["style"]
+    with_img = [(k, s) for k, s in V.ART_STYLES.items() if s.get("image")]
+    if not with_img:
+        return ""
+    cur = V.ART_STYLES.get(cur_id) or {}
+    thumb = (f'<img class="style-preview" src="{esc(img_src(cur["image"]))}" alt="{esc(cur.get("label"))} preview" title="{esc(cur.get("label"))}">'
+             if cur.get("image") else "")
+    sections: dict = {}
+    for k, s in with_img:
+        sections.setdefault(s.get("group") or "General", []).append(
+            f'<button type="submit" name="scene.style" value="{esc(k)}" class="style-card{" on" if k == cur_id else ""}" title="{esc(s.get("prose") or s.get("label"))}">'
+            f'<img src="{esc(img_src(s["image"]))}" alt="" loading="lazy"><span>{esc(s.get("label"))}</span></button>')
+    is_open = " open" if "styles" in st.ui.get("open", []) else ""
+    body = "".join(f"<h4>{esc(g)}</h4><div class=\"style-grid\">{''.join(cards)}</div>" for g, cards in sections.items())
+    return (thumb + f'<details class="group style-browser" data-group="styles"{is_open}><summary>🖼 Browse {len(with_img)} styles</summary>'
+            + body + "</details>")
+
+
+def style_modifier_rows(scene: dict) -> str:
+    """The selects of the chosen art style's modifiers (shot, colour, effect, genre…), two to a row."""
+    groups = V.style_modifier_groups(scene)
+    mods = scene.get("styleMods") or {}
+    cells = [field(g["label"], select(f"@stylemod:{g['id']}", [("", "—"), *[(o, x["label"]) for o, x in g["options"].items()]], mods.get(g["id"], "")))
+             for g in groups]
+    return "".join('<div class="row">' + "".join(cells[i:i + 2]) + "</div>" for i in range(0, len(cells), 2))
+
+
 def pane_scene(st: Studio) -> str:
     S_ = st.state["scene"]
     body = (
         h3("Art direction")
-        + field("Art style", select("scene.style", opts_of(V.ART_STYLES), S_["style"]))
+        + field("Art style", select("scene.style", style_options(), S_["style"]))
+        + style_previews(st)
+        + style_modifier_rows(S_)
         + '<div class="row">' + field("Framing", select("scene.framing", opts_of(V.FRAMINGS), S_["framing"]))
         + field("Camera angle", select("scene.camera", opts_of(V.CAMERAS), S_["camera"])) + "</div>"
         + '<div class="row">' + field("Lighting", select("scene.lighting", opts_of(V.LIGHTING), S_["lighting"]))
@@ -1176,6 +1223,13 @@ def apply_special(st: Studio, s: dict, k: str, v: str) -> None:
             s["prompt"].update(model="flux", cfg=3.5, steps=25)
     elif k == "@gpuShare":
         s["comfy"]["gpuShare"] = v == "1"
+    elif k.startswith("@stylemod:"):
+        gid = k[10:]
+        mods = s["scene"].setdefault("styleMods", {})
+        if v and v in ((V.STYLE_MODIFIERS.get(gid) or {}).get("options") or {}):
+            mods[gid] = v
+        else:
+            mods.pop(gid, None)
     elif k.startswith("@trait:"):
         tid = k[7:]
         s.setdefault("traits", {})

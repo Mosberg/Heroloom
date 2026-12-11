@@ -87,6 +87,13 @@ export function compileContent(root = ROOT) {
     content.sources[kind] = sources;
   }
 
+  // style previews: content/styles/previews/<id>.webp unless the entry names its own image
+  for (const [id, s] of Object.entries(content.kinds.styles)) {
+    const def = `content/styles/previews/${id}.webp`;
+    if (!s.image && fs.existsSync(path.join(root, def))) s.image = def;
+    else if (s.image && !/^https?:/.test(s.image) && !fs.existsSync(path.join(root, s.image))) warnings.push(`styles → ${id}: image "${s.image}" not found`);
+  }
+
   // ---------------------------------------------------------------- workflows (+ optional .meta.json sidecars)
   const wfDir = path.join(root, "workflows");
   for (const f of listFiles(wfDir, [".json"]).filter((f) => !f.endsWith(".meta.json"))) {
@@ -122,6 +129,9 @@ export function compileContent(root = ROOT) {
   for (const [id, s] of Object.entries(k.slots)) {
     if (s.group && !k.groups[s.group]) errors.push(`slots → ${id}: unknown group "${s.group}"`);
     if (s.parent && !k.slots[s.parent]) warnings.push(`slots → ${id}: parent "${s.parent}" is not a known slot`);
+  }
+  for (const [id, s] of Object.entries(k.styles)) for (const m of s.modifiers || []) {
+    if (!k["style-modifiers"]?.[m]) errors.push(`styles → ${id}: unknown style modifier "${m}"`);
   }
   for (const [id, t] of Object.entries(k["llm-tasks"])) {
     if (t.output === "json" && !t.schema) errors.push(`llm-tasks → ${id}: output "json" needs a "schema"`);

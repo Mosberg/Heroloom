@@ -5,6 +5,7 @@
   "entries": {
     "pixel": {
       "label": "Pixel art (LPC sprite)",
+      "group": "Pixel & game",
       "tags": "pixel art, 16-bit, game sprite, limited palette, crisp pixels, clean outlines",
       "prose": "rendered as crisp 16-bit pixel art",
       "neg": "blurry, smooth shading, anti-aliasing, gradient, 3d render, photorealistic, jpeg artifacts",
@@ -12,13 +13,27 @@
     },
     "fantasy": {
       "label": "Fantasy illustration",
+      "group": "Painting",
       "tags": "fantasy art, detailed digital illustration, painterly",
       "prose": "painted as a detailed fantasy illustration",
       "neg": "photo, 3d render",
+      "modifiers": [
+        "fantasy-theme",
+        "fantasy-environment",
+        "fantasy-effect",
+        "painting-medium",
+        "painting-brushwork",
+        "painting-mood",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
       "order": 20
     },
     "concept": {
       "label": "Character concept art",
+      "group": "Character design",
       "tags": "character concept art, character design, clean linework, flat colors",
       "prose": "presented as clean character concept art",
       "neg": "photo, busy background",
@@ -26,6 +41,7 @@
     },
     "anime": {
       "label": "Anime / cel-shaded",
+      "group": "Anime",
       "tags": "anime style, cel shading, clean lineart, vibrant colors",
       "prose": "drawn in a vibrant anime cel-shaded style",
       "neg": "realistic, photo, 3d",
@@ -33,6 +49,7 @@
     },
     "jrpg": {
       "label": "JRPG portrait",
+      "group": "Anime",
       "tags": "jrpg character art, anime portrait, game art, soft shading",
       "prose": "styled like a JRPG character portrait",
       "neg": "realistic, photo",
@@ -40,13 +57,22 @@
     },
     "chibi": {
       "label": "Chibi",
+      "group": "Anime",
       "tags": "chibi, super deformed, cute, big head",
       "prose": "drawn as a cute chibi figure",
       "neg": "realistic proportions, photo",
+      "modifiers": [
+        "cute-expression",
+        "cute-styling",
+        "cute-effect",
+        "anime-look",
+        "anime-effect"
+      ],
       "order": 60
     },
     "painterly": {
       "label": "Oil painting",
+      "group": "Painting",
       "tags": "oil painting, painterly, visible brushstrokes, classical composition",
       "prose": "rendered as a classical oil painting",
       "neg": "photo, 3d, anime, flat colors",
@@ -54,6 +80,7 @@
     },
     "watercolor": {
       "label": "Watercolor",
+      "group": "Painting",
       "tags": "watercolor illustration, soft washes, paper texture",
       "prose": "painted in soft watercolor washes",
       "neg": "3d, photo, harsh lines",
@@ -61,6 +88,7 @@
     },
     "ink": {
       "label": "Ink & wash",
+      "group": "Manga & comics",
       "tags": "ink illustration, ink wash, cross-hatching, monochrome accents",
       "prose": "inked with cross-hatched linework",
       "neg": "3d, photo",
@@ -68,6 +96,7 @@
     },
     "comic": {
       "label": "Comic book",
+      "group": "Manga & comics",
       "tags": "comic book art, bold inks, halftone, dynamic",
       "prose": "drawn as bold comic-book art",
       "neg": "photo, 3d, blurry",
@@ -75,13 +104,23 @@
     },
     "storybook": {
       "label": "Storybook",
+      "group": "Illustration & drawing",
       "tags": "storybook illustration, whimsical, gouache, soft colors",
       "prose": "illustrated like a whimsical storybook",
       "neg": "photo, gritty, 3d",
+      "modifiers": [
+        "painting-medium",
+        "painting-brushwork",
+        "painting-mood",
+        "mood",
+        "mood-color",
+        "mood-effect"
+      ],
       "order": 110
     },
     "darkfantasy": {
       "label": "Dark fantasy",
+      "group": "Painting",
       "tags": "dark fantasy, grim, moody, dramatic chiaroscuro, highly detailed",
       "prose": "depicted in a grim dark-fantasy style",
       "neg": "cute, chibi, bright cheerful colors",
@@ -89,6 +128,7 @@
     },
     "stylized3d": {
       "label": "Stylized 3D",
+      "group": "Animation & 3D",
       "tags": "stylized 3d render, octane render, subsurface scattering, game character",
       "prose": "rendered as a stylized 3D game character",
       "neg": "2d, flat, sketch, pixel art",
@@ -96,6 +136,7 @@
     },
     "lowpoly": {
       "label": "Low-poly 3D",
+      "group": "Animation & 3D",
       "tags": "low poly, flat shaded 3d, faceted",
       "prose": "built as a low-poly 3D model",
       "neg": "high detail texture, photo",
@@ -103,6 +144,7 @@
     },
     "photoreal": {
       "label": "Photorealistic",
+      "group": "Photo",
       "tags": "photorealistic, cinematic photo, realistic skin texture, 85mm lens, sharp focus",
       "prose": "captured as a photorealistic, cinematic photograph",
       "neg": "anime, cartoon, illustration, painting, drawing, 3d render, cgi, doll",

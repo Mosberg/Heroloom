@@ -25,6 +25,7 @@ BACKGROUNDS: dict = {}
 LIGHTING: dict = {}
 COLOR_MOODS: dict = {}
 CAMERAS: dict = {}
+STYLE_MODIFIERS: dict = {}   # id → {label, options: {id: {label, tags}}}
 MODELS: dict = {}
 NEG_PRESETS: dict = {}
 EMBEDDINGS: list = []        # names
@@ -92,6 +93,7 @@ def apply_content(content: dict) -> None:
     copy(LIGHTING, kind("lighting"))
     copy(COLOR_MOODS, kind("color-moods"))
     copy(CAMERAS, kind("cameras"))
+    copy(STYLE_MODIFIERS, kind("style-modifiers"))
     copy(MODELS, kind("models"))
     copy(NEG_PRESETS, kind("negative-presets"))
     _reset(EMBEDDINGS).extend(kind("embeddings").keys())
@@ -344,6 +346,23 @@ def size_label(w: int, h: int) -> str:
 # ------------------------------------------------------------------ prompt templates (content/llm-tasks/*.md)
 _BLOCK = re.compile(r"\{\{#(if|unless)\s+([\w.]+)\s*\}\}((?:(?!\{\{#(?:if|unless)\s)[\s\S])*?)\{\{/\1\}\}", re.A)
 _VAR = re.compile(r"\{\{\s*([\w.]+)\s*\}\}", re.A)
+
+
+def style_modifier_groups(scene: dict) -> list:
+    """The style-modifier selects the scene's art style offers: [{id, label, options}]."""
+    st = ART_STYLES.get(scene.get("style")) or {}
+    return [{"id": m, **STYLE_MODIFIERS[m]} for m in (st.get("modifiers") or []) if m in STYLE_MODIFIERS]
+
+
+def style_modifier_tags(scene: dict) -> list:
+    """Tags of the chosen style-modifier options, in the order the style lists them."""
+    mods = scene.get("styleMods") or {}
+    out = []
+    for g in style_modifier_groups(scene):
+        o = g["options"].get(mods.get(g["id"])) if isinstance(mods.get(g["id"]), str) else None
+        if o and o.get("tags"):
+            out.append(o["tags"])
+    return out
 
 
 def render_template(tpl: str, vars_: dict) -> str:

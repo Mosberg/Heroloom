@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "content/style-modifiers.schema.json",
+  "title": "content/style-modifiers",
+  "description": "Extra selects a style can offer under Art style (shot, colour grading, effect, genre…). A style opts in by listing the id in its `modifiers`. The chosen option's tags follow the style tags. A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        },
+        "entries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Select label, e.g. \"Shot\"."
+              },
+              "options": {
+                "type": "object",
+                "description": "option id → { label, tags }",
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "Option label."
+                    },
+                    "tags": {
+                      "type": "string",
+                      "description": "SD tags added after the style tags."
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "tags"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "order": {
+                "type": "integer",
+                "description": "Sort position (lower first). Optional."
+              },
+              "disabled": {
+                "type": "boolean",
+                "description": "true removes an entry with this id that an earlier file defined."
+              }
+            },
+            "required": [
+              "label",
+              "options"
+            ],
+            "additionalProperties": false
+          },
+          "description": "id → entry"
+        }
+      },
+      "required": [
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Select label, e.g. \"Shot\"."
+        },
+        "options": {
+          "type": "object",
+          "description": "option id → { label, tags }",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "description": "Option label."
+              },
+              "tags": {
+                "type": "string",
+                "description": "SD tags added after the style tags."
+              }
+            },
+            "required": [
+              "label",
+              "tags"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "order": {
+          "type": "integer",
+          "description": "Sort position (lower first). Optional."
+        },
+        "disabled": {
+          "type": "boolean",
+          "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "id": {
+          "type": "string"
+        },
+        "$schema": {
+          "type": "string"
+        },
+        "$comment": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string",
+          "description": "Who made this file (name / URL)."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "options"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

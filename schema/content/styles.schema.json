@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "content/styles.schema.json",
   "title": "content/styles",
-  "description": "Art styles (Scene & Style → Art style). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
+  "description": "Art styles (Scene & Style → Art style). `group` sorts them into the select's sections, `modifiers` adds style-modifier selects, and `image` is the preview (by default content/styles/previews/<id>.webp, made by `npm run previews`). A file holds either { \"entries\": { id: entry } } or a single entry with an \"id\".",
   "oneOf": [
     {
       "type": "object",
@@ -45,6 +45,23 @@
               "disabled": {
                 "type": "boolean",
                 "description": "true removes an entry with this id that an earlier file defined."
+              },
+              "group": {
+                "type": "string",
+                "description": "Section of the Art style select, e.g. \"Photo\", \"Painting\", \"Anime\". Styles without one are listed first."
+              },
+              "modifiers": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "description": "Ids of content/style-modifiers selects shown with this style (shot, colour, effect, genre…), in display order."
+              },
+              "image": {
+                "type": "string",
+                "description": "Preview image: a path from the repo root or an https URL. Left out, the build uses content/styles/previews/<id>.webp when that file exists."
               }
             },
             "required": [
@@ -87,6 +104,23 @@
         "disabled": {
           "type": "boolean",
           "description": "true removes an entry with this id that an earlier file defined."
+        },
+        "group": {
+          "type": "string",
+          "description": "Section of the Art style select, e.g. \"Photo\", \"Painting\", \"Anime\". Styles without one are listed first."
+        },
+        "modifiers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "description": "Ids of content/style-modifiers selects shown with this style (shot, colour, effect, genre…), in display order."
+        },
+        "image": {
+          "type": "string",
+          "description": "Preview image: a path from the repo root or an https URL. Left out, the build uses content/styles/previews/<id>.webp when that file exists."
         },
         "id": {
           "type": "string"

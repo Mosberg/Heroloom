@@ -348,13 +348,53 @@ function slotRow(slot, tags) {
 }
 
 // ---- scene
+/** Art styles as select options: ungrouped first, then one optgroup per `group`, in style order. */
+function styleOptions() {
+  const flat = [], groups = new Map();
+  for (const [value, st] of Object.entries(V.ART_STYLES)) {
+    if (!st.group) { flat.push({ value, label: st.label }); continue; }
+    if (!groups.has(st.group)) groups.set(st.group, []);
+    groups.get(st.group).push({ value, label: st.label });
+  }
+  return [...flat, ...[...groups].map(([group, options]) => ({ group, options }))];
+}
+let styleBrowseOpen = false;
+/** Preview of the chosen style, and a gallery of every style that has one (click to pick). */
+function stylePreviews(S, pick) {
+  const cur = V.ART_STYLES[S.style];
+  const withImg = Object.entries(V.ART_STYLES).filter(([, st]) => st.image);
+  if (!withImg.length) return [];
+  const thumb = cur?.image ? h("img", { class: "style-preview", src: cur.image, alt: `${cur.label} preview`, title: cur.label }) : null;
+  const sections = new Map();
+  for (const [id, st] of withImg) {
+    const g = st.group || "General";
+    if (!sections.has(g)) sections.set(g, []);
+    sections.get(g).push(h("button", { type: "button", class: "style-card" + (id === S.style ? " on" : ""), title: st.prose || st.label, onclick: () => pick(id) },
+      h("img", { src: st.image, alt: "", loading: "lazy" }), h("span", { text: st.label })));
+  }
+  const det = h("details", { class: "style-browser", open: styleBrowseOpen, ontoggle: (e) => { styleBrowseOpen = e.target.open; } },
+    h("summary", { text: `🖼 Browse ${withImg.length} styles` }),
+    ...[...sections].map(([g, cards]) => [h("h4", { text: g }), h("div", { class: "style-grid" }, cards)]));
+  return [thumb, det];
+}
+
 function renderScene() {
   const p = $("#pane-scene"); p.replaceChildren();
   const S = state.scene;
-  const set = (k) => (v) => update((s) => { s.scene[k] = v; }, { structural: k === "background" });
+  const set = (k) => (v) => update((s) => { s.scene[k] = v; }, { structural: k === "background" || k === "style" });
   fill(p, 
     h("h3", { class: "section-title", text: "Art direction" }),
-    field("Art style", sel(opts(V.ART_STYLES), S.style, set("style"))),
+    field("Art style", sel(styleOptions(), S.style, set("style"))),
+    ...stylePreviews(S, set("style")),
+    ...(() => {
+      const groups = V.styleModifierGroups(S);
+      if (!groups.length) return [];
+      const one = (g) => field(g.label, sel([{ value: "", label: "—" }, ...Object.entries(g.options).map(([value, o]) => ({ value, label: o.label }))],
+        S.styleMods?.[g.id] || "", (v) => update((s) => { s.scene.styleMods = { ...(s.scene.styleMods || {}) }; if (v) s.scene.styleMods[g.id] = v; else delete s.scene.styleMods[g.id]; })));
+      const rows = [];
+      for (let i = 0; i < groups.length; i += 2) rows.push(h("div", { class: "row" }, ...groups.slice(i, i + 2).map(one)));
+      return rows;
+    })(),
     h("div", { class: "row" },
       field("Framing", sel(opts(V.FRAMINGS), S.framing, set("framing"))),
       field("Camera angle", sel(opts(V.CAMERAS), S.camera, set("camera")))),

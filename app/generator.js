@@ -3,7 +3,7 @@
 import {
   SLOTS, CHILD_OF, itemPhrase, hairPhrase, hairTags, speciesFromHead, BODY_TYPE_INFO, colorWord, skinPhrase, skinTag,
   nearestColorName, expressionFor, POSES, DIRECTIONS, ART_STYLES, FRAMINGS, BACKGROUNDS, LIGHTING, COLOR_MOODS,
-  CAMERAS, MODELS, NEG_PRESETS, TRAITS, article, listJoin, cap, cleanName,
+  CAMERAS, MODELS, NEG_PRESETS, TRAITS, styleModifierTags, article, listJoin, cap, cleanName,
 } from "./vocab.js";
 import { selectedItems, itemChannelKeys, keyName, keyColors, channelSourceColors, availability, providedTags } from "./model.js";
 
@@ -352,6 +352,8 @@ export function buildPrompts(ix, state, desc = describe(ix, state)) {
 
   if (P.quality && model.quality) add(model.quality, 1, "quality");
   add(style.tags, 1, "style");
+  const modTags = styleModifierTags(sc);
+  for (const t of modTags) add(t, 1, "style");
 
   // subject
   const [noun, qual] = subjectNoun(a);
@@ -420,6 +422,7 @@ export function buildPrompts(ix, state, desc = describe(ix, state)) {
   let positive;
   if (model.natural) {
     const lead = [style.prose ? cap(style.prose.replace(/^rendered as |^painted as |^drawn as |^drawn in |^presented as |^illustrated like |^depicted in |^styled like |^captured as |^built as |^inked with |^painted in /, "")) : "", ].filter(Boolean);
+    if (modTags.length) lead[0] = lead.length ? `${lead[0]}, ${modTags.join(", ")}` : cap(modTags.join(", "));
     positive = `${lead.length ? lead[0] + ". " : ""}${desc.prose.replace(/\n+/g, " ")}${P.posExtra.trim() ? " " + P.posExtra.trim() : ""}`;
     if (P.quality && model.quality) positive += ` ${cap(model.quality)}.`;
   } else positive = tags.map((t) => W(t.tag, t.w)).join(", ");

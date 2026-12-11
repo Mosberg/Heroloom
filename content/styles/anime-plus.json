@@ -1,0 +1,347 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Anime, painting and graphic styles with rich modifier sets, converted from a Perchance anime style pack (\"+\" styles). Quality words became the Finish select; franchise names became descriptions.",
+  "entries": {
+    "anime-cinematic": {
+      "label": "Cinematic anime",
+      "group": "Anime",
+      "tags": "cinematic anime illustration, anime key visual, dramatic perspective, detailed background, volumetric light, rim lighting, rich color grading",
+      "prose": "painted as a cinematic anime key visual",
+      "neg": "photo, realistic, 3d render, flat lighting",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "cinematic-shot",
+        "cinematic-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 600
+    },
+    "soft-shoujo": {
+      "label": "Soft shoujo",
+      "group": "Anime",
+      "tags": "shoujo anime illustration, delicate lineart, pastel colors, gentle lighting, sparkles, expressive eyes, romantic manga aesthetic",
+      "prose": "drawn as a soft, dreamy shoujo illustration",
+      "neg": "photo, realistic, 3d render, harsh shadows, gritty",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "mood",
+        "mood-color",
+        "mood-effect",
+        "portrait-focus",
+        "portrait-pose",
+        "quality-finish"
+      ],
+      "order": 601
+    },
+    "dark-fantasy-anime": {
+      "label": "Dark fantasy anime",
+      "group": "Anime",
+      "tags": "dark fantasy anime, gothic, dramatic shadows, ominous atmosphere, intricate costume, painterly anime rendering",
+      "prose": "painted as gothic dark fantasy anime",
+      "neg": "photo, realistic, 3d render, bright, cheerful, pastel",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "fantasy-theme",
+        "fantasy-environment",
+        "fantasy-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 602
+    },
+    "mecha-anime": {
+      "label": "Mecha anime",
+      "group": "Anime",
+      "tags": "mecha anime, mechanical detail, hard-surface, futuristic armor plating, clean lineart, glowing tech accents, dynamic perspective",
+      "prose": "drawn as high-detail mecha anime",
+      "neg": "photo, realistic, 3d render, organic, medieval",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "scifi-style",
+        "scifi-elements",
+        "scifi-effect",
+        "composition-framing",
+        "composition-perspective",
+        "composition-motion",
+        "quality-finish"
+      ],
+      "order": 603
+    },
+    "slice-of-life": {
+      "label": "Slice-of-life anime",
+      "group": "Anime",
+      "tags": "slice of life anime, cozy, warm everyday atmosphere, soft daylight, gentle colors, clean anime rendering",
+      "prose": "drawn as a cozy slice-of-life anime scene",
+      "neg": "photo, realistic, 3d render, dark, gritty, horror",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "mood",
+        "mood-color",
+        "mood-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 604
+    },
+    "watercolor-anime": {
+      "label": "Watercolor anime",
+      "group": "Anime",
+      "tags": "watercolor anime illustration, soft pigment washes, translucent colors, paper texture, delicate edges, airy",
+      "prose": "painted as a soft watercolor anime illustration",
+      "neg": "photo, realistic, 3d render, digital, harsh lineart",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "painting-medium",
+        "painting-brushwork",
+        "painting-mood",
+        "mood-effect",
+        "quality-finish"
+      ],
+      "order": 605
+    },
+    "elegant-josei": {
+      "label": "Elegant josei",
+      "group": "Anime",
+      "tags": "josei anime illustration, refined features, mature fashion, graceful, tasteful palette, soft sophisticated lighting",
+      "prose": "drawn as an elegant josei-style illustration",
+      "neg": "photo, realistic, 3d render, chibi, childish",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "portrait-focus",
+        "portrait-pose",
+        "fashion-styling",
+        "fashion-presentation",
+        "quality-finish"
+      ],
+      "order": 606
+    },
+    "school-romance": {
+      "label": "School slice-of-life",
+      "group": "Anime",
+      "tags": "school anime illustration, school setting, warm colors, heartfelt expression, gentle daylight, clean lineart",
+      "prose": "drawn as a warm school-life anime scene",
+      "neg": "photo, realistic, 3d render, dark, gritty",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "mood",
+        "mood-color",
+        "mood-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 607
+    },
+    "magical-girl": {
+      "label": "Magical girl",
+      "group": "Anime",
+      "tags": "magical girl anime, sparkling magic effects, ornate costume, ribbons, radiant lighting, bright colors",
+      "prose": "drawn as a sparkling magical-girl transformation scene",
+      "neg": "photo, realistic, 3d render, dark, gritty",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "fantasy-theme",
+        "fantasy-environment",
+        "fantasy-effect",
+        "cute-expression",
+        "cute-effect",
+        "quality-finish"
+      ],
+      "order": 608
+    },
+    "idol-stage": {
+      "label": "Idol stage",
+      "group": "Anime",
+      "tags": "idol anime, stage performance, concert lights, spotlight, stylish stage costume, vibrant colors",
+      "prose": "drawn as an idol performing on a concert stage",
+      "neg": "photo, realistic, 3d render, dark, gritty",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "fashion-styling",
+        "fashion-presentation",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 609
+    },
+    "scifi-key-visual": {
+      "label": "Sci-fi anime key visual",
+      "group": "Anime",
+      "tags": "sci-fi anime key visual, futuristic, glowing interfaces, atmospheric lighting, advanced technology, cinematic framing",
+      "prose": "painted as a sleek sci-fi anime key visual",
+      "neg": "photo, realistic, 3d render, medieval, rustic",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "scifi-style",
+        "scifi-elements",
+        "scifi-effect",
+        "cinematic-shot",
+        "composition-framing",
+        "composition-perspective",
+        "quality-finish"
+      ],
+      "order": 610
+    },
+    "cyberpunk-anime": {
+      "label": "Cyberpunk neon anime",
+      "group": "Anime",
+      "tags": "cyberpunk anime, neon lights, night city, rain, reflective surfaces, glowing signs, intense color contrast",
+      "prose": "drawn as neon-soaked cyberpunk anime",
+      "neg": "photo, realistic, 3d render, daylight, medieval, rustic",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "scifi-style",
+        "scifi-elements",
+        "scifi-effect",
+        "cinematic-shot",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 611
+    },
+    "post-apocalyptic-anime": {
+      "label": "Post-apocalyptic anime",
+      "group": "Anime",
+      "tags": "post-apocalyptic anime, ruined city, wasteland, dust, dramatic sky, weathered survivor gear, moody lighting",
+      "prose": "drawn as post-apocalyptic wasteland anime",
+      "neg": "photo, realistic, 3d render, clean, pristine, cheerful",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "fantasy-environment",
+        "fantasy-effect",
+        "cinematic-shot",
+        "cinematic-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 612
+    },
+    "historical-anime": {
+      "label": "Historical kimono anime",
+      "group": "Anime",
+      "tags": "historical anime, kimono, intricate textile patterns, edo period, refined posture, delicate palette",
+      "prose": "drawn as an elegant historical period anime",
+      "neg": "photo, realistic, 3d render, modern, sci-fi",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "fashion-styling",
+        "fashion-presentation",
+        "portrait-focus",
+        "portrait-pose",
+        "quality-finish"
+      ],
+      "order": 613
+    },
+    "anime-noir": {
+      "label": "Anime noir",
+      "group": "Anime",
+      "tags": "anime noir, monochrome, limited palette, dramatic shadows, rain, urban night, high contrast, crime drama",
+      "prose": "drawn as moody rain-soaked anime noir",
+      "neg": "photo, realistic, 3d render, bright colors, cheerful",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "cinematic-shot",
+        "cinematic-effect",
+        "lighting-time",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 614
+    },
+    "oil-portrait": {
+      "label": "Oil painting portrait",
+      "group": "Painting",
+      "tags": "oil painting portrait, classical brushwork, layered paint texture, dramatic light, elegant color harmony, museum quality",
+      "prose": "painted as a classical oil portrait",
+      "neg": "photo, 3d render, anime, flat colors",
+      "modifiers": [
+        "painting-medium",
+        "painting-brushwork",
+        "painting-mood",
+        "portrait-focus",
+        "portrait-pose",
+        "lighting-quality",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 615
+    },
+    "graphic-poster": {
+      "label": "Graphic poster",
+      "group": "Illustration & drawing",
+      "tags": "graphic poster design, bold shapes, limited color palette, clean visual hierarchy, modern poster",
+      "prose": "designed as a bold graphic poster",
+      "neg": "photo, 3d render, cluttered, text",
+      "modifiers": [
+        "graphic-style",
+        "graphic-layout",
+        "composition-framing",
+        "composition-perspective",
+        "quality-finish"
+      ],
+      "order": 616
+    },
+    "fashion-editorial": {
+      "label": "Fashion editorial",
+      "group": "Illustration & drawing",
+      "tags": "fashion editorial illustration, luxury styling, elegant pose, garment detail, controlled lighting, magazine quality",
+      "prose": "drawn as a fashion editorial illustration",
+      "neg": "3d render, cluttered, low detail",
+      "modifiers": [
+        "fashion-styling",
+        "fashion-presentation",
+        "portrait-focus",
+        "portrait-pose",
+        "lighting-quality",
+        "quality-finish"
+      ],
+      "order": 617
+    },
+    "cel-shaded": {
+      "label": "Cel-shaded illustration",
+      "group": "Illustration & drawing",
+      "tags": "cel shading, bold clean lineart, flat color separation, crisp highlights, stylized, vibrant colors",
+      "prose": "drawn as crisp cel-shaded art",
+      "neg": "photo, realistic, soft gradients, painterly",
+      "modifiers": [
+        "graphic-style",
+        "graphic-layout",
+        "composition-framing",
+        "composition-motion",
+        "quality-finish"
+      ],
+      "order": 618
+    }
+  }
+}

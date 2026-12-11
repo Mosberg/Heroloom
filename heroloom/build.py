@@ -506,6 +506,14 @@ def compile_content(root: Path = ROOT) -> dict:
         content["kinds"][kind] = dict(lst)
         content["sources"][kind] = sources
 
+    # style previews: content/styles/previews/<id>.webp unless the entry names its own image
+    for id_, s in content["kinds"]["styles"].items():
+        default = f"content/styles/previews/{id_}.webp"
+        if not s.get("image") and (root / default).is_file():
+            s["image"] = default
+        elif s.get("image") and not re.match(r"https?:", s["image"]) and not (root / s["image"]).is_file():
+            warnings.append(f'styles → {id_}: image "{s["image"]}" not found')
+
     # ---------------------------------------------------------------- workflows (+ optional .meta.json sidecars)
     wf_dir = root / "workflows"
     for f in [f for f in _list_files(wf_dir, [".json"]) if not f.name.endswith(".meta.json")]:
@@ -545,6 +553,10 @@ def compile_content(root: Path = ROOT) -> dict:
             errors.append(f'slots → {id_}: unknown group "{s["group"]}"')
         if s.get("parent") and s["parent"] not in k["slots"]:
             warnings.append(f'slots → {id_}: parent "{s["parent"]}" is not a known slot')
+    for id_, s in k["styles"].items():
+        for m in s.get("modifiers") or []:
+            if m not in (k.get("style-modifiers") or {}):
+                errors.append(f'styles → {id_}: unknown style modifier "{m}"')
     for id_, t in k["llm-tasks"].items():
         if t.get("output") == "json" and not t.get("schema"):
             errors.append(f'llm-tasks → {id_}: output "json" needs a "schema"')

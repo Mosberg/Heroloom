@@ -48,6 +48,7 @@ tasks, ComfyUI renders, Voicebox speech and comic pages. It ships as:
 | `scripts/lm-setup.mjs` | Writes tuned LM Studio load settings for a model (`npm run lm:setup`) |
 | `scripts/gen_workflows.py` | Generates the video, edit, utility and audio workflows (`npm run workflows:gen`): edit it, not their JSON |
 | `scripts/hf_download.py` | Parallel downloader for big model files (Hugging Face throttles single connections) |
+| `scripts/style_previews.py` | Renders a preview of every art style with ComfyUI (Z-Image Turbo) into `content/styles/previews/<id>.webp` (`npm run previews`); the build sets them as each style's `image` |
 | `scripts/lora_train.py` | Trains a character LoRA from a downloaded training set with kohya sd-scripts (`npm run lora:train`); work folders go to `lora/` (git-ignored) |
 | `PROJECT_LOG.md` | Where the project stands: what's done, how to verify, known limits, next steps |
 | `scripts/fixtures/` | Pose and reference images used by `npm run validate:run` for `%POSE_IMAGE%` / `%REF_IMAGE%` |
@@ -65,6 +66,7 @@ npm run new -- <kind> <id> [--label "Name"]   scaffold a content file;  npm run 
 npm test                  generator smoke test (every item × body type, all content options)
 npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design / --voice / --comic need ComfyUI / LM Studio / Voicebox)
 npm run lora:train -- <dataset.zip> --checkpoint <sdxl>   train a character LoRA (kohya sd-scripts)
+npm run previews          render missing art-style previews with ComfyUI (-- --force / --only a,b), then build:content
 npm run test:live         LM Studio + ComfyUI through the proxy
 npm run brand             regenerate brand/ images and favicon.ico
 npm run py                python -m heroloom serve: the Python studio on http://127.0.0.1:5174 (pip install pillow)

@@ -1,0 +1,563 @@
+{
+  "$schema": "../../schema/content/style-modifiers.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Style modifiers: extra selects under Art style. A style opts in with \"modifiers\": [ids]. Converted from a Perchance-style art-style list; franchise and living-artist names are replaced by descriptions of the look.",
+  "entries": {
+    "photo-shot": {
+      "label": "Shot",
+      "options": {
+        "extreme-close-up": {
+          "label": "Extreme close-up",
+          "tags": "extreme close-up"
+        },
+        "close-up": {
+          "label": "Close-up",
+          "tags": "close-up"
+        },
+        "portrait": {
+          "label": "Portrait",
+          "tags": "close-up portrait"
+        },
+        "macro": {
+          "label": "Macro",
+          "tags": "macro shot"
+        },
+        "low-angle": {
+          "label": "Low angle",
+          "tags": "low-angle shot"
+        },
+        "high-angle": {
+          "label": "High angle",
+          "tags": "high-angle shot"
+        },
+        "aerial": {
+          "label": "Aerial",
+          "tags": "aerial shot"
+        },
+        "wide-angle": {
+          "label": "Wide angle",
+          "tags": "wide-angle shot"
+        },
+        "establishing": {
+          "label": "Establishing",
+          "tags": "establishing shot"
+        },
+        "over-the-shoulder": {
+          "label": "Over the shoulder",
+          "tags": "over-the-shoulder shot"
+        },
+        "telephoto": {
+          "label": "Telephoto",
+          "tags": "telephoto shot"
+        },
+        "handheld": {
+          "label": "Handheld",
+          "tags": "handheld shot"
+        },
+        "panoramic": {
+          "label": "Panoramic",
+          "tags": "panoramic shot"
+        },
+        "dramatic-angle": {
+          "label": "Dramatic angle",
+          "tags": "dramatic angle, extreme angle shot"
+        }
+      },
+      "order": 10
+    },
+    "photo-color": {
+      "label": "Colour grading",
+      "options": {
+        "vibrant": {
+          "label": "Vibrant",
+          "tags": "vibrant color grading"
+        },
+        "warm": {
+          "label": "Warm",
+          "tags": "warm color grading"
+        },
+        "cool": {
+          "label": "Cool",
+          "tags": "cool-toned color grading"
+        },
+        "pastel": {
+          "label": "Pastel",
+          "tags": "pastel color grading"
+        },
+        "bright": {
+          "label": "Bright",
+          "tags": "bright color grading"
+        },
+        "muted": {
+          "label": "Muted",
+          "tags": "muted color grading"
+        },
+        "neon": {
+          "label": "Neon",
+          "tags": "neon color grading"
+        },
+        "duotone": {
+          "label": "Duotone",
+          "tags": "duotone color grading"
+        },
+        "monochrome": {
+          "label": "Monochrome",
+          "tags": "monochrome"
+        },
+        "sterile": {
+          "label": "Sterile",
+          "tags": "cool-toned sterile colors"
+        }
+      },
+      "order": 20
+    },
+    "photo-effect": {
+      "label": "Photo effect",
+      "options": {
+        "bokeh": {
+          "label": "Bokeh",
+          "tags": "bokeh"
+        },
+        "tilt-shift": {
+          "label": "Tilt-shift",
+          "tags": "tilt-shift effect"
+        },
+        "soft-focus": {
+          "label": "Soft focus",
+          "tags": "soft focus"
+        },
+        "background-blur": {
+          "label": "Background blur",
+          "tags": "shallow depth of field"
+        },
+        "chromatic-aberration": {
+          "label": "Chromatic aberration",
+          "tags": "chromatic aberration"
+        },
+        "light-leaks": {
+          "label": "Light leaks",
+          "tags": "light leaks"
+        },
+        "rear-projection": {
+          "label": "Rear projection",
+          "tags": "rear projection"
+        },
+        "lens-flare": {
+          "label": "Lens flare",
+          "tags": "lens flare"
+        },
+        "long-exposure": {
+          "label": "Long exposure",
+          "tags": "long exposure"
+        },
+        "golden-hour": {
+          "label": "Golden hour",
+          "tags": "golden hour"
+        },
+        "silhouette": {
+          "label": "Silhouette",
+          "tags": "silhouette"
+        }
+      },
+      "order": 30
+    },
+    "cinematic-genre": {
+      "label": "Genre",
+      "options": {
+        "adventure": {
+          "label": "Adventure",
+          "tags": "adventure film"
+        },
+        "b-movie-horror": {
+          "label": "B-movie horror",
+          "tags": "b-movie horror film screencap"
+        },
+        "epic-fantasy": {
+          "label": "Epic fantasy",
+          "tags": "epic fantasy film"
+        },
+        "sci-fi": {
+          "label": "Sci-fi",
+          "tags": "sci-fi film"
+        },
+        "film-noir": {
+          "label": "Film noir",
+          "tags": "film noir"
+        },
+        "horror": {
+          "label": "Horror",
+          "tags": "horror film"
+        },
+        "indie": {
+          "label": "Indie",
+          "tags": "indie film screencap"
+        },
+        "western": {
+          "label": "Western",
+          "tags": "western, wild west"
+        },
+        "thriller": {
+          "label": "Thriller",
+          "tags": "thriller film"
+        }
+      },
+      "order": 40
+    },
+    "anime-look": {
+      "label": "Anime look",
+      "options": {
+        "hand-painted-film": {
+          "label": "Hand-painted film",
+          "tags": "hand-painted anime film, watercolor backgrounds, pastoral, soft natural colors"
+        },
+        "luminous-skies": {
+          "label": "Luminous skies",
+          "tags": "modern anime film, luminous skies, lens flare, highly detailed backgrounds"
+        },
+        "dreamlike-retro": {
+          "label": "Dreamlike retro",
+          "tags": "dreamlike retro anime film, surreal, saturated colors"
+        },
+        "bold-hero-shonen": {
+          "label": "Bold hero shonen",
+          "tags": "bold shonen anime, thick lineart, heroic, saturated colors"
+        },
+        "sharp-line-adventure": {
+          "label": "Sharp-line adventure",
+          "tags": "adventure anime, sharp thin lineart, bright flat colors"
+        },
+        "gritty-dark-shonen": {
+          "label": "Gritty dark shonen",
+          "tags": "dark fantasy anime, heavy shadows, gritty, intense expressions"
+        },
+        "soft-gradient-school": {
+          "label": "Soft-gradient school anime",
+          "tags": "soft gradients, detailed eyes, delicate school anime"
+        },
+        "bold-explosive": {
+          "label": "Bold explosive anime",
+          "tags": "bold shapes, extreme expressions, explosive anime action"
+        }
+      },
+      "order": 50
+    },
+    "anime-effect": {
+      "label": "Anime effect",
+      "options": {
+        "multiple-views": {
+          "label": "Multiple views",
+          "tags": "multiple views"
+        },
+        "toon": {
+          "label": "Toon",
+          "tags": "bold lineart, vibrant colors, cel shading"
+        },
+        "vintage-cel": {
+          "label": "Vintage cel",
+          "tags": "cel shading, vintage anime"
+        },
+        "ethereal": {
+          "label": "Ethereal",
+          "tags": "glow, god rays, ethereal, dreamy, otherworldly"
+        },
+        "white-outline": {
+          "label": "White outline",
+          "tags": "outline, white outline"
+        }
+      },
+      "order": 60
+    },
+    "anthro-effect": {
+      "label": "Anthro effect",
+      "options": {
+        "humanoid-face": {
+          "label": "Humanoid face",
+          "tags": "human face"
+        },
+        "multiple-views": {
+          "label": "Multiple views",
+          "tags": "multiple views"
+        },
+        "toon": {
+          "label": "Toon",
+          "tags": "bold lineart, vibrant colors, cel shading"
+        },
+        "vintage-cel": {
+          "label": "Vintage cel",
+          "tags": "cel shading, vintage anime"
+        },
+        "ethereal": {
+          "label": "Ethereal",
+          "tags": "glow, god rays, ethereal, dreamy, otherworldly"
+        },
+        "white-outline": {
+          "label": "White outline",
+          "tags": "outline, white outline"
+        }
+      },
+      "order": 70
+    },
+    "landscape-shot": {
+      "label": "View",
+      "options": {
+        "aerial": {
+          "label": "Aerial",
+          "tags": "aerial view"
+        },
+        "low-angle": {
+          "label": "Low angle",
+          "tags": "low-angle view"
+        },
+        "high-angle": {
+          "label": "High angle",
+          "tags": "high-angle view"
+        },
+        "wide-angle": {
+          "label": "Wide angle",
+          "tags": "wide-angle view"
+        }
+      },
+      "order": 80
+    },
+    "landscape-color": {
+      "label": "Colour tones",
+      "options": {
+        "vibrant": {
+          "label": "Vibrant",
+          "tags": "vibrant color tones"
+        },
+        "warm": {
+          "label": "Warm",
+          "tags": "warm-toned colors"
+        },
+        "cool": {
+          "label": "Cool",
+          "tags": "cool-toned colors"
+        },
+        "pastel": {
+          "label": "Pastel",
+          "tags": "pastel tones"
+        },
+        "muted": {
+          "label": "Muted",
+          "tags": "muted color grading"
+        },
+        "sunset": {
+          "label": "Sunset",
+          "tags": "sunset color tones"
+        },
+        "monochrome": {
+          "label": "Monochrome",
+          "tags": "monochrome"
+        }
+      },
+      "order": 90
+    },
+    "landscape-effect": {
+      "label": "Landscape effect",
+      "options": {
+        "tilt-shift": {
+          "label": "Tilt-shift",
+          "tags": "tilt-shift effect"
+        },
+        "golden-hour": {
+          "label": "Golden hour",
+          "tags": "golden hour"
+        },
+        "mist": {
+          "label": "Mist",
+          "tags": "misty"
+        },
+        "reflection": {
+          "label": "Reflection",
+          "tags": "water reflection"
+        },
+        "sun-flare": {
+          "label": "Sun flare",
+          "tags": "sun flare"
+        },
+        "starburst": {
+          "label": "Starburst",
+          "tags": "starburst effect"
+        },
+        "light-trails": {
+          "label": "Light trails",
+          "tags": "light trails"
+        },
+        "long-exposure": {
+          "label": "Long exposure",
+          "tags": "long exposure"
+        },
+        "soft-focus": {
+          "label": "Soft focus",
+          "tags": "soft focus"
+        }
+      },
+      "order": 100
+    },
+    "concept-setting": {
+      "label": "Setting",
+      "options": {
+        "moba-splash": {
+          "label": "MOBA splash",
+          "tags": "moba splash art concept"
+        },
+        "epic-fantasy": {
+          "label": "Epic fantasy",
+          "tags": "epic fantasy concept art"
+        },
+        "sci-fi": {
+          "label": "Sci-fi",
+          "tags": "sci-fi concept art"
+        },
+        "horror": {
+          "label": "Horror",
+          "tags": "horror concept art"
+        },
+        "western": {
+          "label": "Western",
+          "tags": "western, wild west concept art"
+        }
+      },
+      "order": 110
+    },
+    "vintage-comic-effect": {
+      "label": "Comic effect",
+      "options": {
+        "retrofuturism": {
+          "label": "Retrofuturism",
+          "tags": "retrofuturism, atompunk"
+        },
+        "gritty-noir": {
+          "label": "Gritty noir",
+          "tags": "gritty noir"
+        },
+        "pop-art": {
+          "label": "Pop art",
+          "tags": "pop art style"
+        },
+        "cyberpunk": {
+          "label": "Cyberpunk",
+          "tags": "cyberpunk aesthetic"
+        },
+        "steampunk": {
+          "label": "Steampunk",
+          "tags": "steampunk"
+        },
+        "watercolor-wash": {
+          "label": "Watercolor wash",
+          "tags": "watercolor wash"
+        },
+        "sketchy-ink": {
+          "label": "Sketchy ink",
+          "tags": "sketchy ink work"
+        },
+        "manga-fusion": {
+          "label": "Manga fusion",
+          "tags": "manga fusion"
+        },
+        "psychedelic": {
+          "label": "Psychedelic",
+          "tags": "psychedelic imagery"
+        },
+        "pulp-magazine": {
+          "label": "Pulp magazine",
+          "tags": "pulp magazine look"
+        },
+        "heroic-proportions": {
+          "label": "Heroic proportions",
+          "tags": "heroic proportions"
+        }
+      },
+      "order": 120
+    },
+    "bd-layout": {
+      "label": "Comic variant",
+      "options": {
+        "splash-panel": {
+          "label": "Splash panel",
+          "tags": "splash panel, full cover image"
+        },
+        "multi-panel-page": {
+          "label": "Multi-panel page",
+          "tags": "multi-panel comic book page, comic panel layout"
+        },
+        "cyberpunk": {
+          "label": "Cyberpunk",
+          "tags": "cyberpunk aesthetic"
+        },
+        "steampunk": {
+          "label": "Steampunk",
+          "tags": "steampunk"
+        },
+        "manga-fusion": {
+          "label": "Manga fusion",
+          "tags": "manga fusion"
+        },
+        "psychedelic": {
+          "label": "Psychedelic",
+          "tags": "psychedelic imagery"
+        },
+        "pulp-magazine": {
+          "label": "Pulp magazine",
+          "tags": "pulp magazine look"
+        },
+        "heroic-proportions": {
+          "label": "Heroic proportions",
+          "tags": "heroic proportions"
+        }
+      },
+      "order": 130
+    },
+    "cursed-twist": {
+      "label": "Cursed twist",
+      "options": {
+        "found-footage": {
+          "label": "Found footage",
+          "tags": "found footage"
+        },
+        "1920s": {
+          "label": "1920s",
+          "tags": "1920s photo"
+        },
+        "old-phone": {
+          "label": "Old phone",
+          "tags": "old cell phone photo"
+        },
+        "vhs": {
+          "label": "VHS",
+          "tags": "old vhs footage"
+        },
+        "cctv": {
+          "label": "CCTV",
+          "tags": "cctv footage, high-angle"
+        },
+        "liminal-backrooms": {
+          "label": "Liminal backrooms",
+          "tags": "backrooms, liminal space"
+        },
+        "black-white": {
+          "label": "Black & white",
+          "tags": "black and white"
+        },
+        "grainy": {
+          "label": "Grainy",
+          "tags": "grainy, noisy static"
+        },
+        "extreme-close-up": {
+          "label": "Extreme close-up",
+          "tags": "extreme close-up"
+        },
+        "low-angle": {
+          "label": "Low angle",
+          "tags": "low-angle shot"
+        },
+        "dramatic-angle": {
+          "label": "Dramatic angle",
+          "tags": "dramatic angle, extreme angle shot"
+        }
+      },
+      "order": 140
+    }
+  }
+}

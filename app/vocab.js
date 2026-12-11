@@ -20,6 +20,7 @@ export const BACKGROUNDS = {};
 export const LIGHTING = {};
 export const COLOR_MOODS = {};
 export const CAMERAS = {};
+export const STYLE_MODIFIERS = {};   // id → { label, options: { id: { label, tags } } }
 export const MODELS = {};
 export const NEG_PRESETS = {};
 export const EMBEDDINGS = [];         // names
@@ -67,6 +68,7 @@ export function applyContent(content) {
   copy(LIGHTING, kind("lighting"));
   copy(COLOR_MOODS, kind("color-moods"));
   copy(CAMERAS, kind("cameras"));
+  copy(STYLE_MODIFIERS, kind("style-modifiers"));
   copy(MODELS, kind("models"));
   copy(NEG_PRESETS, kind("negative-presets"));
   reset(EMBEDDINGS).push(...Object.keys(kind("embeddings")));
@@ -250,6 +252,16 @@ export function sizeLabel(w, h) {
  *   {{#if name}}…{{else}}…{{/if}}    conditional (nestable); {{#unless name}}…{{/unless}} is the inverse
  *   {{a.b}}                          dotted paths
  */
+/** The style-modifier selects the scene's art style offers: [{ id, label, options }]. */
+export function styleModifierGroups(scene) {
+  return (ART_STYLES[scene.style]?.modifiers || []).filter((m) => STYLE_MODIFIERS[m]).map((m) => ({ id: m, ...STYLE_MODIFIERS[m] }));
+}
+
+/** Tags of the chosen style-modifier options, in the order the style lists them. */
+export function styleModifierTags(scene) {
+  return styleModifierGroups(scene).map((g) => g.options[scene.styleMods?.[g.id]]?.tags).filter(Boolean);
+}
+
 export function renderTemplate(tpl, vars) {
   const get = (path) => path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), vars);
   const truthy = (v) => (Array.isArray(v) ? v.length > 0 : !!v);

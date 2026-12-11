@@ -4,6 +4,35 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Style library and style modifiers
+- **62 new art styles** in `content/styles/style-library.json` (107 in all): photos (casual, DSLR, cinematic, each
+  decade from the 1920s to the 1990s, cursed), paintings (digital, painterly, alla prima, realist and pulp oil,
+  matte landscape, illuminated manuscript, nihonga), anime (drawn, screencap, kawaii, soft, hand-painted film,
+  1990s, neon, 1950s, semi-realistic), animation and 3D (feature film 3D and 2D, figurine, emoji, claymation,
+  creature collector), comics, drawing (pencil, crayon, concept sheet, tattoo flash, enamel sign, 16-bit pixel) and
+  icons. Converted from a Perchance-style style list. Franchise and living-artist names became descriptions of the
+  look, and `1girl` was dropped so the generator still decides the subject. Map styles were left out, since they do
+  not show a character.
+- **Anime "+" pack** (`content/styles/anime-plus.json`, 19 styles: cinematic, shoujo, dark fantasy, mecha,
+  slice of life, watercolor, josei, school life, magical girl, idol stage, sci-fi, cyberpunk, post-apocalyptic,
+  historical, noir, oil portrait, poster, fashion editorial, cel-shaded) and 38 more modifier selects
+  (`content/style-modifiers/anime-plus.json`: lighting, mood, portrait, fantasy, sci-fi, manga ink, brushwork, retro,
+  cute, composition, fashion, action, graphic, finish). Built-in styles (fantasy, storybook, chibi, the manga
+  styles…) now offer them too.
+- **Character-design pack** (`content/styles/character-design.json`, 10 styles with 16 selects): animated sitcom,
+  3D feature, fairytale feature, TV cartoon, game concept, comic book, creature-collector trainer, bright and dark
+  superhero comics, clean anime. Franchise names became descriptions; team and versus options were dropped.
+- **Style previews:** `npm run previews` (`scripts/style_previews.py`) renders every style on the same knight with
+  ComfyUI (Z-Image Turbo, 576×768, seed 1234) into `content/styles/previews/<id>.webp` (300×400, ~15 KB). The
+  build sets them as `image`. Both studios show the chosen style's preview and a 🖼 gallery of all of them.
+- **Styles schema:** new `group` (sections in the select and gallery; every style has one), `image`, and
+  `modifiers` items must be kebab-case and unique. The build warns about a missing image file.
+- **Style modifiers**, a new content kind (`content/style-modifiers/`, 14 selects, 116 options): shot, colour
+  grading, photo effect, genre, anime look and effect, anthro effect, landscape view / tones / effect, concept
+  setting, comic effect and variant, cursed twist. A style lists the ones it offers in `modifiers`. The chosen tags
+  follow the style tags (and lead natural-language prompts). Both studios show them under Art style (state:
+  `scene.styleMods`), the builds reject unknown ids, and the smoke, parity, web and UI tests cover them.
+
 ### Python studio and homepage
 - **Python studio** (`heroloom/`, `python -m heroloom serve` on :5174, Python 3.11+ with Pillow): the whole app in
   Python, on the same assets, content and workflows. It has the generator, randomizer, palettes, LM Studio tasks

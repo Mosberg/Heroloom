@@ -26,6 +26,7 @@ This file explains how to pick up the work again.
 | Area | State |
 | --- | --- |
 | **Manga Studio integration** (2026-12-11) | Done. Ported from `..\..\AI\manga_studio` (Python app, not a git repo): see "Manga Studio integration" below |
+| **Style library + style modifiers** (2026-12-12) | Done. 136 styles in 10 sections, 68 modifier selects (`style-modifiers` kind), a rendered preview per style (`npm run previews`, ~65 s each on the 3070 because ComfyUI swaps the text encoder and the model) and a gallery in both studios. A Perchance NSFW style pack was not converted (content must not sexualize characters) |
 | Sprite → description / SD prompts / card / JSON / credits | Done. 657 LPC assets; all content is drop-in files under `content/` |
 | Derived sprites (`npm run sprites`) | 120 extra animation sheets in `generated/`: head accessories, tails, wings, held weapons (bow walk uses the carry pose) |
 | LM Studio tasks | 15 tasks: design from concept (catalog-constrained, feature recall checked), describe, SD prompt, persona, voice lines, outfit variants, gear lore, custom, plus 5 story tasks and 2 vision tasks from Manga Studio |

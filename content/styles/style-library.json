@@ -1,0 +1,620 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "A library of photo, painting, anime, animation, comic, drawing and icon styles, converted from a Perchance-style art-style list. Franchise and living-artist names are replaced by descriptions of the look, and gendered tags (1girl) are left to the generator. Styles with \"modifiers\" show extra selects (content/style-modifiers).",
+  "entries": {
+    "casual-photo": {
+      "label": "Photo · casual snapshot",
+      "group": "Photo",
+      "tags": "casual photo, candid snapshot, natural light",
+      "prose": "captured as a casual candid photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi",
+      "modifiers": [
+        "photo-shot",
+        "photo-color",
+        "photo-effect"
+      ],
+      "order": 500
+    },
+    "professional-photo": {
+      "label": "Photo · professional DSLR",
+      "group": "Photo",
+      "tags": "professional photography, sharp focus, depth of field, hdr, professional lighting, dslr, 75mm lens",
+      "prose": "captured as a professional DSLR photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi",
+      "modifiers": [
+        "photo-shot",
+        "photo-color",
+        "photo-effect"
+      ],
+      "order": 501
+    },
+    "cinematic-still": {
+      "label": "Cinematic film still",
+      "group": "Photo",
+      "tags": "cinematic shot, film still, dynamic lighting, anamorphic, technicolor, cinemascope, sharp focus, hdr, cinematic color grading, depth of field",
+      "prose": "captured as a cinematic film still",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, flat lighting",
+      "modifiers": [
+        "photo-shot",
+        "photo-color",
+        "photo-effect",
+        "cinematic-genre"
+      ],
+      "order": 502
+    },
+    "photo-1990s": {
+      "label": "Photo · 1990s disposable camera",
+      "group": "Photo",
+      "tags": "1990s photo, nostalgic, disposable camera, flash photography, film grain",
+      "prose": "captured as a nostalgic 1990s disposable-camera photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr",
+      "modifiers": [
+        "photo-shot",
+        "photo-color",
+        "photo-effect"
+      ],
+      "order": 503
+    },
+    "photo-1980s": {
+      "label": "Photo · 1980s vintage",
+      "group": "Photo",
+      "tags": "vintage 1980s photo, film grain, kodacolor, vignetting, retro, slight creases and scratches",
+      "prose": "captured as a worn vintage 1980s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 504
+    },
+    "photo-1970s": {
+      "label": "Photo · 1970s vintage",
+      "group": "Photo",
+      "tags": "vintage 1970s photo, film grain, vignetting, retro, faded colors",
+      "prose": "captured as a vintage 1970s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 505
+    },
+    "photo-1960s": {
+      "label": "Photo · 1960s vintage",
+      "group": "Photo",
+      "tags": "vintage 1960s photo, film grain, vignetting, retro",
+      "prose": "captured as a vintage 1960s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 506
+    },
+    "photo-1950s": {
+      "label": "Photo · 1950s vintage",
+      "group": "Photo",
+      "tags": "vintage 1950s photo, film grain, vignetting, retro",
+      "prose": "captured as a vintage 1950s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 507
+    },
+    "photo-1940s": {
+      "label": "Photo · 1940s vintage",
+      "group": "Photo",
+      "tags": "vintage 1940s photo, film grain, vignetting, retro, black and white",
+      "prose": "captured as a vintage 1940s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr, color",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 508
+    },
+    "photo-1930s": {
+      "label": "Photo · 1930s vintage",
+      "group": "Photo",
+      "tags": "vintage 1930s photo, film grain, vignetting, black and white, archival",
+      "prose": "captured as a vintage 1930s photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr, color",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 509
+    },
+    "photo-1920s": {
+      "label": "Photo · 1920s archive",
+      "group": "Photo",
+      "tags": "1920s photo, restored photograph, sepia, historical archive photo",
+      "prose": "captured as a restored 1920s archive photo",
+      "neg": "drawing, painting, illustration, anime, cartoon, 3d render, cgi, digital, hdr, color",
+      "modifiers": [
+        "photo-shot",
+        "photo-effect"
+      ],
+      "order": 510
+    },
+    "cursed-photo": {
+      "label": "Photo · cursed / uncanny",
+      "group": "Photo",
+      "tags": "cursed image, unsettling photo, uncanny, no context, weird photo, creepy, bad flash photography",
+      "prose": "captured as an unsettling cursed photo",
+      "neg": "drawing, painting, anime, cartoon, professional lighting",
+      "modifiers": [
+        "cursed-twist"
+      ],
+      "order": 511
+    },
+    "digital-painting": {
+      "label": "Digital painting",
+      "group": "Painting",
+      "tags": "digital painting, digital art, painterly, highly detailed, artstation",
+      "prose": "painted as a detailed digital painting",
+      "neg": "photo, 3d render, flat colors",
+      "order": 512
+    },
+    "painterly-digital": {
+      "label": "Painterly digital",
+      "group": "Painting",
+      "tags": "painterly digital painting, visible brush strokes, soft edges, expressive color",
+      "prose": "painted with loose painterly brush strokes",
+      "neg": "photo, 3d render, clean lineart, flat colors",
+      "order": 513
+    },
+    "painted-anime": {
+      "label": "Painted anime",
+      "group": "Painting",
+      "tags": "painterly anime, anime digital painting, soft brushwork, detailed lighting",
+      "prose": "painted in a soft painterly anime style",
+      "neg": "photo, 3d render, flat colors",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "quality-finish"
+      ],
+      "order": 514
+    },
+    "oil-alla-prima": {
+      "label": "Oil painting · alla prima",
+      "group": "Painting",
+      "tags": "alla prima oil painting, oil on linen, painterly, impasto, expressive brushwork",
+      "prose": "painted as an expressive alla prima oil study",
+      "neg": "photo, 3d render, anime, flat colors, lineart",
+      "order": 515
+    },
+    "oil-realism": {
+      "label": "Oil painting · realism",
+      "group": "Painting",
+      "tags": "realistic oil painting, photorealistic painting, fine details, soft lighting",
+      "prose": "painted as a realistic oil painting",
+      "neg": "photo, 3d render, anime, cartoon",
+      "order": 516
+    },
+    "oil-barbizon": {
+      "label": "Oil painting · 19th-century realist",
+      "group": "Painting",
+      "tags": "19th century realist oil painting, barbizon school, earthy palette, rural light",
+      "prose": "painted as a 19th-century realist oil painting",
+      "neg": "photo, 3d render, anime, neon, modern",
+      "order": 517
+    },
+    "pulp-oil-70s": {
+      "label": "Oil painting · 1970s pulp cover",
+      "group": "Painting",
+      "tags": "1970s pulp art, glossy pulp cover painting, restored, dramatic lighting, rich contrast, vintage paperback cover",
+      "prose": "painted as a glossy restored 1970s pulp cover",
+      "neg": "photo, anime, scratches, faded, washed out, grainy, dirty",
+      "order": 518
+    },
+    "pulp-art": {
+      "label": "Vintage pulp magazine art",
+      "group": "Painting",
+      "tags": "vintage pulp art, pulp magazine cover illustration, painted, bold colors, retro sci-fi",
+      "prose": "painted as vintage pulp magazine art",
+      "neg": "photo, anime, 3d render, modern",
+      "order": 519
+    },
+    "concept-painted": {
+      "label": "Concept art (painted)",
+      "group": "Painting",
+      "tags": "concept art, digital art, illustration, fine details, sharp, highly detailed",
+      "prose": "painted as polished concept art",
+      "neg": "photo, 3d render",
+      "modifiers": [
+        "concept-setting",
+        "composition-framing",
+        "composition-perspective",
+        "composition-motion",
+        "cinematic-shot",
+        "lighting-quality",
+        "quality-finish"
+      ],
+      "order": 520
+    },
+    "fantasy-dnd": {
+      "label": "Fantasy painting (tabletop RPG)",
+      "group": "Painting",
+      "tags": "tabletop rpg art, fantasy art, digital painting, highly detailed, sharp focus",
+      "prose": "painted as tabletop-RPG fantasy art",
+      "neg": "photo, 3d render, anime",
+      "order": 521
+    },
+    "fantasy-portrait": {
+      "label": "Fantasy character portrait",
+      "group": "Painting",
+      "tags": "fantasy character portrait, character art, digital painting, highly detailed, sharp focus",
+      "prose": "painted as a detailed fantasy character portrait",
+      "neg": "photo, 3d render, busy background",
+      "order": 522
+    },
+    "fantasy-landscape": {
+      "label": "Fantasy landscape (matte painting)",
+      "group": "Painting",
+      "tags": "fantasy matte painting, epic landscape, vast scenery, small figure, vivid fantasy art",
+      "prose": "painted as a vast fantasy matte painting",
+      "neg": "photo, close-up, portrait",
+      "modifiers": [
+        "landscape-shot",
+        "landscape-color",
+        "landscape-effect"
+      ],
+      "order": 523
+    },
+    "illuminated-manuscript": {
+      "label": "Medieval illuminated manuscript",
+      "group": "Painting",
+      "tags": "illuminated manuscript, medieval illustration, gold leaf, ornate border, 16th century, parchment",
+      "prose": "painted as a medieval illuminated manuscript",
+      "neg": "photo, 3d render, anime, modern",
+      "order": 524
+    },
+    "nihonga": {
+      "label": "Nihonga painting",
+      "group": "Painting",
+      "tags": "nihonga, japanese painting, mineral pigments, gold leaf, delicate, intricate",
+      "prose": "painted in the Japanese nihonga tradition",
+      "neg": "photo, 3d render, western comics",
+      "order": 525
+    },
+    "drawn-anime": {
+      "label": "Drawn anime illustration",
+      "group": "Anime",
+      "tags": "anime illustration, clean lineart, bold lineart, cel shading, anime screencap style",
+      "prose": "drawn as a clean anime illustration",
+      "neg": "photo, realistic, 3d render, sketch",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 526
+    },
+    "anime-screencap": {
+      "label": "Anime screencap",
+      "group": "Anime",
+      "tags": "anime screencap, anime coloring, high production value, remastered",
+      "prose": "captured as a high-quality anime screencap",
+      "neg": "photo, realistic, 3d render, faded, washed out, low quality",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 527
+    },
+    "cute-anime": {
+      "label": "Cute anime (kawaii)",
+      "group": "Anime",
+      "tags": "kawaii, cute, moe, anime, soft colors, sparkling eyes",
+      "prose": "drawn in a cute kawaii anime style",
+      "neg": "photo, realistic, 3d render, gritty",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 528
+    },
+    "soft-anime": {
+      "label": "Soft anime",
+      "group": "Anime",
+      "tags": "anime, soft lighting, gentle, intricate, highly detailed, pastel",
+      "prose": "drawn as soft, gently lit anime art",
+      "neg": "photo, realistic, 3d render, harsh shadows",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 529
+    },
+    "anime-film": {
+      "label": "Hand-painted anime film",
+      "group": "Anime",
+      "tags": "hand-painted anime film still, watercolor backgrounds, soft natural colors, whimsical",
+      "prose": "painted as a still from a hand-painted anime film",
+      "neg": "photo, realistic, 3d render, cgi",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 530
+    },
+    "anime-90s": {
+      "label": "Vintage 1990s anime",
+      "group": "Anime",
+      "tags": "1990s anime, retro anime, cel animation, film grain, vhs",
+      "prose": "drawn as vintage 1990s cel anime",
+      "neg": "photo, realistic, 3d render, modern anime",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "retro-era",
+        "retro-look",
+        "retro-color"
+      ],
+      "order": 531
+    },
+    "anime-90s-neon": {
+      "label": "Neon vintage anime",
+      "group": "Anime",
+      "tags": "1990s anime, retro anime, neon lights, city pop, vaporwave colors",
+      "prose": "drawn as neon-lit vintage anime",
+      "neg": "photo, realistic, 3d render",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 532
+    },
+    "anime-50s": {
+      "label": "Retro 1950s anime",
+      "group": "Anime",
+      "tags": "1950s style, retro advertisement, delicate lineart, painted cel animation, chromatic aberration, soft focus",
+      "prose": "drawn as a retro 1950s-advert style anime cel",
+      "neg": "photo, realistic, 3d render, modern",
+      "order": 533
+    },
+    "anime-semireal": {
+      "label": "Anime portrait (semi-realistic)",
+      "group": "Anime",
+      "tags": "semi-realistic anime, anime character portrait, detailed shading, very high resolution",
+      "prose": "drawn as a semi-realistic anime portrait",
+      "neg": "photo, 3d render, chibi",
+      "modifiers": [
+        "anime-look",
+        "anime-effect"
+      ],
+      "order": 534
+    },
+    "animated-3d": {
+      "label": "3D animated feature",
+      "group": "Animation & 3D",
+      "tags": "3d animated film, cgi, stylized character, big expressive eyes, subsurface scattering, octane render, bokeh",
+      "prose": "rendered as a character from a 3D animated feature",
+      "neg": "photo, anime, 2d, flat colors, sketch",
+      "order": 535
+    },
+    "animated-2d": {
+      "label": "2D animated feature",
+      "group": "Animation & 3D",
+      "tags": "classic 2d animation, hand-drawn animation, clean lineart, expressive character design, feature film",
+      "prose": "drawn as a classic hand-drawn animated feature character",
+      "neg": "photo, realistic, 3d render",
+      "order": 536
+    },
+    "animation-sketch": {
+      "label": "Animator's pencil sketch",
+      "group": "Animation & 3D",
+      "tags": "rough pencil sketch, animation concept sketch, black and white, loose lines, pencil texture",
+      "prose": "sketched as a loose animator's pencil drawing",
+      "neg": "color, photo, 3d render, clean lineart",
+      "order": 537
+    },
+    "cute-figurine": {
+      "label": "Cute figurine",
+      "group": "Animation & 3D",
+      "tags": "figurine, chibi, stylized 3d, octane render, toy, soft lighting",
+      "prose": "built as a cute collectible figurine",
+      "neg": "photo, realistic proportions, 2d",
+      "order": 538
+    },
+    "emoji-3d": {
+      "label": "3D emoji",
+      "group": "Icons & logos",
+      "tags": "3d emoji, cartoon render, facing viewer, matte finish, simple design, white background, centered",
+      "prose": "rendered as a glossy 3D emoji",
+      "neg": "photo, realistic, busy background",
+      "order": 539
+    },
+    "claymation": {
+      "label": "Claymation",
+      "group": "Animation & 3D",
+      "tags": "claymation, clay texture, stop motion, handmade, fingerprints in clay",
+      "prose": "built as a stop-motion clay figure",
+      "neg": "photo, 2d, anime, flat colors",
+      "order": 540
+    },
+    "wholesome-cartoon": {
+      "label": "Wholesome cartoon",
+      "group": "Animation & 3D",
+      "tags": "cartoon, bold lineart, cute, wholesome, bright colors, simple shading",
+      "prose": "drawn as a wholesome modern cartoon",
+      "neg": "photo, realistic, 3d render",
+      "order": 541
+    },
+    "creature-3d": {
+      "label": "Creature collector · 3D",
+      "group": "Pixel & game",
+      "tags": "cute creature, monster collector game art, 3d render, soft lighting, centered",
+      "prose": "rendered as a creature from a monster-collecting game",
+      "neg": "photo, realistic, horror",
+      "order": 542
+    },
+    "creature-painted": {
+      "label": "Creature collector · painted",
+      "group": "Pixel & game",
+      "tags": "cute creature, painterly concept art, monster collector card art, soft colors",
+      "prose": "painted as monster-collector creature art",
+      "neg": "photo, realistic, horror",
+      "order": 543
+    },
+    "creature-2d": {
+      "label": "Creature collector · 2D",
+      "group": "Pixel & game",
+      "tags": "cute creature, monster collector game art, 2d, clean lineart, cel shading, anime style",
+      "prose": "drawn as 2D monster-collector creature art",
+      "neg": "photo, realistic, messy, garbled, incoherent",
+      "order": 544
+    },
+    "trading-card": {
+      "label": "Trading card art",
+      "group": "Pixel & game",
+      "tags": "trading card game art, card illustration, dynamic, painterly details, centered, dramatic lighting",
+      "prose": "painted as trading-card illustration",
+      "neg": "photo, text, border, frame",
+      "order": 545
+    },
+    "vintage-comic-40s": {
+      "label": "Vintage comic · 1940s",
+      "group": "Manga & comics",
+      "tags": "comic book art, 1940s, 1950s, hand-drawn, vintage colors, halftone",
+      "prose": "drawn as a vintage 1940s comic",
+      "neg": "photo, 3d render, anime, modern",
+      "modifiers": [
+        "vintage-comic-effect"
+      ],
+      "order": 546
+    },
+    "bande-dessinee": {
+      "label": "Franco-Belgian comic",
+      "group": "Manga & comics",
+      "tags": "bande dessinee, franco-belgian comic, detailed panel art, clean lines, rich colors",
+      "prose": "drawn as a Franco-Belgian bande dessinée panel",
+      "neg": "photo, 3d render, anime, manga",
+      "modifiers": [
+        "bd-layout"
+      ],
+      "order": 547
+    },
+    "illustration": {
+      "label": "Illustration",
+      "group": "Illustration & drawing",
+      "tags": "illustration, detailed illustration",
+      "prose": "drawn as a detailed illustration",
+      "neg": "photo, 3d render",
+      "order": 548
+    },
+    "cute-webcomic": {
+      "label": "Cute minimalist webcomic",
+      "group": "Illustration & drawing",
+      "tags": "cute webcomic, minimalist, gentle bold lineart, flat pastel colors, simple highlights, white background",
+      "prose": "drawn as a cute minimalist webcomic",
+      "neg": "photo, realistic, 3d render, heavy shading, busy background",
+      "order": 549
+    },
+    "flat-vector": {
+      "label": "Flat vector illustration",
+      "group": "Illustration & drawing",
+      "tags": "flat illustration, vector art, 2d, clean shapes, crisp lines",
+      "prose": "drawn as a flat vector illustration",
+      "neg": "photo, 3d render, texture, gradient shading",
+      "order": 550
+    },
+    "concept-sketch": {
+      "label": "Annotated concept sketch",
+      "group": "Illustration & drawing",
+      "tags": "technical concept sketch, annotations, black and white, pencil strokes, pencil texture, design sheet",
+      "prose": "sketched as an annotated concept design sheet",
+      "neg": "color, photo, 3d render",
+      "order": 551
+    },
+    "pencil": {
+      "label": "Pencil drawing",
+      "group": "Illustration & drawing",
+      "tags": "pencil drawing, graphite, black and white, textured paper, sketch, highly detailed",
+      "prose": "drawn in graphite pencil",
+      "neg": "color, photo, 3d render",
+      "order": 552
+    },
+    "crayon": {
+      "label": "Crayon drawing",
+      "group": "Illustration & drawing",
+      "tags": "crayon drawing, wax crayon texture, childlike, paper",
+      "prose": "drawn in wax crayon",
+      "neg": "photo, 3d render, clean lineart",
+      "order": 553
+    },
+    "pixel-adventure": {
+      "label": "Pixel art · 16-bit adventure",
+      "group": "Pixel & game",
+      "tags": "pixel art, 16-bit, adventure game, dithering, limited palette, 2d",
+      "prose": "rendered as 16-bit adventure-game pixel art",
+      "neg": "blurry, smooth shading, anti-aliasing, 3d render, photo",
+      "modifiers": [
+        "retro-color",
+        "graphic-style",
+        "graphic-layout"
+      ],
+      "order": 554
+    },
+    "tattoo-flash": {
+      "label": "Tattoo flash",
+      "group": "Illustration & drawing",
+      "tags": "tattoo design, tattoo flash, bold outlines, limited colors, white background",
+      "prose": "drawn as a tattoo flash design",
+      "neg": "photo, 3d render, busy background",
+      "order": 555
+    },
+    "enamel-sign": {
+      "label": "1950s enamel sign",
+      "group": "Illustration & drawing",
+      "tags": "1950s enamel sign, vintage advertisement, flat colors, glossy enamel, retro",
+      "prose": "depicted on a vintage 1950s enamel sign",
+      "neg": "photo, 3d render, anime",
+      "order": 556
+    },
+    "icon-isometric": {
+      "label": "Isometric 3D icon",
+      "group": "Icons & logos",
+      "tags": "3d isometric icon, app icon, clean design, soft gradient background, blender render, soft lighting, centered",
+      "prose": "rendered as a clean isometric 3D icon",
+      "neg": "photo, realistic, busy background",
+      "order": 557
+    },
+    "icon-cute-3d": {
+      "label": "Cute 3D icon",
+      "group": "Icons & logos",
+      "tags": "cute 3d icon, cartoon, rounded shapes, stylized render, soft colors, soft gradient background, centered",
+      "prose": "rendered as a cute 3D icon",
+      "neg": "photo, realistic, busy background",
+      "order": 558
+    },
+    "icon-flat": {
+      "label": "Flat icon",
+      "group": "Icons & logos",
+      "tags": "flat icon, flat design, creative icon, crisp, simple shapes",
+      "prose": "drawn as a crisp flat icon",
+      "neg": "photo, 3d render, texture",
+      "order": 559
+    },
+    "logo-mascot": {
+      "label": "Flat mascot logo",
+      "group": "Icons & logos",
+      "tags": "mascot logo, flat logo design, vector, minimal, plain background",
+      "prose": "drawn as a flat mascot logo",
+      "neg": "photo, 3d render, text, busy background",
+      "order": 560
+    },
+    "icon-game": {
+      "label": "RPG ability icon",
+      "group": "Pixel & game",
+      "tags": "rpg ability icon, game icon, painted, glowing, dramatic, square",
+      "prose": "painted as an RPG ability icon",
+      "neg": "photo, text, frame",
+      "order": 561
+    }
+  }
+}

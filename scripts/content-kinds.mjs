@@ -22,10 +22,24 @@ const tagged = (what, withNeg = false, withProse = true) => obj({
   order, disabled,
 }, ["label", "tags"]);
 
+const withProps = (o, props) => ({ ...o, properties: { ...o.properties, ...props } });
+
 export const KINDS = {
   // ------------------------------------------------------------------ scene & style
-  styles: { group: "Scene & style", doc: "Art styles (Scene & Style → Art style).", entry: tagged("art style", true),
+  styles: { group: "Scene & style", doc: "Art styles (Scene & Style → Art style). `group` sorts them into the select's sections, `modifiers` adds style-modifier selects, and `image` is the preview (by default content/styles/previews/<id>.webp, made by `npm run previews`).",
+    entry: withProps(tagged("art style", true), {
+      group: str("Section of the Art style select, e.g. \"Photo\", \"Painting\", \"Anime\". Styles without one are listed first."),
+      modifiers: { type: "array", uniqueItems: true, items: { type: "string", pattern: "^[a-z0-9]+(-[a-z0-9]+)*$" }, description: "Ids of content/style-modifiers selects shown with this style (shot, colour, effect, genre…), in display order." },
+      image: str("Preview image: a path from the repo root or an https URL. Left out, the build uses content/styles/previews/<id>.webp when that file exists."),
+    }),
     example: { label: "Ukiyo-e woodblock", tags: "ukiyo-e, woodblock print, flat colors, bold outlines", prose: "rendered as an ukiyo-e woodblock print", neg: "3d render, photo, gradient shading" } },
+  "style-modifiers": { group: "Scene & style", doc: "Extra selects a style can offer under Art style (shot, colour grading, effect, genre…). A style opts in by listing the id in its `modifiers`. The chosen option's tags follow the style tags.",
+    entry: obj({
+      label: str("Select label, e.g. \"Shot\"."),
+      options: { type: "object", description: "option id → { label, tags }", additionalProperties: obj({ label: str("Option label."), tags: str("SD tags added after the style tags.") }, ["label", "tags"]) },
+      order, disabled,
+    }, ["label", "options"]),
+    example: { label: "Era", options: { victorian: { label: "Victorian", tags: "victorian era" }, roaring20s: { label: "1920s", tags: "1920s" } } } },
   framings: { group: "Scene & style", doc: "Shot framings (full body, portrait, turnaround…).", entry: tagged("framing"),
     example: { label: "Knees up", tags: "knees up", prose: "framed from the knees up" } },
   backgrounds: { group: "Scene & style", doc: "Backgrounds / settings.", entry: tagged("background"),

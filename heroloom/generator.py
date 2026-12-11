@@ -496,6 +496,9 @@ def build_prompts(ix, state: dict, desc: dict | None = None) -> dict:
     if P["quality"] and model.get("quality"):
         add(model["quality"], 1, "quality")
     add(style.get("tags"), 1, "style")
+    mod_tags = V.style_modifier_tags(sc)
+    for t in mod_tags:
+        add(t, 1, "style")
 
     # subject
     subj = []
@@ -594,6 +597,8 @@ def build_prompts(ix, state: dict, desc: dict | None = None) -> dict:
     # positive
     if model.get("natural"):
         lead = cap(_STYLE_VERB.sub("", style["prose"], count=1)) if style.get("prose") else ""
+        if mod_tags:
+            lead = f"{lead}, {', '.join(mod_tags)}" if lead else cap(", ".join(mod_tags))
         flat = re.sub(r"\n+", " ", desc["prose"])
         extra = " " + P["posExtra"].strip() if P["posExtra"].strip() else ""
         positive = f"{lead + '. ' if lead else ''}{flat}{extra}"

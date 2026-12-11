@@ -196,7 +196,7 @@ def default_state(ix: Index) -> dict:
         "traits": {},
         "colors": {"body": "body.ulpc.light", "eyes": "eye.ulpc.brown", "hair": "hair.ulpc.dark_brown"},
         "scene": {"style": "fantasy", "framing": "full", "background": "plain", "bgCustom": "", "lighting": "soft", "camera": "eye",
-                  "colorMood": "none", "animation": "idle", "direction": "down", "mood": ""},
+                  "colorMood": "none", "animation": "idle", "direction": "down", "mood": "", "styleMods": {}},
         "prompt": {
             "model": "sdxl", "weightSyntax": "a1111", "detail": "standard", "quality": True, "includeColors": True, "emphasizeKey": True,
             "autoNeg": True, "negPresets": ["quality", "anatomy", "composition", "style", "sfw"], "embeddings": [],
