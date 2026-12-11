@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/content/framings.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Storyboard shot sizes from Manga Studio, for panels and story beats.",
+  "entries": {
+    "extreme-closeup": { "label": "Extreme close-up (eyes)", "tags": "extreme close-up, eye focus, face focus", "prose": "framed in an extreme close-up on the eyes", "order": 15 },
+    "medium-closeup": { "label": "Medium close-up (chest up)", "tags": "upper body, close-up, portrait", "prose": "framed from the chest up", "order": 35 },
+    "wide": { "label": "Wide shot (figure in the scene)", "tags": "wide shot, full body, scenery, from far away", "prose": "seen small in a wide shot of the scene", "order": 55 },
+    "establishing": { "label": "Establishing shot", "tags": "establishing shot, very wide shot, scenery, landscape, from far away", "prose": "seen as a small figure in a sweeping establishing shot", "order": 56 }
+  }
+}

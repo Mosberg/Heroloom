@@ -269,3 +269,44 @@ details.node > summary code { color: var(--faint); font-family: var(--mono); fon
 .ref { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: start; padding: 8px; border: 1px solid var(--line, #2a3040); border-radius: 8px; background: rgba(255, 255, 255, 0.02); }
 .ref img, .ref-empty { width: 72px; height: 72px; object-fit: contain; border-radius: 6px; background: #0b0e14; image-rendering: auto; }
 .ref-empty { display: grid; place-items: center; font-size: 22px; color: var(--muted, #8892a6); }
+
+/* lettering fonts for the 📖 Comic tab (app/fonts, SIL OFL 1.1 / Apache 2.0, see app/fonts/README.md) */
+@font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Bangers"; src: url("fonts/Bangers-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Patrick Hand"; src: url("fonts/PatrickHand-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url("fonts/PermanentMarker-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("fonts/SpecialElite-Regular.ttf") format("truetype"); font-display: swap; }
+
+/* comic script (AI tab) */
+.script-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+ol.script { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.panel-row { display: grid; grid-template-columns: 84px 1fr; gap: 10px; align-items: start; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 12.5px; }
+.panel-thumb { width: 84px; height: 112px; object-fit: cover; border-radius: 6px; background: #0b0e14; }
+.panel-thumb.empty { display: grid; place-items: center; color: var(--muted); font-size: 22px; }
+.bubble-line { margin: 3px 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.bubble-line.thought { font-style: italic; }
+.bubble-line.shout b { color: var(--accent); }
+.bubble-line.whisper { opacity: .8; }
+.bubble-line.narration { color: var(--muted); }
+.sub-item { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0; }
+.line-speak { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.score { display: inline-block; font-size: 28px; font-weight: 700; padding: 2px 14px; border-radius: 10px; margin: 0 0 8px; background: var(--panel-2); border: 1px solid var(--line); }
+.score.s8, .score.s9, .score.s10 { color: #3ecf8e; }
+.score.s5, .score.s6, .score.s7 { color: #e5b94e; }
+.score.s0, .score.s1, .score.s2, .score.s3, .score.s4 { color: #ef6b6b; }
+
+/* LoRA training set (ComfyUI tab) */
+.train-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.train-item { border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--panel-2); opacity: .55; }
+.train-item.on { opacity: 1; border-color: var(--accent); }
+.train-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; cursor: pointer; display: block; }
+.train-item textarea { width: 100%; font-size: 11px; margin-top: 4px; }
+
+/* 📖 Comic tab */
+.comic-controls { margin-bottom: 6px; }
+.comic-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+.comic-slot { display: grid; grid-template-columns: 40px 1fr; gap: 6px; align-items: center; font-size: 11.5px; }
+.comic-slot img, .comic-slot .panel-thumb { width: 40px; height: 52px; object-fit: cover; border-radius: 4px; }
+.comic-slot select { min-width: 0; width: 100%; }
+img.comic-page { display: block; width: 100%; max-width: 720px; margin: 8px auto; border: 1px solid var(--line); border-radius: 4px; background: #fff; image-rendering: auto; }

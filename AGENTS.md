@@ -24,6 +24,9 @@ into character descriptions, Stable Diffusion prompts, LM Studio tasks and Comfy
 | `app/generator.js` | State → prose, summary, SD prompts, card, JSON, credits |
 | `app/llm-tasks.js` / `app/llm-design.js` | LM Studio task requests and the catalog-constrained design schema |
 | `app/integrations.js` / `app/integrations-ui.js` | LM Studio, ComfyUI and Voicebox clients (pure) and their UI |
+| `app/story.js` | Comic script → panel state, voice delivery per bubble type, LoRA training-set variations (pure) |
+| `app/comic.js` | 📖 Comic tab: page layouts, bubbles, SFX, PNG / CBZ export. Fonts in `app/fonts/` (OFL / Apache, keep their credits) |
+| `app/wav.js` / `app/zip.js` | Pure WAV joining (voiced pages) and ZIP writing (LoRA dataset, CBZ) |
 | `app/app.js`, `app/dom.js`, `index.html`, `app/styles.css` | UI shell |
 | `serve.mjs` | Static server, same-origin proxy to LM Studio, ComfyUI and Voicebox, live content compile |
 | `prompts/agents/*.md` | Step-by-step recipes for common agent tasks (below) |
@@ -32,6 +35,7 @@ into character descriptions, Stable Diffusion prompts, LM Studio tasks and Comfy
 | `scripts/lm-setup.mjs` | Writes tuned LM Studio load settings for a model (`npm run lm:setup`) |
 | `scripts/gen_workflows.py` | Generates the video, edit, utility and audio workflows (`npm run workflows:gen`): edit it, not their JSON |
 | `scripts/hf_download.py` | Parallel downloader for big model files (Hugging Face throttles single connections) |
+| `scripts/lora_train.py` | Trains a character LoRA from a downloaded training set with kohya sd-scripts (`npm run lora:train`); work folders go to `lora/` (git-ignored) |
 | `PROJECT_LOG.md` | Where the project stands: what's done, how to verify, known limits, next steps |
 | `scripts/fixtures/` | Pose and reference images used by `npm run validate:run` for `%POSE_IMAGE%` / `%REF_IMAGE%` |
 
@@ -44,7 +48,8 @@ npm run validate          content check + every workflow against the live ComfyU
 npm run validate:run      …and render every workflow once (ComfyUI temp folder, nothing saved)
 npm run new -- <kind> <id> [--label "Name"]   scaffold a content file;  npm run new -- list
 npm test                  generator smoke test (every item × body type, all content options)
-npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design / --voice need ComfyUI / LM Studio / Voicebox)
+npm run test:ui           headless Chrome end-to-end (server must be running; --render / --video / --audio / --design / --voice / --comic need ComfyUI / LM Studio / Voicebox)
+npm run lora:train -- <dataset.zip> --checkpoint <sdxl>   train a character LoRA (kohya sd-scripts)
 npm run test:live         LM Studio + ComfyUI through the proxy
 npm run brand             regenerate brand/ images and favicon.ico
 ```

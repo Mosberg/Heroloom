@@ -1,0 +1,203 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Manga, comic and cartoon styles from Manga Studio, each in black & white and colour. Tuned for Danbooru-tag anime SDXL checkpoints (Animagine XL 4, Illustrious / NoobAI). B&W styles pair with the sdxl_manga_bw workflow, which also converts the image to true greyscale.",
+  "entries": {
+    "classic-manga-bw": {
+      "label": "Classic manga · B&W",
+      "tags": "monochrome, greyscale, screentones, manga, clean ink lineart, high contrast, detailed background",
+      "prose": "drawn as classic manga in black and white",
+      "neg": "color, colorful, sepia",
+      "order": 400
+    },
+    "classic-manga-color": {
+      "label": "Classic manga · colour",
+      "tags": "manga, clean ink lineart, high contrast, detailed background, anime coloring, vibrant colors, cel shading",
+      "prose": "drawn in full colour as classic manga",
+      "neg": "monochrome, greyscale",
+      "order": 401
+    },
+    "seinen-ink-bw": {
+      "label": "Seinen gritty ink · B&W",
+      "tags": "monochrome, greyscale, ink, seinen manga, heavy ink hatching, cross-hatching, realistic proportions, dramatic shadows, detailed",
+      "prose": "drawn as gritty seinen manga in black and white",
+      "neg": "color, colorful, sepia, chibi, cartoon",
+      "order": 402
+    },
+    "seinen-ink-color": {
+      "label": "Seinen gritty ink · colour",
+      "tags": "seinen manga, heavy ink hatching, cross-hatching, realistic proportions, dramatic shadows, detailed, muted colors, desaturated, painterly coloring",
+      "prose": "drawn in full colour as gritty seinen manga",
+      "neg": "monochrome, greyscale, chibi, cartoon",
+      "order": 403
+    },
+    "shonen-action-color": {
+      "label": "Shonen action · colour",
+      "tags": "anime key visual, dynamic action, bold lineart, dramatic lighting, speed lines, vibrant colors, cel shading",
+      "prose": "drawn in full colour as high-energy shonen action art",
+      "neg": "monochrome, greyscale",
+      "order": 404
+    },
+    "shonen-action-bw": {
+      "label": "Shonen action · B&W",
+      "tags": "monochrome, greyscale, manga, screentones, anime key visual, dynamic action, bold lineart, dramatic lighting, speed lines",
+      "prose": "drawn as high-energy shonen action art in black and white",
+      "neg": "color, colorful, sepia",
+      "order": 405
+    },
+    "shoujo-soft-color": {
+      "label": "Shoujo soft · colour",
+      "tags": "shoujo manga illustration, delicate lineart, sparkle, flower motif, large expressive eyes, soft lighting, soft pastel colors",
+      "prose": "drawn in full colour as soft shoujo manga art",
+      "neg": "monochrome, greyscale, harsh shadows",
+      "order": 406
+    },
+    "shoujo-soft-bw": {
+      "label": "Shoujo soft · B&W",
+      "tags": "monochrome, greyscale, screentones, soft shading, shoujo manga illustration, delicate lineart, sparkle, flower motif, large expressive eyes, soft lighting",
+      "prose": "drawn as soft shoujo manga art in black and white",
+      "neg": "color, colorful, sepia, harsh shadows",
+      "order": 407
+    },
+    "chibi-comedy-color": {
+      "label": "Chibi comedy · colour",
+      "tags": "chibi, super deformed, cute, big head, small body, simple shading, comedic, sweatdrop, bright colors",
+      "prose": "drawn in full colour as a comedic chibi manga gag",
+      "neg": "monochrome, greyscale, realistic, detailed anatomy",
+      "order": 408
+    },
+    "chibi-comedy-bw": {
+      "label": "Chibi comedy · B&W",
+      "tags": "monochrome, greyscale, simple lineart, chibi, super deformed, cute, big head, small body, simple shading, comedic, sweatdrop",
+      "prose": "drawn as a comedic chibi manga gag in black and white",
+      "neg": "color, colorful, sepia, realistic, detailed anatomy",
+      "order": 409
+    },
+    "webtoon-color": {
+      "label": "Webtoon · colour",
+      "tags": "webtoon illustration, clean digital lineart, modern manhwa style, flat cel colors, soft gradients",
+      "prose": "drawn in full colour as modern webtoon art",
+      "neg": "monochrome, greyscale",
+      "order": 410
+    },
+    "webtoon-bw": {
+      "label": "Webtoon · B&W",
+      "tags": "monochrome, greyscale, soft grey shading, webtoon illustration, clean digital lineart, modern manhwa style",
+      "prose": "drawn as modern webtoon art in black and white",
+      "neg": "color, colorful, sepia",
+      "order": 411
+    },
+    "superhero-comic-color": {
+      "label": "American superhero comic · colour",
+      "tags": "western comics (style), american comic book art, bold black ink outlines, heavy shadows, muscular, dynamic pose, dramatic angle, vibrant saturated colors, cel shading, halftone",
+      "prose": "drawn in full colour as American superhero comic art",
+      "neg": "monochrome, greyscale, anime, manga, moe, chibi",
+      "order": 412
+    },
+    "superhero-comic-bw": {
+      "label": "American superhero comic · B&W",
+      "tags": "monochrome, greyscale, inked comic art, halftone, ink wash, western comics (style), american comic book art, bold black ink outlines, heavy shadows, muscular, dynamic pose, dramatic angle",
+      "prose": "drawn as American superhero comic art in black and white",
+      "neg": "color, colorful, sepia, anime, manga, moe, chibi",
+      "order": 413
+    },
+    "golden-age-comic-color": {
+      "label": "Retro golden-age comic · colour",
+      "tags": "retro artstyle, 1950s (style), vintage comic book, western comics (style), thick outlines, aged paper, ben-day dots, limited color palette, flat colors",
+      "prose": "drawn in full colour as a retro golden-age comic",
+      "neg": "monochrome, greyscale, anime, manga, moe, modern",
+      "order": 414
+    },
+    "golden-age-comic-bw": {
+      "label": "Retro golden-age comic · B&W",
+      "tags": "monochrome, greyscale, ben-day dots, halftone, newsprint, retro artstyle, 1950s (style), vintage comic book, western comics (style), thick outlines, aged paper",
+      "prose": "drawn as a retro golden-age comic in black and white",
+      "neg": "color, colorful, sepia, anime, manga, moe, modern",
+      "order": 415
+    },
+    "noir-comic-bw": {
+      "label": "Noir comic · B&W",
+      "tags": "monochrome, greyscale, ink, film noir, western comics (style), heavy black ink, chiaroscuro, high contrast, stark shadows, rain, cinematic lighting",
+      "prose": "drawn as a film-noir comic in black and white",
+      "neg": "color, colorful, sepia, anime, moe, chibi",
+      "order": 416
+    },
+    "noir-comic-color": {
+      "label": "Noir comic · colour",
+      "tags": "film noir, western comics (style), heavy black ink, chiaroscuro, high contrast, stark shadows, rain, cinematic lighting, limited palette, muted colors, deep shadows, neon accents",
+      "prose": "drawn in full colour as a film-noir comic",
+      "neg": "monochrome, greyscale, anime, moe, chibi",
+      "order": 417
+    },
+    "ligne-claire-color": {
+      "label": "Ligne claire (European) · colour",
+      "tags": "ligne claire, european comic, clean uniform outlines, no hatching, simple shading, detailed background, adventure comic, flat colors, no gradients",
+      "prose": "drawn in full colour as a ligne-claire European adventure comic",
+      "neg": "monochrome, greyscale, anime, manga, moe, cross-hatching",
+      "order": 418
+    },
+    "ligne-claire-bw": {
+      "label": "Ligne claire (European) · B&W",
+      "tags": "monochrome, greyscale, lineart, flat black fills, ligne claire, european comic, clean uniform outlines, no hatching, simple shading, detailed background, adventure comic",
+      "prose": "drawn as a ligne-claire European adventure comic in black and white",
+      "neg": "color, colorful, sepia, anime, manga, moe, cross-hatching",
+      "order": 419
+    },
+    "indie-webcomic-color": {
+      "label": "Indie webcomic · colour",
+      "tags": "webcomic, clean lineart, simple background, expressive, flat color, limited palette",
+      "prose": "drawn in full colour as an indie webcomic",
+      "neg": "monochrome, greyscale, realistic",
+      "order": 420
+    },
+    "indie-webcomic-bw": {
+      "label": "Indie webcomic · B&W",
+      "tags": "monochrome, greyscale, simple grey tones, webcomic, clean lineart, simple background, expressive",
+      "prose": "drawn as an indie webcomic in black and white",
+      "neg": "color, colorful, sepia, realistic",
+      "order": 421
+    },
+    "saturday-cartoon-color": {
+      "label": "Saturday-morning cartoon · colour",
+      "tags": "cartoon, toon (style), western cartoon, thick outlines, simple shapes, exaggerated expression, rubber hose, flat colors, bright colors",
+      "prose": "drawn in full colour as a Saturday-morning cartoon",
+      "neg": "monochrome, greyscale, anime, manga, moe, realistic, detailed shading",
+      "order": 422
+    },
+    "saturday-cartoon-bw": {
+      "label": "Saturday-morning cartoon · B&W",
+      "tags": "monochrome, greyscale, lineart, flat grey fills, cartoon, toon (style), western cartoon, thick outlines, simple shapes, exaggerated expression, rubber hose",
+      "prose": "drawn as a Saturday-morning cartoon in black and white",
+      "neg": "color, colorful, sepia, anime, manga, moe, realistic, detailed shading",
+      "order": 423
+    },
+    "modern-cartoon-color": {
+      "label": "Modern animated cartoon · colour",
+      "tags": "cartoon, flat design, clean vector lineart, geometric shapes, animation still, expressive, flat colors, soft cel shading, colorful",
+      "prose": "drawn in full colour as a modern animated cartoon still",
+      "neg": "monochrome, greyscale, anime, manga, moe, realistic, sketch",
+      "order": 424
+    },
+    "modern-cartoon-bw": {
+      "label": "Modern animated cartoon · B&W",
+      "tags": "monochrome, greyscale, flat grey shading, cartoon, flat design, clean vector lineart, geometric shapes, animation still, expressive",
+      "prose": "drawn as a modern animated cartoon still in black and white",
+      "neg": "color, colorful, sepia, anime, manga, moe, realistic, sketch",
+      "order": 425
+    },
+    "storybook-watercolor-color": {
+      "label": "Storybook watercolor · colour",
+      "tags": "traditional media, children's book illustration, soft edges, whimsical, cute, paper texture, watercolor (medium), gentle colors",
+      "prose": "drawn in full colour as a children's storybook illustration",
+      "neg": "monochrome, greyscale, digital art, harsh lineart",
+      "order": 426
+    },
+    "storybook-watercolor-bw": {
+      "label": "Storybook watercolor · B&W",
+      "tags": "monochrome, greyscale, ink wash painting, grey washes, traditional media, children's book illustration, soft edges, whimsical, cute, paper texture",
+      "prose": "drawn as a children's storybook illustration in black and white",
+      "neg": "color, colorful, sepia, digital art, harsh lineart",
+      "order": 427
+    }
+  }
+}

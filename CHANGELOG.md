@@ -4,6 +4,29 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 
 ## Unreleased
 
+### Manga Studio integration: stories, comics, consistency, character LoRAs (49 workflows in all)
+Features ported from Mosberg's Manga Studio (a Python manga app) into Heroloom's drop-in content and browser app.
+- **28 manga, comic and cartoon art styles**, each in black & white and colour (classic manga, seinen, shonen,
+  shoujo, chibi, webtoon, superhero, golden age, noir, ligne claire, indie webcomic, Saturday-morning and modern
+  cartoon, storybook watercolor). There are also storyboard shot sizes (extreme close-up, medium close-up, wide,
+  establishing), camera angles (bird's eye, worm's eye, over the shoulder, from behind, profile) and a "No panels /
+  lettering" negative preset.
+- **Story tasks** for LM Studio: comic page script, story outline (✍ writes any beat as a page), panel lettering,
+  character voice sheet, and a continuity check with a multi-line input.
+- **Vision tasks**: a likeness check scores the newest render 0–10 against the sprite. Describe a reference image turns
+  a picture into an identity sheet, and ✦ then designs the sprite character from it. Tasks can attach images
+  (`images`), put 🔊 on any field (`speak`) and chain into another task (`then`).
+- **Comic pages**: ▶ renders every panel of a script with its framing, camera, expression and location. 🔊 voices the
+  page with Voicebox, using a narrator voice and Manga Studio's delivery per bubble type, joined into one WAV. The
+  new **📖 Comic** tab lays the page out with speech, thought, shout, whisper and narration bubbles and SFX. It
+  supports right-to-left reading, bundled OFL lettering fonts and true-greyscale B&W, and exports PNG and CBZ.
+- **Character LoRA**: the ComfyUI tab renders a captioned training set in varied shots, angles and expressions.
+  You curate it and download a kohya dataset. `npm run lora:train` (kohya sd-scripts, SDXL, sized for 8 GB) trains
+  it and installs the LoRA into ComfyUI.
+- **8 workflows**: face detail (Impact Pack FaceDetailer), likeness lock (IPAdapter face + face detail), DMD2 fast +
+  face detail, B&W manga (true greyscale), sketch → illustration (anime lineart guide), depth guide (Depth Anything
+  V2), plus utilities to fix faces and convert to greyscale.
+
 ### Speech, songs and sound: Voicebox, YuE 2, Stable Audio (41 workflows in all)
 - **Voicebox** (local voice studio) in the LM Studio tab: pick a voice or design one from the character, a 🔊 button
   for every Voice lines result (its voice direction becomes the delivery instruction), and free text to speak. Speech

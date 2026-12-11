@@ -21,6 +21,7 @@ This file explains how to pick up the work again.
 
 | Area | State |
 | --- | --- |
+| **Manga Studio integration** (2026-12-11) | Done. Ported from `..\..\AI\manga_studio` (Python app, not a git repo): see "Manga Studio integration" below |
 | Sprite → description / SD prompts / card / JSON / credits | Done. 657 LPC assets; all content is drop-in files under `content/` |
 | Derived sprites (`npm run sprites`) | 120 extra animation sheets in `generated/`: head accessories, tails, wings, held weapons (bow walk uses the carry pose) |
 | LM Studio tasks | 8 tasks: design from concept (catalog-constrained, feature recall checked), describe, SD prompt, persona, voice lines, outfit variants, gear lore, custom |
@@ -32,7 +33,7 @@ This file explains how to pick up the work again.
 | Renders gallery | Shows images and plays video and audio. Any render can become the reference image, pose or end frame |
 | GitHub | Pushed to `main`; Pages deploy green |
 
-That is **41 workflows** in all, each rendered at least once on the reference PC and checked. Images and video
+That is **49 workflows** in all (41 + 8 from Manga Studio), each rendered at least once on the reference PC and checked. Images and video
 frames were checked by eye. Audio was checked for length, loudness and its spectrogram. Timings are in
 [workflows/README.md](workflows/README.md).
 
@@ -40,10 +41,11 @@ frames were checked by eye. Audio was checked for length, loudness and its spect
 
 ```
 npm start                          # serve on :5173 (leave running)
-npm run validate                   # content + all 41 workflows vs. live ComfyUI
+npm run validate                   # content + all 49 workflows vs. live ComfyUI
 npm test                           # generator smoke test
 npm run test:ui                    # headless Chrome end-to-end
 npm run test:ui -- --render --video --audio --design --voice   # also needs ComfyUI, LM Studio, Voicebox
+npm run test:ui -- --voice --comic # Manga Studio flow: script → panel renders → comic page → voiced page → training set
 npm run validate:run               # renders every workflow once (long: video takes minutes each)
 ```
 
@@ -59,6 +61,30 @@ when it was added.
   ~1 MB/s; this fetches ~750 Mbit/s.
 - `scripts/derive_sprites.py`, `scripts/lm-setup.mjs`, `brand/make_brand.py`: see the README.
 
+## Manga Studio integration
+
+What came over from Manga Studio and where it lives:
+
+| Manga Studio feature | In Heroloom |
+| --- | --- |
+| 14 art styles × B&W / colour (`PRESETS` in `static/app.js`) | `content/styles/manga-comics.json` (28 styles); shots and angles in `content/framings/manga-shots.json` and `content/cameras/manga-angles.json` |
+| Script, outline, page text, continuity and voice prompts (`ms/story.py`) | LLM tasks `comic-page`, `story-outline`, `panel-lettering`, `continuity-check`, `character-voice` |
+| Likeness check and describe reference (vision, `ms/story.py`) | LLM tasks `likeness-check`, `describe-reference` (new task fields `images`, `speak`, `then`) |
+| Panels from the script, page editor, lettering fonts, B&W pages, CBZ export (`static/pages.js`, `ms/export.py`) | `app/story.js` (panel → state), the script view in the AI tab, the 📖 Comic tab (`app/comic.js`), `app/fonts/` |
+| VoiceBox chapter voicing with a delivery per bubble type and a narrator (`ms/voicebox.py`, `ms/audio.py`) | 🔊 Voice the page, plus a narrator voice in the Voicebox section (`app/wav.js` joins the clips) |
+| Face detail, ⚡ fast mode, ControlNet preprocessors, greyscale (`ms/comfy.py`) | 8 workflows in `scripts/gen_workflows.py`, plus Face detail and True greyscale checkboxes for the built-in graph |
+| Character LoRA training set and kohya training (`ms/lora_train.py`) | ComfyUI tab → Character LoRA training set (`trainVariants` in `app/story.js`, dataset zip from `app/zip.js`) and `scripts/lora_train.py` (`npm run lora:train`) |
+
+Not ported: multi-character panels with regional prompts and per-character IPAdapter masks (Heroloom has one
+character at a time), Manga Studio's project files and backups, PDF export, MP4 export, and the LM Studio model
+manager (Heroloom has `npm run lm:setup`, and now marks vision models with 👁).
+
+Verified on the reference PC (2026-12-11): `npm run validate` (49 workflows), `npm test`, `npm run test:ui`, and
+`test:ui --voice --comic`: a 5-panel script, 5 panel renders, a 1600×2263 page, a 21 s voiced page from 6 lines and a
+4-image training set. The 8 new workflows rendered via `validate:run`. The built-in graph with Face detail + True
+greyscale rendered neutral grey (0 channel spread). `npm run lora:train` trained a 20-step test LoRA from a 10-image
+set in 1.8 min. The vision tasks `likeness-check` and `describe-reference` were run against Qwen3.5 9B in LM Studio.
+
 ## Known limits
 
 - **LTX first + last frame** reaches the end frame but can cut to it rather than morph. Wan 2.2 14B first + last
@@ -71,6 +97,11 @@ when it was added.
 - **GitHub Pages** deploys sometimes fail with a GitHub-side HTTP 500. Re-run the failed job
   (`gh run rerun <id> --failed`).
 - **Line endings:** Git prints LF→CRLF warnings on commit. They are harmless.
+
+- **Comic tab** bubble placement is automatic (stacked from the top, alternating sides in reading order). There is no
+  drag-to-move like Manga Studio's page editor yet.
+- **Comic scripts** come from small local models: Qwen3.5 9B sometimes slips a Chinese word into a panel. Read the
+  script before rendering.
 
 ## Ideas for next steps
 

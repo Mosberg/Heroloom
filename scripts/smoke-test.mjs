@@ -8,6 +8,9 @@ import { taskList, taskVars, buildTaskRequest } from "../app/llm-tasks.js";
 import { keyColors } from "../app/model.js";
 import { designGaps } from "../app/llm-design.js";
 import { describe, buildPrompts, characterJSON, characterCard, credits, describeItem } from "../app/generator.js";
+import { SHOTS, ANGLES, panelPrompts, cleanScript, scriptLines, deliveryFor, trainVariants, datasetToml } from "../app/story.js";
+import { joinWavs, encodeWav, parseWav } from "../app/wav.js";
+import { makeZip } from "../app/zip.js";
 
 const { cat, ix, content } = loadAll();
 let failures = 0;
@@ -114,6 +117,57 @@ for (const t of taskList()) {
   if (/\{\{|\}\}/.test(user)) fail(`llm-tasks → ${t.id}: unrendered template syntax`);
   if (t.output === "json" && !req.schema) fail(`llm-tasks → ${t.id}: json task without schema`);
   if (!req.messages[0].content) fail(`llm-tasks → ${t.id}: empty system prompt`);
+}
+// task extras: images / speak / then must point at real things
+for (const t of taskList()) {
+  if (t.then && !V.LLM_TASKS[t.then.task]) fail(`llm-tasks → ${t.id}: then.task "${t.then.task}" does not exist`);
+  if (t.then && V.LLM_TASKS[t.then.task] && !V.LLM_TASKS[t.then.task].input) fail(`llm-tasks → ${t.id}: then.task "${t.then.task}" takes no input`);
+  const props = typeof t.schema === "object" ? t.schema.properties || {} : null;
+  if (props) for (const f of [...(t.speak || []), ...(t.then ? [t.then.field.split("[].")[0]] : [])]) if (!props[f]) fail(`llm-tasks → ${t.id}: field "${f}" is not in the schema`);
+  if (t.images?.length) {
+    const req = buildTaskRequest(ix, t, taskVars(ix, base, outB, { input: "x", structured: true }), "", t.images.map(() => "data:image/png;base64,AA=="));
+    if (!Array.isArray(req.messages[1].content) || req.messages[1].content.length !== t.images.length + 1) fail(`llm-tasks → ${t.id}: images not attached`);
+  }
+}
+// 6. story (app/story.js): every script shot / angle maps to real content, and a panel renders cleanly
+for (const [k, id] of Object.entries(SHOTS)) if (!V.FRAMINGS[id]) fail(`story SHOTS → "${k}": framing ${id} missing`);
+for (const [k, id] of Object.entries(ANGLES)) if (!V.CAMERAS[id]) fail(`story ANGLES → "${k}": camera ${id} missing`);
+const comicTask = V.LLM_TASKS["comic-page"];
+if (comicTask) {
+  const ps = comicTask.schema.properties.panels.items.properties;
+  for (const sh of ps.shot.enum) if (!SHOTS[sh]) fail(`comic-page shot "${sh}" has no framing`);
+  for (const an of ps.angle.enum) if (!ANGLES[an]) fail(`comic-page angle "${an}" has no camera`);
+}
+{
+  const script = cleanScript({ title: "T", panels: [
+    { shot: "close-up", angle: "low angle", desc: "rain on the window", expression: "narrowed eyes", action: "drawing a sword", location: "a dark alley", bubbles: [{ speaker: "", type: "narration", text: "Midnight." }, { speaker: "Hero", type: "shout", text: "Stop!" }, { speaker: "x", type: "speech", text: "  " }], sfx: ["KRAK", ""] },
+    { shot: "nonsense", angle: "", desc: "", bubbles: [], sfx: [] }] });
+  if (script.panels[0].bubbles.length !== 2 || script.panels[0].sfx.length !== 1) fail("cleanScript: empty bubbles / sfx not dropped");
+  const { state: ps, prompts } = panelPrompts(ix, base, script.panels[0]);
+  if (ps.scene.framing !== "portrait" || ps.scene.camera !== "low" || ps.scene.bgCustom !== "a dark alley") fail("panelState: shot / angle / location not mapped");
+  if (!prompts.positive.includes("drawing a sword") || !prompts.positive.includes("dark alley") || JUNK.test(prompts.positive)) fail(`panelPrompts: ${prompts.positive}`);
+  if (base.scene.framing !== defaultState(ix).scene.framing) fail("panelState mutated the base state");
+  const lines = scriptLines(script, "Hero");
+  if (lines.length !== 2 || !lines[0].narrator || lines[1].narrator) fail("scriptLines: narrator detection");
+  if (!deliveryFor("whisper", "gravelly").includes("whispering")) fail("deliveryFor: whisper hint missing");
+}
+{
+  const vs = trainVariants(ix, base, 12, "hero_hl");
+  if (vs.length !== 12 || new Set(vs.map((v) => v.caption)).size < 10) fail("trainVariants: too few distinct variations");
+  for (const v of vs) {
+    if (!v.caption.startsWith("hero_hl, ")) fail(`trainVariants caption: ${v.caption}`);
+    const pp = buildPrompts(ix, v.state, describe(ix, v.state));
+    if (JUNK.test(pp.positive) || !pp.positive.includes("solo")) fail(`trainVariants prompt: ${pp.positive}`);
+  }
+  if (!/num_repeats = 10/.test(datasetToml())) fail("datasetToml");
+}
+// 7. WAV joining and ZIP writing (pure helpers used by voicing and the dataset / CBZ downloads)
+{
+  const tone = (rate, sec) => Float32Array.from({ length: rate * sec }, (_, i) => 0.3 * Math.sin(i / 10));
+  const j = joinWavs([encodeWav(tone(24000, 1), 24000), encodeWav(tone(48000, 0.5), 48000)], { gapMs: 500 });
+  if (Math.abs(j.seconds - 2) > 0.01 || j.rate !== 24000 || parseWav(j.wav).samples.length !== 48000) fail(`joinWavs: ${j.seconds}s @ ${j.rate}`);
+  const z = makeZip([{ name: "a.txt", data: "hello" }]);
+  if (z[0] !== 0x50 || z[1] !== 0x4b || z.length !== 30 + 5 + 5 + 46 + 5 + 22) fail("makeZip: bad layout");
 }
 console.log(`content: ${Object.entries(content.stats).map(([k, v]) => `${v} ${k}`).join(", ")}`);
 

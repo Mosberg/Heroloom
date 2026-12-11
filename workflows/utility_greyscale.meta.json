@@ -1,0 +1,20 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Utility · true greyscale (B&W manga print)",
+  "description": "Converts %REF_IMAGE% to neutral greyscale (luma), like Manga Studio's B&W pages. No diffusion, under a second.",
+  "family": "zimage",
+  "mode": "txt2img",
+  "tags": [
+    "utility",
+    "black and white"
+  ],
+  "order": 915,
+  "images": {
+    "REF_IMAGE": {
+      "label": "Image to convert",
+      "hint": "A render (👤 in Renders) or an upload."
+    }
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

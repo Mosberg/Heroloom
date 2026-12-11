@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Animagine DMD2 · fast with face detail",
+  "description": "Manga Studio's ⚡ fast mode: DMD2 LoRA, 8 steps of Euler a + sgm_uniform at CFG 1 (3–4× faster than 28 steps), with the face-detail pass at the same speed. CFG 1 ignores the negative prompt.",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "fast",
+    "dmd2",
+    "face detail",
+    "sdxl"
+  ],
+  "order": 125,
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 8,
+    "cfg": 1
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "loras": [
+      "dmd2_sdxl_4step_lora_fp16.safetensors"
+    ],
+    "ultralytics": [
+      "bbox/face_yolov8m.pt"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

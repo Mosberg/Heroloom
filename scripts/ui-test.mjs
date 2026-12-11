@@ -1,6 +1,6 @@
 // Heroloom · © 2026 Mosberg (https://github.com/Mosberg) · MIT License
 // Headless-Chrome UI test over the DevTools protocol (no dependencies).
-//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video] [--audio] [--voice]
+//   node serve.mjs &   then   node scripts/ui-test.mjs [--render] [--design] [--video] [--audio] [--voice] [--comic]
 // Screenshots go to data/ui-*.png.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -56,7 +56,7 @@ try {
     const vis = await ev(`!document.querySelector('[data-pane="${t}"]').hidden && document.querySelector('[data-pane="${t}"]').childElementCount > 0`);
     vis ? ok(`editor tab ${t}`) : bad(`editor tab ${t} empty`);
   }
-  for (const t of ["desc", "pos", "neg", "params", "tags", "card", "json", "credits", "ai", "renders"]) {
+  for (const t of ["desc", "pos", "neg", "params", "tags", "card", "json", "credits", "ai", "renders", "comic"]) {
     await click(`[data-tabs="output"] [data-tab="${t}"]`); await sleep(100);
     const n = await ev(`document.querySelector("#out-body").textContent.length`);
     n > 0 ? ok(`output tab ${t} (${n} chars)`) : bad(`output tab ${t} empty`);
@@ -90,7 +90,12 @@ try {
   // LM tasks from content/llm-tasks
   await click(`[data-tabs="editor"] [data-tab="lmstudio"]`); await sleep(200);
   const taskIds = await ev(`[...document.querySelectorAll("#pane-lmstudio [data-task]")].map(b=>b.dataset.task).join(",")`);
-  taskIds.split(",").length >= 8 ? ok(`LM tasks from content: ${taskIds}`) : bad(`LM tasks: ${taskIds}`);
+  taskIds.split(",").length >= 15 ? ok(`LM tasks from content: ${taskIds}`) : bad(`LM tasks: ${taskIds}`);
+  (await ev(`document.querySelector('#pane-lmstudio textarea[data-task-input="continuity-check"]') !== null`)) ? ok("multi-line task input (continuity check)") : bad("continuity check has no textarea");
+  // Scene → art style offers the manga / comic styles in B&W and colour
+  await click(`[data-tabs="editor"] [data-tab="scene"]`); await sleep(200);
+  const mangaStyles = await ev(`[...document.querySelectorAll("#pane-scene option")].filter(o=>/· (B&W|colour)$/.test(o.textContent)).length`);
+  mangaStyles >= 28 ? ok(`${mangaStyles} manga / comic / cartoon styles`) : bad(`manga styles: ${mangaStyles}`);
 
   console.log("ComfyUI tab");
   await click(`[data-tabs="editor"] [data-tab="comfy"]`); await sleep(200);
@@ -159,6 +164,34 @@ try {
     await clickText("#pane-comfy .task", "Z-Image Turbo · transparent PNG"); await sleep(600);
     await clickText("#pane-comfy button", "Generate in ComfyUI");
     (await waitFor(`document.querySelectorAll(".gallery img").length > 1`, 240000)) ? ok("transparent workflow render arrived") : bad("transparent render missing");
+  }
+  if (args.includes("--comic")) { // LM Studio + ComfyUI (+ Voicebox for the voiced page): Manga Studio's flow
+    console.log("Comic page (script → panels → page → voices → training set)");
+    await click(`[data-tabs="editor"] [data-tab="comfy"]`); await sleep(200);
+    await clickText("#pane-comfy .task", "Animagine DMD2 · fast with face detail"); await sleep(800);
+    await click(`[data-tabs="editor"] [data-tab="lmstudio"]`); await sleep(200);
+    await ev(`(()=>{const i=document.querySelector('#pane-lmstudio [data-task-input="comic-page"]');i.value="he finds a wounded messenger at the border fort and reads the bloodied letter";i.dispatchEvent(new Event("input"))})()`);
+    await click('#pane-lmstudio button[data-task="comic-page"]');
+    (await waitFor(`document.querySelectorAll("#out-body .panel-row").length >= 3`, 300000)) ? ok(`comic script: ${await ev(`document.querySelectorAll("#out-body .panel-row").length`)} panels, ${await ev(`document.querySelectorAll("#out-body .bubble-line").length`)} bubbles`) : bad("comic script: " + (await ev(`document.querySelector("#out-body").textContent.slice(0,300)`)));
+    await shot("9-script");
+    const panels = await ev(`document.querySelectorAll("#out-body .panel-row").length`);
+    await clickText("#out-body button", "Render all");
+    (await waitFor(`document.querySelectorAll(".gallery img").length >= ${panels}`, 600000)) ? ok(`${panels} panels rendered`) : bad("panel renders missing: " + (await ev(`document.querySelectorAll(".gallery img").length`)));
+    await sleep(1500);
+    await click(`[data-tabs="output"] [data-tab="comic"]`);
+    (await waitFor(`document.querySelector("img.comic-page")?.naturalWidth > 1000`, 30000)) ? ok(`comic page drawn (${await ev(`document.querySelector("img.comic-page").naturalWidth`)}×${await ev(`document.querySelector("img.comic-page").naturalHeight`)}, ${await ev(`document.querySelector("#out-meta").textContent`)})`) : bad("comic page not drawn");
+    await ev(`document.querySelector("img.comic-page").scrollIntoView()`); await sleep(300); await shot("10-comic");
+    if (args.includes("--voice")) {
+      await click(`[data-tabs="output"] [data-tab="ai"]`); await sleep(300);
+      await clickText("#out-body button", "Voice the page");
+      (await waitFor(`/✓ voiced the page/.test(document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent || "")`, 600000)) ? ok(await ev(`document.querySelector("#pane-lmstudio [data-vb-status]").textContent`)) : bad("voice page: " + (await ev(`document.querySelector("#pane-lmstudio [data-vb-status]")?.textContent`)));
+    }
+    // LoRA training set: 4 varied renders with captions
+    await click(`[data-tabs="editor"] [data-tab="comfy"]`); await sleep(200);
+    await ev(`(()=>{const f=[...document.querySelectorAll("#pane-comfy .field")].find(x=>x.firstChild.textContent==="Images");const i=f.querySelector("input");i.value="4";i.dispatchEvent(new Event("change"))})()`);
+    if (!(await clickText("#pane-comfy button", "Generate 4 training images"))) bad("no “Generate 4 training images” button");
+    (await waitFor(`document.querySelectorAll("#pane-comfy .train-item").length >= 4`, 600000)) ? ok(`training set: ${await ev(`document.querySelectorAll("#pane-comfy .train-item").length`)} images, caption “${await ev(`document.querySelector("#pane-comfy .train-item textarea").value`)}”`) : bad("training set: " + (await ev(`document.querySelectorAll("#pane-comfy .train-item").length`)));
+    await ev(`document.querySelector("#pane-comfy .train-grid")?.scrollIntoView()`); await sleep(300); await shot("11-trainset");
   }
   if (args.includes("--design")) {
     await click(`[data-tabs="editor"] [data-tab="lmstudio"]`); await sleep(200);

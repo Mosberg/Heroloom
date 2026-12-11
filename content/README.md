@@ -95,8 +95,11 @@ CHARACTER SHEET:
 | `output` | `text` streams prose. `json` uses structured output with `schema` |
 | `schema` | A JSON Schema object, or `"$design"` for the catalog-constrained design schema |
 | `join` | For json: fields joined as paragraphs into text. With structured output off, the task falls back to prose |
-| `apply` | `none` · `description` (becomes the AI description) · `prompts` (`{positive, negative}` become the AI prompts) · `persona` (shown with an *Apply* button) · `identity` (name/role/personality/marks/backstory applied at once) · `design` (equips catalog items; needs `"$design"`) |
-| `input` | `{ "label", "placeholder" }` adds a text box. Its value is `{{input}}` |
+| `apply` | `none` · `description` (becomes the AI description) · `prompts` (`{positive, negative}` become the AI prompts) · `persona` (shown with an *Apply* button) · `identity` (name/role/personality/marks/backstory applied at once) · `design` (equips catalog items; needs `"$design"`) · `script` (a comic page `{ title, summary, panels: [{ shot, angle, desc, expression, action, location, bubbles: [{ speaker, type, text }], sfx }] }`: each panel gets ▶ Render, each bubble 🔊, and the page goes to the 📖 Comic tab. `shot` / `angle` values are listed in `app/story.js` → `SHOTS` / `ANGLES`) |
+| `input` | `{ "label", "placeholder", "multiline"? }` adds a text box (`multiline: true` = a text area for pasted scripts). Its value is `{{input}}` |
+| `images` | Images sent with the request, for vision models: `render` (newest render), `sprite` (the sprite preview), `ref` (the ComfyUI reference image `%REF_IMAGE%`). The button tells the user when one is missing |
+| `speak` | Result fields that get a 🔊 Voicebox button. A field can be a string, a list of strings, or a list of `{ speaker, type, text }` bubbles (whisper / shout / thought / narration add their own delivery) |
+| `then` | `{ "task", "field", "label" }`: a button that runs another task with one result field as its input. `"outline[].beat"` puts a button on every item of a list |
 | `system`, `temperature`, `maxTokens` | Per-task overrides |
 
 **Template variables:** `{{sheet}}` (character sheet JSON), `{{description}}`, `{{summary}}`, `{{positive}}`,

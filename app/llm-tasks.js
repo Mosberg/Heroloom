@@ -60,15 +60,19 @@ export function taskVars(ix, state, out, { input = "", structured = true } = {})
   };
 }
 
-/** task + vars → { messages, schema, temperature?, maxTokens?, forceStructured } */
-export function buildTaskRequest(ix, task, vars, systemOverride = "") {
+/**
+ * task + vars → { messages, schema, temperature?, maxTokens?, forceStructured }
+ * images: data URLs for the task's `images` (vision models), attached after the text in that order.
+ */
+export function buildTaskRequest(ix, task, vars, systemOverride = "", images = []) {
   const system = task.system || systemOverride || V.CONTENT.system || DEFAULT_SYSTEM;
   const user = V.renderTemplate(task.template || "{{input}}\n\nCHARACTER SHEET:\n{{sheet}}", vars);
   let schema = task.output === "json" ? (task.schema === "$design" ? designSchema(ix) : task.schema) : undefined;
   // a json task with `join` degrades to free prose when structured output is switched off
   if (schema && task.join && !vars.structured) schema = undefined;
+  const content = images.length ? [{ type: "text", text: user }, ...images.map((url) => ({ type: "image_url", image_url: { url } }))] : user;
   return {
-    messages: [{ role: "system", content: system }, { role: "user", content: user }],
+    messages: [{ role: "system", content: system }, { role: "user", content }],
     schema,
     forceStructured: task.schema === "$design",
     temperature: task.temperature, maxTokens: task.maxTokens,

@@ -557,3 +557,177 @@ yue("yue_2_bard_ballad", "medieval folk ballad, warm male tenor vocal, lute, fid
                    "on vocals and song structure. Length is the 'Duration (seconds)' node (a maximum: the song can end earlier).",
     "tags": ["music", "audio", "yue", "vocals"], "order": 660})
 print("yue ok")
+
+
+# ------------------------------------------------------------------ SDXL consistency, manga and guide images
+# Ported from Manga Studio's graph builder (FaceDetailer pass, DMD2 fast mode, true-greyscale B&W, controlnet_aux
+# guide preprocessors). All on Animagine XL 4.0; FaceDetailer needs ComfyUI-Impact-Pack + Impact-Subpack and
+# models/ultralytics/bbox/face_yolov8m.pt, the guides need comfyui_controlnet_aux.
+ANIMAGINE = "animagine-xl-4.0-opt.safetensors"
+UNION_CN = "xinsir-controlnet-union-sdxl-promax.safetensors"
+FACE_REQ = {"ultralytics": ["bbox/face_yolov8m.pt"]}
+IPA_REQ = {"ipadapter": ["ip-adapter-plus-face_sdxl_vit-h.safetensors"], "clip_vision": ["CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors"]}
+FACE_IMAGES = {"REF_IMAGE": {"label": "Character / face reference", "hint": "A clear render of this character (Renders gallery → 👤) or a portrait. Best: one person, face visible, plain background."}}
+
+
+def sdxl_head(g, lora=None):
+    """checkpoint (+ optional LoRA) + CLIP skip 2 + prompts → (model, clip, vae, pos, neg)"""
+    ck = g.add("CheckpointLoaderSimple", "Animagine XL 4.0", ckpt_name=ANIMAGINE)
+    model, clip = G.o(ck), G.o(ck, 1)
+    if lora:
+        ln = g.add("LoraLoader", lora[0], lora_name=lora[1], strength_model=1, strength_clip=1, model=model, clip=clip)
+        model, clip = G.o(ln), G.o(ln, 1)
+    cs = g.add("CLIPSetLastLayer", "CLIP skip 2", clip=clip, stop_at_clip_layer=-2)
+    p = g.add("CLIPTextEncode", "Positive", text="%POSITIVE%", clip=G.o(cs))
+    n = g.add("CLIPTextEncode", "Negative", text="%NEGATIVE%", clip=G.o(cs))
+    return model, G.o(cs), G.o(ck, 2), G.o(p), G.o(n)
+
+
+def ipadapter(g, model, weight=0.75):
+    im = g.add("LoadImage", "Face / character reference (%REF_IMAGE%)", image="%REF_IMAGE%")
+    prep = g.add("PrepImageForClipVision", "Prep for CLIP Vision (face is usually at the top)", interpolation="LANCZOS", crop_position="top", sharpening=0.1, image=G.o(im))
+    ul = g.add("IPAdapterUnifiedLoader", "IPAdapter loader (PLUS FACE)", preset="PLUS FACE (portraits)", model=model)
+    ip = g.add("IPAdapterAdvanced", "IPAdapter (face)", weight=weight, weight_type="linear", combine_embeds="concat", start_at=0, end_at=1,
+               embeds_scaling="V only", model=G.o(ul), ipadapter=G.o(ul, 1), image=G.o(prep))
+    return G.o(ip)
+
+
+def sample(g, model, pos, neg, vae, steps=28, cfg=5, sampler="euler_ancestral", scheduler="normal"):
+    lat = g.add("EmptyLatentImage", "Empty Latent", width="%WIDTH%", height="%HEIGHT%", batch_size="%BATCH%")
+    k = g.add("KSampler", "KSampler", seed="%SEED%", steps=steps, cfg=cfg, sampler_name=sampler, scheduler=scheduler, denoise=1,
+              model=model, positive=pos, negative=neg, latent_image=G.o(lat))
+    return G.o(g.add("VAEDecode", "VAE Decode", samples=G.o(k), vae=vae))
+
+
+def face_detail(g, image, model, clip, vae, pos, neg, steps=20, cfg=5, sampler="euler_ancestral", scheduler="normal", denoise=0.4):
+    """Impact Pack FaceDetailer: every detected face is re-drawn in a 768 px crop (Manga Studio's settings)"""
+    det = g.add("UltralyticsDetectorProvider", "Face detector (YOLOv8m)", model_name="bbox/face_yolov8m.pt")
+    fd = g.add("FaceDetailer", "Face detail (re-draw faces at 768 px)", image=image, model=model, clip=clip, vae=vae,
+               guide_size=768, guide_size_for=True, max_size=1024, seed="%SEED%", steps=steps, cfg=cfg, sampler_name=sampler,
+               scheduler=scheduler, positive=pos, negative=neg, denoise=denoise, feather=5, noise_mask=True, force_inpaint=True,
+               bbox_threshold=0.5, bbox_dilation=10, bbox_crop_factor=3.0, sam_detection_hint="center-1", sam_dilation=0,
+               sam_threshold=0.93, sam_bbox_expansion=0, sam_mask_hint_threshold=0.7, sam_mask_hint_use_negative="False",
+               drop_size=24, bbox_detector=G.o(det), wildcard="", cycle=1)
+    return G.o(fd)
+
+
+def greyscale(g, image):
+    """true greyscale (Rec. 601 luma 0.299 R + 0.587 G + 0.114 B) from core nodes: no sepia or colour cast left"""
+    ch = {c: G.o(g.add("MaskToImage", f"{c} channel", mask=G.o(g.add("ImageToMask", f"{c} channel", image=image, channel=c)))) for c in ("red", "green", "blue")}
+    rg = g.add("ImageBlend", "R·0.299 + G·0.587", image1=ch["red"], image2=ch["green"], blend_factor=round(0.587 / 0.886, 4), blend_mode="normal")
+    return G.o(g.add("ImageBlend", "+ B·0.114 → greyscale", image1=G.o(rg), image2=ch["blue"], blend_factor=0.114, blend_mode="normal"))
+
+
+def save(g, image, prefix="%PREFIX%"):
+    g.add("SaveImage", "Save Image", filename_prefix=prefix, images=image)
+
+
+def sdxl_face_detail():
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g)
+    save(g, face_detail(g, sample(g, model, pos, neg, vae), model, clip, vae, pos, neg))
+    write("sdxl_face_detail", g, {
+        "name": "Animagine · face detail pass",
+        "description": "Animagine XL plus Manga Studio's face-detail pass: every face the YOLOv8 detector finds is re-drawn in a 768 px crop at denoise 0.4, so faces stay sharp in full-body and wide shots.",
+        "family": "illustrious", "mode": "txt2img", "tags": ["anime", "sdxl", "face detail", "quality"], "order": 115,
+        "recommended": {"width": 832, "height": 1216, "steps": 28, "cfg": 5},
+        "requires": {"checkpoints": [ANIMAGINE], **FACE_REQ}, "overrideSampling": False})
+
+
+def sdxl_likeness_lock():
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g)
+    m = ipadapter(g, model, 0.8)
+    save(g, face_detail(g, sample(g, m, pos, neg, vae), m, clip, vae, pos, neg))
+    write("sdxl_likeness_lock", g, {
+        "name": "Animagine · likeness lock (IPAdapter face + face detail)",
+        "description": "Manga Studio's consistency stack: IPAdapter Plus-Face (0.8) reads %REF_IMAGE% on the whole render and again inside the face-detail pass, so the face matches your reference in every pose and outfit. Use it for a story's panels and for LoRA training sets.",
+        "family": "illustrious", "mode": "txt2img", "tags": ["ipadapter", "consistency", "face detail", "anime", "sdxl"], "order": 165,
+        "recommended": {"width": 832, "height": 1216, "steps": 28, "cfg": 5},
+        "requires": {"checkpoints": [ANIMAGINE], **IPA_REQ, **FACE_REQ}, "images": FACE_IMAGES, "overrideSampling": False})
+
+
+def sdxl_dmd2_face_detail():
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g, ("DMD2 4-step LoRA", "dmd2_sdxl_4step_lora_fp16.safetensors"))
+    img = sample(g, model, pos, neg, vae, steps=8, cfg=1, sampler="euler_ancestral", scheduler="sgm_uniform")
+    save(g, face_detail(g, img, model, clip, vae, pos, neg, steps=8, cfg=1, sampler="euler_ancestral", scheduler="sgm_uniform", denoise=0.35))
+    write("sdxl_dmd2_face_detail", g, {
+        "name": "Animagine DMD2 · fast with face detail",
+        "description": "Manga Studio's ⚡ fast mode: DMD2 LoRA, 8 steps of Euler a + sgm_uniform at CFG 1 (3–4× faster than 28 steps), with the face-detail pass at the same speed. CFG 1 ignores the negative prompt.",
+        "family": "illustrious", "mode": "txt2img", "tags": ["fast", "dmd2", "face detail", "sdxl"], "order": 125,
+        "recommended": {"width": 832, "height": 1216, "steps": 8, "cfg": 1},
+        "requires": {"checkpoints": [ANIMAGINE], "loras": ["dmd2_sdxl_4step_lora_fp16.safetensors"], **FACE_REQ}, "overrideSampling": False})
+
+
+def sdxl_manga_bw():
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g)
+    img = face_detail(g, sample(g, model, pos, neg, vae), model, clip, vae, pos, neg)
+    save(g, greyscale(g, img))
+    write("sdxl_manga_bw", g, {
+        "name": "Animagine · black & white manga",
+        "description": "For the B&W manga / comic styles (Scene → Art style · B&W): Animagine with the face-detail pass, then converted to true greyscale, the way Manga Studio prints its pages (no sepia or colour cast).",
+        "family": "illustrious", "mode": "txt2img", "tags": ["manga", "black and white", "face detail", "sdxl"], "order": 117,
+        "recommended": {"width": 832, "height": 1216, "steps": 28, "cfg": 5},
+        "requires": {"checkpoints": [ANIMAGINE], **FACE_REQ}, "overrideSampling": False})
+
+
+def sdxl_guide(name, pre_cls, pre_title, pre_inputs, cn_type, strength, end, meta):
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g)
+    im = g.add("LoadImage", "Guide image (%POSE_IMAGE%)", image="%POSE_IMAGE%")
+    hint = g.add(pre_cls, pre_title, image=G.o(im), resolution=1024, **pre_inputs)
+    g.add("PreviewImage", "Extracted guide", images=G.o(hint))
+    cl = g.add("ControlNetLoader", "ControlNet Union ProMax", control_net_name=UNION_CN)
+    ut = g.add("SetUnionControlNetType", f"Union type: {cn_type}", control_net=G.o(cl), type=cn_type)
+    ap = g.add("ControlNetApplyAdvanced", "Apply guide", positive=pos, negative=neg, control_net=G.o(ut), image=G.o(hint),
+               strength=strength, start_percent=0, end_percent=end, vae=vae)
+    save(g, sample(g, model, G.o(ap), G.o(ap, 1), vae))
+    write(name, g, {**meta, "family": "illustrious", "mode": "txt2img", "recommended": {"width": 832, "height": 1216, "steps": 28, "cfg": 5},
+                    "requires": {"checkpoints": [ANIMAGINE], "controlnet": [UNION_CN]}, "overrideSampling": False})
+
+
+def util_face_detail():
+    g = G()
+    model, clip, vae, pos, neg = sdxl_head(g)
+    im = g.add("LoadImage", "Image to fix (%REF_IMAGE%)", image="%REF_IMAGE%")
+    save(g, face_detail(g, G.o(im), model, clip, vae, pos, neg, denoise=0.35), "%PREFIX%_faces")
+    write("utility_face_detail", g, {
+        "name": "Utility · fix faces on an image (face detail)",
+        "description": "Re-draws every face in %REF_IMAGE% (a render or an upload) with Animagine and the character's prompt at denoise 0.35; the rest of the image is untouched.",
+        "family": "illustrious", "mode": "txt2img", "tags": ["utility", "face detail"], "order": 905,
+        "recommended": {"steps": 20, "cfg": 5},
+        "images": {"REF_IMAGE": {"label": "Image to fix", "hint": "A render (👤 in Renders) or an upload."}},
+        "requires": {"checkpoints": [ANIMAGINE], **FACE_REQ}, "overrideSampling": False})
+
+
+def util_greyscale():
+    g = G()
+    im = g.add("LoadImage", "Image (%REF_IMAGE%)", image="%REF_IMAGE%")
+    save(g, greyscale(g, G.o(im)), "%PREFIX%_bw")
+    write("utility_greyscale", g, {
+        "name": "Utility · true greyscale (B&W manga print)",
+        "description": "Converts %REF_IMAGE% to neutral greyscale (luma), like Manga Studio's B&W pages. No diffusion, under a second.",
+        "family": "zimage", "mode": "txt2img", "tags": ["utility", "black and white"], "order": 915,
+        "images": {"REF_IMAGE": {"label": "Image to convert", "hint": "A render (👤 in Renders) or an upload."}},
+        "overrideSampling": False})
+
+
+sdxl_face_detail()
+sdxl_likeness_lock()
+sdxl_dmd2_face_detail()
+sdxl_manga_bw()
+sdxl_guide("sdxl_controlnet_sketch", "AnimeLineArtPreprocessor", "Anime lineart from the sketch", {}, "canny/lineart/anime_lineart/mlsd", 0.8, 0.8, {
+    "name": "SDXL · sketch → illustration (lineart guide)",
+    "description": "Draw or upload a rough sketch (%POSE_IMAGE%): anime lineart is extracted from it and enforced with the xinsir Union ControlNet (0.8 until 80 %), so the composition follows your drawing and the prompt fills in the character.",
+    "tags": ["controlnet", "lineart", "sketch", "sdxl"], "order": 152,
+    "images": {"POSE_IMAGE": {"label": "Sketch / layout", "hint": "A sketch, a storyboard thumbnail or any image whose lines you want to keep. The extracted lineart shows in the gallery."}}})
+sdxl_guide("sdxl_controlnet_depth", "DepthAnythingV2Preprocessor", "Depth map (Depth Anything V2 small)", {"ckpt_name": "depth_anything_v2_vits.pth"}, "depth", 0.7, 0.7, {
+    "name": "SDXL · depth guide (composition from a photo)",
+    "description": "Takes the layout of %POSE_IMAGE% (a photo, a 3D blockout, an old render) as a Depth Anything V2 depth map and redraws it as the character with the xinsir Union ControlNet (0.7 until 70 %).",
+    "tags": ["controlnet", "depth", "sdxl"], "order": 154,
+    "images": {"POSE_IMAGE": {"label": "Layout image", "hint": "Any picture with the composition, pose and depth you want. The depth map shows in the gallery."}}})
+util_face_detail()
+util_greyscale()
+print("manga ok")

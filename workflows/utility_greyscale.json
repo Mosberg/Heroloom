@@ -1,0 +1,135 @@
+{
+  "1": {
+    "inputs": {
+      "image": "%REF_IMAGE%"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Image (%REF_IMAGE%)"
+    }
+  },
+  "2": {
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "channel": "red"
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "red channel"
+    }
+  },
+  "3": {
+    "inputs": {
+      "mask": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "red channel"
+    }
+  },
+  "4": {
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "channel": "green"
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "green channel"
+    }
+  },
+  "5": {
+    "inputs": {
+      "mask": [
+        "4",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "green channel"
+    }
+  },
+  "6": {
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "channel": "blue"
+    },
+    "class_type": "ImageToMask",
+    "_meta": {
+      "title": "blue channel"
+    }
+  },
+  "7": {
+    "inputs": {
+      "mask": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "MaskToImage",
+    "_meta": {
+      "title": "blue channel"
+    }
+  },
+  "8": {
+    "inputs": {
+      "image1": [
+        "3",
+        0
+      ],
+      "image2": [
+        "5",
+        0
+      ],
+      "blend_factor": 0.6625,
+      "blend_mode": "normal"
+    },
+    "class_type": "ImageBlend",
+    "_meta": {
+      "title": "R\u00b70.299 + G\u00b70.587"
+    }
+  },
+  "9": {
+    "inputs": {
+      "image1": [
+        "8",
+        0
+      ],
+      "image2": [
+        "7",
+        0
+      ],
+      "blend_factor": 0.114,
+      "blend_mode": "normal"
+    },
+    "class_type": "ImageBlend",
+    "_meta": {
+      "title": "+ B\u00b70.114 \u2192 greyscale"
+    }
+  },
+  "10": {
+    "inputs": {
+      "filename_prefix": "%PREFIX%_bw",
+      "images": [
+        "9",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  }
+}

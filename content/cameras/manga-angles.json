@@ -1,0 +1,12 @@
+{
+  "$schema": "../../schema/content/cameras.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Storyboard camera angles from Manga Studio.",
+  "entries": {
+    "birds-eye": { "label": "Bird's-eye view", "tags": "from above, bird's eye view", "order": 50 },
+    "worms-eye": { "label": "Worm's-eye view", "tags": "from below, worm's eye view, foreshortening", "order": 60 },
+    "over-shoulder": { "label": "Over the shoulder", "tags": "over the shoulder, from behind", "order": 70 },
+    "behind": { "label": "From behind", "tags": "from behind, back view", "order": 80 },
+    "profile": { "label": "Profile view", "tags": "profile, from side", "order": 90 }
+  }
+}

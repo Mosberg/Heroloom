@@ -46,9 +46,10 @@
         "prompts",
         "persona",
         "design",
-        "identity"
+        "identity",
+        "script"
       ],
-      "description": "What to do with the result."
+      "description": "What to do with the result. script = a comic page script ({ title, panels: [{ shot, angle, desc, expression, action, location, bubbles, sfx }] }): each panel can be rendered in ComfyUI, voiced with Voicebox and laid out on a comic page."
     },
     "input": {
       "type": "object",
@@ -60,11 +61,57 @@
         "placeholder": {
           "type": "string",
           "description": "Placeholder."
+        },
+        "multiline": {
+          "type": "boolean",
+          "description": "true = a multi-line text box (for pasting a script or long notes)."
         }
       },
       "required": [],
       "additionalProperties": false,
       "description": "Show a text input; its value is {{input}} in the template."
+    },
+    "images": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "render",
+          "sprite",
+          "ref"
+        ]
+      },
+      "description": "Images sent with the request (needs a vision model): render = newest image in Renders, sprite = the current sprite preview, ref = the ComfyUI reference image (%REF_IMAGE%). The task is skipped with a hint when an image is missing."
+    },
+    "speak": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Result fields that get a 🔊 button (Voicebox). A field may hold a string or a list of strings."
+    },
+    "then": {
+      "type": "object",
+      "properties": {
+        "task": {
+          "type": "string",
+          "description": "Id of the follow-up task."
+        },
+        "field": {
+          "type": "string",
+          "description": "Result field whose text becomes the follow-up task's input."
+        },
+        "label": {
+          "type": "string",
+          "description": "Button label."
+        }
+      },
+      "required": [
+        "task",
+        "field"
+      ],
+      "additionalProperties": false,
+      "description": "Offer a button that runs another task with one field of this result as its input."
     },
     "system": {
       "type": "string",

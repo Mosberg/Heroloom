@@ -28,6 +28,12 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `sdxl_ipadapter_face` | Animagine + IPAdapter Plus Face: keeps the face from `%REF_IMAGE%` | illustrious | 20 s |
 | `sdxl_pose_face_consistent` | **Same character, new pose**: IPAdapter face + ControlNet pose | illustrious | 37 s |
 | `sdxl_outpaint` | Extends `%REF_IMAGE%` left and right (edit the Pad node for other sides) | illustrious | 42 s |
+| `sdxl_face_detail` | Animagine + **face detail** pass: every face re-drawn at 768 px (Impact Pack FaceDetailer) | illustrious | 18 s |
+| `sdxl_likeness_lock` | **Likeness lock**: IPAdapter face from `%REF_IMAGE%` on the render and in the face-detail pass | illustrious | 17 s |
+| `sdxl_dmd2_face_detail` | DMD2 fast mode (8 steps, Euler a / sgm_uniform, CFG 1) + face detail | illustrious | 7 s |
+| `sdxl_manga_bw` | **B&W manga**: face detail, then true greyscale (luma), for the · B&W art styles | illustrious | ~18 s |
+| `sdxl_controlnet_sketch` | **Sketch → illustration**: anime lineart from `%POSE_IMAGE%` via the Union ControlNet | illustrious | 20 s |
+| `sdxl_controlnet_depth` | **Depth guide**: Depth Anything V2 map of `%POSE_IMAGE%` keeps the composition | illustrious | 15 s |
 | `qwen_image_2_1_edit` | **Edit an image** to match the description, keeping identity, pose and framing | qwen | 46 s |
 | `qwen_image_2_1_turnaround_sheet` | One image of the character → front / side / back reference sheet | qwen | 40 s |
 | `ltx_2_5_txt2video` | **Text → video with sound** (LTX-2.5 22B distilled, two stages) | ltx | 161 s for 2 s* |
@@ -49,6 +55,8 @@ the right prompt family, size, steps and mode. No rebuild is needed while `serve
 | `stable_audio_open_sfx` | **Sound effects**: the character's foley (steps, armour, gear) on Stable Audio Open 1.0 | – | 12 s for 10 s |
 | `utility_upscale_image` | Upscale `%REF_IMAGE%` ×2 with 4x-AnimeSharp, no diffusion | – | 5 s |
 | `utility_remove_background` | Cut `%REF_IMAGE%` out as an RGBA PNG (BiRefNet), no diffusion | – | 27 s incl. load |
+| `utility_face_detail` | Re-draw every face in `%REF_IMAGE%` (face detail at denoise 0.35), the rest untouched | – | a few s |
+| `utility_greyscale` | `%REF_IMAGE%` → neutral greyscale (B&W manga print), no diffusion | – | < 1 s |
 
 \* Video times are for a 2-second 512×768 clip, including model load (the default clip is 4 s; set *Duration (seconds)*
 and *Frame rate* in Node settings). LTX-2.5 needs about 31 GB of weights (transformer GGUF Q4_K_M 15.7 GB + Gemma 4 12B
@@ -153,6 +161,7 @@ The download URLs are the official ones referenced by ComfyUI's bundled template
 | `xinsir-controlnet-union-sdxl-promax.safetensors` | controlnet | https://huggingface.co/xinsir/controlnet-union-sdxl-1.0/resolve/main/diffusion_pytorch_model_promax.safetensors (rename) |
 | `ip-adapter-plus-face_sdxl_vit-h.safetensors` | ipadapter | https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus-face_sdxl_vit-h.safetensors |
 | `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` | clip_vision | https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors (rename) |
+| `face_yolov8m.pt` | ultralytics/bbox | https://huggingface.co/Bingsu/adetailer/resolve/main/face_yolov8m.pt |
 
 The background-removal nodes (`LoadBackgroundRemovalModel`, `RemoveBackground`) and the Z-Image ControlNet nodes
 (`ModelPatchLoader`, `ZImageFunControlnet`) are core ComfyUI nodes (0.4x+). Everything up to `qwen_image_2_1_txt2img`
@@ -160,8 +169,13 @@ needs no custom nodes. The reference-image workflows need two widely used node p
 
 | Pack | Used for | Workflows |
 | --- | --- | --- |
-| [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) | `OpenposePreprocessor`, `AnimeLineArtPreprocessor`, `CannyEdgePreprocessor` | all `*controlnet*`, `sdxl_pose_face_consistent` |
-| [ComfyUI_IPAdapter_plus](https://github.com/cubiq/ComfyUI_IPAdapter_plus) | `IPAdapterUnifiedLoader`, `IPAdapterAdvanced`, `PrepImageForClipVision` | `sdxl_ipadapter_face`, `sdxl_pose_face_consistent` |
+| [comfyui_controlnet_aux](https://github.com/Fannovel16/comfyui_controlnet_aux) | `OpenposePreprocessor`, `AnimeLineArtPreprocessor`, `CannyEdgePreprocessor`, `DepthAnythingV2Preprocessor` (downloads `depth_anything_v2_vits.pth` on first use) | all `*controlnet*`, `sdxl_pose_face_consistent` |
+| [ComfyUI_IPAdapter_plus](https://github.com/cubiq/ComfyUI_IPAdapter_plus) | `IPAdapterUnifiedLoader`, `IPAdapterAdvanced`, `PrepImageForClipVision` | `sdxl_ipadapter_face`, `sdxl_pose_face_consistent`, `sdxl_likeness_lock` |
+| [ComfyUI-Impact-Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack) + [Impact-Subpack](https://github.com/ltdrdata/ComfyUI-Impact-Subpack) | `FaceDetailer`, `UltralyticsDetectorProvider` (+ `face_yolov8m.pt` above) | `*face_detail*`, `sdxl_likeness_lock`, `sdxl_manga_bw` |
+
+The face-detail, B&W, sketch / depth and likeness-lock graphs come from Mosberg's Manga Studio and are generated by
+`scripts/gen_workflows.py` like the other hand-built workflows. `utility_greyscale` uses core nodes only (luma
+0.299 R + 0.587 G + 0.114 B from three channel masks and two blends).
 
 The video workflows use [ComfyUI-GGUF](https://github.com/city96/ComfyUI-GGUF) (`UnetLoaderGGUF`) for the LTX-2.5
 transformer; everything else in them is core ComfyUI. Their models (ComfyUI's built-in *LTX-2.5* video templates link

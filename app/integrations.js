@@ -40,7 +40,12 @@ export const LM_SYSTEM = "You are an expert character artist and prompt engineer
 // Task prompts live in content/llm-tasks/*.md (see app/llm-tasks.js). LM_SYSTEM is the fallback system prompt.
 
 export async function lmModels(cfg) {
-  // LM Studio's REST API (/api/v0) reports type & load state; fall back to the OpenAI route.
+  // LM Studio's native REST API (/api/v1, 0.4+) adds capabilities (vision); /api/v0 reports type & load state;
+  // fall back to the OpenAI route.
+  try {
+    const d = await req("lmstudio", cfg, "/api/v1/models");
+    if (Array.isArray(d?.models)) return d.models.filter((m) => m.type !== "embedding" && m.type !== "embeddings").map((m) => ({ id: m.key, loaded: (m.loaded_instances || []).length > 0, type: m.type, arch: m.architecture, ctx: m.max_context_length, vision: !!m.capabilities?.vision }));
+  } catch {}
   try {
     const d = await req("lmstudio", cfg, "/api/v0/models");
     if (Array.isArray(d?.data)) return d.data.filter((m) => m.type !== "embeddings").map((m) => ({ id: m.id, loaded: m.state === "loaded", type: m.type, arch: m.arch, ctx: m.max_context_length }));
@@ -148,7 +153,7 @@ export const COMFY_DEFAULTS = {
   url: "http://127.0.0.1:8188", proxy: LOCAL_PROXY, loader: "checkpoint", ckpt: "", unet: "", clip1: "", clip2: "", clipType: "flux", vae: "",
   clip: "", clipSingleType: "lumina2", shift: 3, overrideSampling: false, workflowFile: "", nodeOverrides: {}, images: {},
   weightDtype: "default", loras: [], sampler: "", scheduler: "", clipSkip: 1, batch: 1, mode: "txt2img", denoise: 0.65,
-  hires: false, hiresScale: 1.5, hiresDenoise: 0.45, prefix: "Heroloom", save: true, gpuShare: "auto", workflow: "builtin", customWorkflow: "", initBg: "#808080", initScale: 0.85,
+  hires: false, hiresScale: 1.5, hiresDenoise: 0.45, faceDetail: false, faceDenoise: 0.4, greyscale: false, prefix: "Heroloom", save: true, gpuShare: "auto", workflow: "builtin", customWorkflow: "", initBg: "#808080", initScale: 0.85,
 };
 
 /** A1111 sampler label → [comfy sampler_name, scheduler] */
@@ -291,7 +296,23 @@ export function buildWorkflow(c, p) {
     const up = node("LatentUpscaleBy", { samples, upscale_method: "nearest-exact", scale_by: +c.hiresScale }, "Hires upscale");
     samples = [node("KSampler", { model, positive: pos, negative: neg, latent_image: [up, 0], seed: +p.seed, steps: Math.max(8, Math.round(+p.steps / 2)), cfg: cfgScale, sampler_name: p.sampler, scheduler: p.scheduler, denoise: +c.hiresDenoise }, "Hires KSampler"), 0];
   }
-  const img = [node("VAEDecode", { samples, vae }, "VAE Decode"), 0];
+  let img = [node("VAEDecode", { samples, vae }, "VAE Decode"), 0];
+  // Manga Studio's face-detail pass: every detected face re-drawn in a 768 px crop (Impact Pack + Subpack, face_yolov8m.pt)
+  if (c.faceDetail) {
+    const det = node("UltralyticsDetectorProvider", { model_name: "bbox/face_yolov8m.pt" }, "Face detector");
+    img = [node("FaceDetailer", {
+      image: img, model, clip, vae, guide_size: 768, guide_size_for: true, max_size: 1024, seed: +p.seed, steps: Math.max(8, Math.round(+p.steps * 0.7)), cfg: cfgScale,
+      sampler_name: p.sampler, scheduler: p.scheduler, positive: pos, negative: neg, denoise: +c.faceDenoise || 0.4, feather: 5, noise_mask: true, force_inpaint: true,
+      bbox_threshold: 0.5, bbox_dilation: 10, bbox_crop_factor: 3, sam_detection_hint: "center-1", sam_dilation: 0, sam_threshold: 0.93, sam_bbox_expansion: 0,
+      sam_mask_hint_threshold: 0.7, sam_mask_hint_use_negative: "False", drop_size: 24, bbox_detector: [det, 0], wildcard: "", cycle: 1,
+    }, "Face detail"), 0];
+  }
+  // true greyscale (luma) from core nodes, for black & white manga styles
+  if (c.greyscale) {
+    const ch = Object.fromEntries(["red", "green", "blue"].map((k) => [k, [node("MaskToImage", { mask: [node("ImageToMask", { image: img, channel: k }, `${k} channel`), 0] }, `${k} channel`), 0]]));
+    const rg = node("ImageBlend", { image1: ch.red, image2: ch.green, blend_factor: 0.6625, blend_mode: "normal" }, "R·0.299 + G·0.587");
+    img = [node("ImageBlend", { image1: [rg, 0], image2: ch.blue, blend_factor: 0.114, blend_mode: "normal" }, "+ B·0.114 → greyscale"), 0];
+  }
   node(c.save ? "SaveImage" : "PreviewImage", c.save ? { images: img, filename_prefix: c.prefix || "Heroloom" } : { images: img }, c.save ? "Save Image" : "Preview Image");
   return wf;
 }

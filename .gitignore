@@ -11,3 +11,5 @@ node_modules/
 # partial downloads
 *.part
 __pycache__/
+# LoRA training work folders (npm run lora:train)
+lora/

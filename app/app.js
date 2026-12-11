@@ -9,7 +9,8 @@ import { describe, buildPrompts, characterJSON, characterCard, credits, creditsT
 import { renderFrame } from "./preview.js";
 
 import { $, $$, h, esc, clone, toast, copy, download, slug, field, sel, opts, txt, area, chk, seg, fill } from "./dom.js";
-import { initIntegrations, renderLMPane, renderComfyPane, renderAIOutput, renderRendersOutput, sizeControl } from "./integrations-ui.js";
+import { initIntegrations, renderLMPane, renderComfyPane, renderAIOutput, renderRendersOutput, sizeControl, comicSource } from "./integrations-ui.js";
+import { initComic, renderComicOutput } from "./comic.js";
 
 // ------------------------------------------------------------------ state
 let cat, ix, state;
@@ -145,6 +146,7 @@ async function boot() {
     showOutput: (t) => { ui.outTab = t; renderOutputs(); }, outTab: () => ui.outTab,
     rerenderPane: (name) => (name === "lmstudio" ? renderLMPane($("#pane-lmstudio")) : renderComfyPane($("#pane-comfy"))),
   });
+  initComic({ getState: () => state, renderAll }, comicSource);
   renderEditor();
   renderAll();
   loop();
@@ -536,6 +538,7 @@ function currentOutput() {
     case "credits": return { label: "credits", text: creditsText(credits(ix, state)), file: `${name}-CREDITS.txt` };
     case "ai": { const r = renderAIOutput(document.createElement("div")); return { label: "AI result", text: r.text, file: `${name}-ai.txt` }; }
     case "renders": { const r = renderRendersOutput(document.createElement("div")); return { label: r.label || "workflow", text: r.text, file: `${name}-${r.file || "workflow.json"}`, type: "application/json" }; }
+    case "comic": { const sc = comicSource().script; return { label: "comic script", text: sc ? JSON.stringify(sc, (k, v) => (k === "render" ? undefined : v), 2) : "", file: `${name}-comic-script.json`, type: "application/json" }; }
     default: return { label: "description", text: `${desc.summary}\n\n${desc.prose}`, file: `${name}-description.txt` };
   }
 }
@@ -543,7 +546,7 @@ function renderOutputs() {
   for (const b of $$('[data-tabs="output"] [data-tab]')) b.setAttribute("aria-selected", b.dataset.tab === ui.outTab);
   const body = $("#out-body");
   const { desc, prompts } = out;
-  const o = ["ai", "renders"].includes(ui.outTab) ? { text: "" } : currentOutput();
+  const o = ["ai", "renders", "comic"].includes(ui.outTab) ? { text: "" } : currentOutput();
   let meta = "";
   body.replaceChildren();
   if (ui.outTab === "desc") {
@@ -565,6 +568,8 @@ function renderOutputs() {
     meta = renderAIOutput(body).meta;
   } else if (ui.outTab === "renders") {
     meta = renderRendersOutput(body).meta;
+  } else if (ui.outTab === "comic") {
+    meta = renderComicOutput(body).meta;
   } else if (ui.outTab === "credits") {
     const list = credits(ix, state);
     body.append(h("p", { class: "legend", style: { marginTop: 0 }, text: "Attribution for the sprite assets this character uses (required by CC-BY / CC-BY-SA / OGA-BY / GPL if you redistribute the sprites)." }),

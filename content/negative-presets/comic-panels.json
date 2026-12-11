@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schema/content/negative-presets.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "From Manga Studio: comic and manga styles tempt the model to draw its own panels and lettering. Tick this when you want one clean illustration.",
+  "entries": {
+    "panels": { "label": "No panels / lettering", "tags": "4koma, multiple panels, comic panels, panel border, speech bubble, english text, sound effects text", "order": 35 }
+  }
+}

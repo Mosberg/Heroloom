@@ -50,6 +50,7 @@
     "brand": "python brand/make_brand.py",
     "lm:setup": "node scripts/lm-setup.mjs",
     "sprites": "python scripts/derive_sprites.py",
-    "workflows:gen": "python scripts/gen_workflows.py workflows"
+    "workflows:gen": "python scripts/gen_workflows.py workflows",
+    "lora:train": "python scripts/lora_train.py"
   }
 }

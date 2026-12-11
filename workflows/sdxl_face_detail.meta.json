@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/workflow-meta.schema.json",
+  "name": "Animagine · face detail pass",
+  "description": "Animagine XL plus Manga Studio's face-detail pass: every face the YOLOv8 detector finds is re-drawn in a 768 px crop at denoise 0.4, so faces stay sharp in full-body and wide shots.",
+  "family": "illustrious",
+  "mode": "txt2img",
+  "tags": [
+    "anime",
+    "sdxl",
+    "face detail",
+    "quality"
+  ],
+  "order": 115,
+  "recommended": {
+    "width": 832,
+    "height": 1216,
+    "steps": 28,
+    "cfg": 5
+  },
+  "requires": {
+    "checkpoints": [
+      "animagine-xl-4.0-opt.safetensors"
+    ],
+    "ultralytics": [
+      "bbox/face_yolov8m.pt"
+    ]
+  },
+  "overrideSampling": false,
+  "author": "Mosberg (https://github.com/Mosberg)"
+}

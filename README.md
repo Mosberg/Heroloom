@@ -45,8 +45,26 @@ card, JSON export ([schema](schema/character.schema.json)), per-character **asse
 - Outfit variants.
 - Gear lore.
 - Custom instructions.
+- **Stories** (from Manga Studio): **comic page script**, story outline (✍ turns any beat into a page), panel
+  lettering, character voice sheet, and a continuity check for pasted scripts.
+- **Vision**: a **likeness check** that scores the newest render 0–10 against the sprite, and **describe a reference
+  image**, which turns any picture into an identity sheet and then designs the matching sprite character.
 
 Every task is a Markdown file you can edit or add to.
+
+**Comics** (from Manga Studio). The *Comic page script* task writes a 4–5 panel page starring the character, with
+shot sizes, camera angles, expressions, speech, thought, shout, whisper and narration bubbles, and sound effects.
+▶ renders every panel in ComfyUI with that panel's framing, camera, expression and location. 🔊 voices the page with
+Voicebox, with a narrator voice and a delivery per bubble type, joined into one WAV. The **📖 Comic** tab lays the
+panels out on a manga or comic page: layouts, right-to-left or left-to-right reading, bundled lettering fonts,
+true-greyscale B&W. Export it as PNG or CBZ. There are 28 **manga, comic and cartoon art styles** (classic manga,
+shonen, shoujo, seinen, webtoon, superhero, golden age, noir, ligne claire, Saturday-morning cartoon, storybook…),
+each in black & white and in colour.
+
+**Character LoRA** (from Manga Studio). The ComfyUI tab renders a **training set**: the character in varied shots,
+angles, expressions and backgrounds, captioned so that the trigger word absorbs the identity. Untick the images that
+drifted and download the dataset. `npm run lora:train` trains it with kohya sd-scripts (SDXL, sized for 8 GB) and
+installs the LoRA into ComfyUI.
 
 **Voicebox** (speech). Connect [Voicebox](https://voicebox.sh), a local voice studio (Qwen3-TTS, Kokoro, Chatterbox…),
 in the LM Studio tab and pick a voice, or let **✦ Design a voice for this character** create one from the character
@@ -55,14 +73,14 @@ type any line to speak. The task's voice direction is sent as the delivery instr
 Renders gallery as a WAV. This needs the local server (`npm start`): Voicebox refuses direct calls from other web pages.
 
 **ComfyUI.** Built-in graphs (checkpoint, Flux, Z-Image) with LoRAs, hires and img2img from the sprite. There are
-**41 ready workflows** (images, edits, utilities, **video**: LTX-2.5 with sound and Wan 2.2, **music**: ACE-Step 1.5, YuE 2 and Stable Audio 3, and **sound**: ambience and foley), each a one-click preset, and an editor for every input of every node. Reference images
+**49 ready workflows** (images, edits, utilities, **video**: LTX-2.5 with sound and Wan 2.2, **music**: ACE-Step 1.5, YuE 2 and Stable Audio 3, and **sound**: ambience and foley), each a one-click preset, and an editor for every input of every node. Reference images
 (pose, face, video start and end frames) can be uploaded or taken from the sprite or a gallery render. You get live
 progress and a gallery that plays videos and music. Every
 call goes through `serve.mjs`'s same-origin proxy, so no CORS flags are needed.
 
 | Z-Image Turbo (fast, natural language) | Animagine XL 4.0 (anime, tags) | Qwen-Image 2.1 | LTX-2.5 video + audio | Wan 2.2 video | Music and sound | Utilities |
 | --- | --- | --- | --- | --- | --- | --- |
-| basic · **transparent PNG** · hires ×1.5 · 2× upscale · sprite → illustration · **pixel art** · **turnaround sheet** · **ControlNet pose** · **sprite-guided ControlNet** | txt2img · hires + upscale · DMD2 6-step · DMD2 transparent · img2img · **ControlNet pose** · **IPAdapter face consistency** · **same character, new pose** · **sprite-guided ControlNet** · **outpaint** | txt2img · **edit an image to match the description** · **image → turnaround sheet** | **text → video** · **image → video** · **first + last frame → video** · **Z-Image still → video** | 5B text → video · 5B image → video · **14B text → video** · **14B image → video** · 14B first + last frame · **Z-Image still → video** (14B: LightX2V 4 steps) | ACE-Step 1.5: **character theme** · XL character theme · **bard's ballad** (vocals) · YuE 2: **bard's ballad** (vocals) · Stable Audio 3: character theme · **ambience** · Stable Audio Open: **foley / sound effects** | upscale ×2 · remove background |
+| basic · **transparent PNG** · hires ×1.5 · 2× upscale · sprite → illustration · **pixel art** · **turnaround sheet** · **ControlNet pose** · **sprite-guided ControlNet** | txt2img · hires + upscale · DMD2 6-step · DMD2 transparent · img2img · **ControlNet pose** · **IPAdapter face consistency** · **same character, new pose** · **sprite-guided ControlNet** · **outpaint** · **face detail** · **likeness lock** (IPAdapter + face detail) · DMD2 fast + face detail · **B&W manga** · **sketch → illustration** · **depth guide** | txt2img · **edit an image to match the description** · **image → turnaround sheet** | **text → video** · **image → video** · **first + last frame → video** · **Z-Image still → video** | 5B text → video · 5B image → video · **14B text → video** · **14B image → video** · 14B first + last frame · **Z-Image still → video** (14B: LightX2V 4 steps) | ACE-Step 1.5: **character theme** · XL character theme · **bard's ballad** (vocals) · YuE 2: **bard's ballad** (vocals) · Stable Audio 3: character theme · **ambience** · Stable Audio Open: **foley / sound effects** | upscale ×2 · remove background · fix faces · true greyscale |
 
 Every workflow is tested on an **RTX 3070 8 GB / 32 GB RAM**. See [workflows/README.md](workflows/README.md) for
 timings, placeholders and model download links.
@@ -97,7 +115,8 @@ npm run validate:run                                       …and render every w
 | `npm run build` / `build:content` | rebuild `data/catalog.json` (from `assets/`) / `data/content.json` (from `content/`, `workflows/`) |
 | `npm test` | generator smoke test: every item × body type, every content option, random characters |
 | `npm run validate` / `validate:run` | content + ComfyUI workflow checks / plus one real render each |
-| `npm run test:ui` | headless Chrome end-to-end (`-- --render --design --video --audio --voice` also renders an image, runs an LLM design, renders a video, makes music and speaks voice lines with Voicebox) |
+| `npm run test:ui` | headless Chrome end-to-end (`-- --render --design --video --audio --voice --comic` also renders an image, runs an LLM design, renders a video, makes music, speaks voice lines with Voicebox, and runs the comic flow: script → panels → page → voiced page → LoRA training set) |
+| `npm run lora:train` | train a character LoRA from a downloaded training set (`-- <dataset.zip> --checkpoint <sdxl.safetensors>`; needs kohya sd-scripts, see the top of `scripts/lora_train.py`) |
 | `npm run test:live` | LM Studio + ComfyUI through the proxy |
 | `npm run new` | scaffold content / workflows |
 | `npm run brand` | regenerate logo, icons and banners from `brand/make_brand.py` (Python + Pillow) |
@@ -162,6 +181,9 @@ generated/    sprite sheets derived by scripts/derive_sprites.py (fallback for a
 - **AI models** used by the workflows belong to their authors and are downloaded separately. See
   [workflows/README.md](workflows/README.md#models-used-here).
 - The banner art was rendered with Heroloom's own `z_image_turbo_hires` workflow.
+- The story, comic, consistency and LoRA features come from Mosberg's Manga Studio. The lettering fonts in
+  `app/fonts/` (Comic Neue, Bangers, Patrick Hand, Permanent Marker, Special Elite) keep their authors and their
+  SIL OFL / Apache 2.0 licenses; see [app/fonts/README.md](app/fonts/README.md).
 
 ## License
 

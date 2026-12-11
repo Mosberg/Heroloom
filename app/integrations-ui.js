@@ -11,17 +11,26 @@ import {
 import { applyDesign, designGaps, designRepairMessages } from "./llm-design.js";
 import { taskList, taskVars, buildTaskRequest, joinResult, DEFAULT_SYSTEM } from "./llm-tasks.js";
 import { renderFrame } from "./preview.js";
+import { cleanScript, panelPrompts, scriptLines, deliveryFor, trainVariants, autoTrigger, cleanTrigger, datasetToml, trainSteps } from "./story.js";
+import { joinWavs } from "./wav.js";
+import { makeZip } from "./zip.js";
+import { describe, buildPrompts } from "./generator.js";
 
 let C; // context from app.js: { ix, getState, update, updateText, getOut, renderAll, showOutput }
 export function initIntegrations(ctx) { C = ctx; }
 
+const SCRIPT_STORE = "heroloom:comic-script"; // the last comic page script survives a reload (renders do not)
 const ui = {
   lmModels: null, lmStatus: "", lmBusy: false, lmAbort: null, ai: { task: "", text: "", data: null, error: "" }, inputs: {},
   comfyInfo: null, comfyStatus: "", ws: null, clientId: crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2),
   jobs: new Map(), // prompt_id -> {seed, started, done}
   progress: null, preview: null, renders: [], refThumbs: {}, lastWorkflow: null, openNodes: new Set(), nodeFilter: "",
   vbProfiles: null, vbStatus: "", vbBusy: new Set(), vbClips: new Map(), vbText: "", // Voicebox: profiles, status, lines being spoken, text → {url}
+  script: (() => { try { return JSON.parse(localStorage.getItem(SCRIPT_STORE)) || null; } catch { return null; } })(), // comic page script (comic-page task): { title, summary, panels: [{ …, render?: index into renders by url }] }
+  train: { items: [], n: 20, trigger: "", busy: false, status: "" }, // LoRA training set: items = [{ url, blob, caption, use }]
 };
+/** shared with the 📖 Comic tab (app/comic.js) */
+export const comicSource = () => ({ script: ui.script, renders: ui.renders.filter((r) => !r.video && !r.audio), name: S().identity.name, comfyReady: !!ui.comfyInfo, renderPanels: () => renderAllPanels() });
 const PRESET_STORE = "heroloom:comfy-presets";
 
 // ------------------------------------------------------------------ size presets (shared with the Prompt tab)
@@ -148,7 +157,7 @@ export function renderLMPane(p) {
   const set = (k, structural = false) => (v) => C.update((s) => { s.lm[k] = v; }, { structural, history: false });
   const models = ui.lmModels;
   const modelCtl = models
-    ? sel([{ value: "", label: "(model currently loaded in LM Studio)" }, ...models.map((m) => ({ value: m.id, label: `${m.loaded ? "● " : ""}${m.id}${m.arch ? `  ·  ${m.arch}` : ""}` }))], L.model, set("model"))
+    ? sel([{ value: "", label: "(model currently loaded in LM Studio)" }, ...models.map((m) => ({ value: m.id, label: `${m.loaded ? "● " : ""}${m.id}${m.vision ? "  👁" : ""}${m.arch ? `  ·  ${m.arch}` : ""}` }))], L.model, set("model"))
     : txt(L.model, (v) => C.updateText((s) => { s.lm.model = v; }), { placeholder: "leave empty to use the loaded model" });
   const tasks = taskList();
   const inputTasks = tasks.filter((t) => t.input), buttonTasks = tasks.filter((t) => !t.input);
@@ -168,8 +177,10 @@ export function renderLMPane(p) {
     inputTasks.map((t) => [
       h("h3", { class: "section-title", text: t.label }),
       t.hint ? h("p", { class: "hint", style: { margin: "0 0 8px" }, text: t.hint }) : null,
-      h("div", { style: { display: "flex", gap: "8px", marginBottom: "12px" } },
-        h("input", { type: "text", "data-task-input": t.id, value: ui.inputs[t.id] || "", placeholder: t.input.placeholder || t.input.label || "", "aria-label": t.input.label || t.label, style: { flex: 1 }, oninput: (e) => { ui.inputs[t.id] = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") runTask(t.id); } }),
+      h("div", { style: { display: "flex", gap: "8px", marginBottom: "12px", alignItems: t.input.multiline ? "flex-start" : "stretch" } },
+        t.input.multiline
+          ? h("textarea", { rows: 5, "data-task-input": t.id, placeholder: t.input.placeholder || t.input.label || "", "aria-label": t.input.label || t.label, style: { flex: 1 }, oninput: (e) => { ui.inputs[t.id] = e.target.value; } }, ui.inputs[t.id] || "")
+          : h("input", { type: "text", "data-task-input": t.id, value: ui.inputs[t.id] || "", placeholder: t.input.placeholder || t.input.label || "", "aria-label": t.input.label || t.label, style: { flex: 1 }, oninput: (e) => { ui.inputs[t.id] = e.target.value; }, onkeydown: (e) => { if (e.key === "Enter") runTask(t.id); } }),
         h("button", { class: t.apply === "design" ? "primary" : "", "data-task": t.id, disabled: ui.lmBusy, onclick: () => runTask(t.id) }, t.apply === "design" ? "✦ Design" : "Run")),
     ]),
     h("h3", { class: "section-title", text: "Ask the model" }),
@@ -213,13 +224,14 @@ function voiceSection() {
       h("button", { class: "primary", "data-vb-speak": "", disabled: !VB.profile || ui.vbBusy.size > 0, onclick: () => speak(ui.vbText) }, "🔊 Speak")),
     h("div", { style: { display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" } },
       h("button", { class: "small", disabled: !profs, title: `Creates a Voicebox "designed" voice (Qwen3-TTS VoiceDesign) from: ${direction}`, onclick: designVoice }, "✦ Design a voice for this character"),
-      h("span", { class: "hint", text: ui.ai.data?.voice_direction ? "uses the voice direction from the Voice lines task" : "run Voice lines first for a better voice description" })),
+      h("span", { class: "hint", text: ui.voiceDirection ? "uses the voice direction from the Voice lines / Character voice task" : "run Voice lines or Character voice first for a better voice description" })),
+    profs ? h("div", { class: "row", style: { marginTop: "8px" } }, field("Narrator voice (comic narration and other speakers)", sel([{ value: "", label: "(same as the character)" }, ...profs.map((p) => ({ value: p.id, label: `${p.name}${p.engine ? `  ·  ${p.engine}` : ""}` }))], VB.narrator || "", set("narrator")))) : null,
   ];
 }
 /** a plain-language voice description for Voicebox's voice designer */
 function voiceDirection() {
   const st = S(), id = st.identity, out = C.getOut();
-  if (ui.ai.data?.voice_direction) return ui.ai.data.voice_direction;
+  if (ui.voiceDirection) return ui.voiceDirection;
   return [`The voice of a fantasy RPG character: ${out?.desc?.summary || "an adventurer"}`, id.role && `Role: ${id.role}.`, id.personality && `Personality: ${id.personality}.`].filter(Boolean).join(" ");
 }
 async function refreshVoices() {
@@ -242,14 +254,15 @@ async function designVoice() {
   } catch (e) { ui.vbStatus = `✕ ${friendly(e)}`; C.rerenderPane("lmstudio"); }
 }
 /** speak one line; the clip appears in the AI tab (per line) and in the Renders gallery */
-async function speak(text) {
+async function speak(text, type = "speech") {
   text = String(text || "").trim();
   if (!text) { toast("Type something to say first"); return; }
   const st = S(), VB = st.voice;
-  const instruct = VB.useDirection !== false && ui.ai.data?.voice_direction ? ui.ai.data.voice_direction : "";
+  const narrated = type === "narration" && VB.narrator;
+  const instruct = deliveryFor(type, VB.useDirection !== false && !narrated ? ui.voiceDirection || "" : "");
   ui.vbBusy.add(text); ui.vbStatus = "speaking…"; C.rerenderPane("lmstudio"); C.renderAll();
   try {
-    const r = await vbSpeak(VB, { text, instruct, onStatus: (stt, secs) => { const el = $("[data-vb-status]"); if (el) el.textContent = `${stt.replace(/_/g, " ")}… ${Math.round(secs)}s`; } });
+    const r = await vbSpeak(VB, { text, instruct, ...(narrated ? { profile: VB.narrator } : {}), onStatus: (stt, secs) => { const el = $("[data-vb-status]"); if (el) el.textContent = `${stt.replace(/_/g, " ")}… ${Math.round(secs)}s`; } });
     const voice = ui.vbProfiles?.find((p) => p.id === VB.profile)?.name || "Voicebox";
     const url = URL.createObjectURL(r.blob);
     const prev = ui.vbClips.get(text); if (prev && !ui.renders.some((x) => x.url === prev.url)) URL.revokeObjectURL(prev.url);
@@ -261,7 +274,7 @@ async function speak(text) {
   ui.vbBusy.delete(text);
   C.rerenderPane("lmstudio"); C.renderAll();
 }
-const speakBtn = (text) => h("button", { class: "small ghost", "data-speak": text, disabled: ui.vbBusy.has(text) || !S().voice?.profile, title: S().voice?.profile ? "Speak this line with Voicebox" : "Choose a Voicebox voice in the LM Studio tab first", onclick: () => speak(text) }, ui.vbBusy.has(text) ? "…" : "🔊");
+const speakBtn = (text, type = "speech") => h("button", { class: "small ghost", "data-speak": text, disabled: ui.vbBusy.has(text) || !S().voice?.profile, title: S().voice?.profile ? `Speak this line with Voicebox${type !== "speech" ? ` (${type})` : ""}` : "Choose a Voicebox voice in the LM Studio tab first", onclick: () => speak(text, type) }, ui.vbBusy.has(text) ? "…" : "🔊");
 const clipEl = (text) => { const c = ui.vbClips.get(text); return c ? h("audio", { src: c.url, controls: true, preload: "metadata", class: "line-audio", title: c.voice }) : null; };
 
 async function refreshLM() {
@@ -287,13 +300,50 @@ function tidyStrings(d) {
   for (const [k, v] of Object.entries(d)) if (typeof v === "string") { const t = v.trim(), m = t.match(wrapped); d[k] = m ? (m[1] ?? m[2]).trim() : t; }
   return d;
 }
+/** an image Blob → JPEG data URL, longest side ≤ max (keeps vision requests small) */
+async function dataURL(blob, max = 1024) {
+  const bmp = await createImageBitmap(blob);
+  const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.9);
+}
+const IMAGE_SOURCES = {
+  render: { label: "a render (generate one in the ComfyUI tab)", get: async () => ui.renders.find((x) => !x.video && !x.audio)?.blob },
+  sprite: { label: "the sprite preview", get: () => spriteBlob(512) },
+  ref: {
+    label: "a reference image (ComfyUI tab → load a workflow with %REF_IMAGE%, or 👤 on a render)",
+    get: async () => {
+      if (ui.refThumbs.REF_IMAGE) return fetch(ui.refThumbs.REF_IMAGE).then((r) => r.blob());
+      const f = S().comfy.images?.REF_IMAGE; if (!f) return null;
+      const [subfolder, filename] = f.includes("/") ? [f.slice(0, f.lastIndexOf("/")), f.slice(f.lastIndexOf("/") + 1)] : ["", f];
+      return comfyImage(S().comfy, { filename, subfolder, type: "input" }).catch(() => null);
+    },
+  },
+};
+async function taskImages(t) {
+  const urls = [];
+  for (const k of t.images || []) {
+    const src = IMAGE_SOURCES[k], blob = src && (await src.get());
+    if (!blob) throw new Error(`“${t.label}” needs ${src?.label || k}.`);
+    urls.push(await dataURL(blob));
+  }
+  return urls;
+}
+
 async function runTask(id) {
   const st = S(), o = out(), t = V.LLM_TASKS[id];
   if (!t) { toast(`Unknown task ${id}`); return; }
   const input = (ui.inputs[id] || "").trim();
   if (t.input && !input) { toast(`${t.input.label || "Input"} is empty`); return; }
+  let images;
+  try { images = await taskImages(t); } catch (e) { toast(e.message, 4000); return; }
+  if (images.length && ui.lmModels) { // warn early when the chosen (or loaded) model can't see images
+    const m = ui.lmModels.find((x) => (st.lm.model ? x.id === st.lm.model : x.loaded));
+    if (m && m.vision === false) toast(`${m.id} is not a vision model: pick one marked 👁 for “${t.label}”`, 5000);
+  }
   const vars = taskVars(C.ix, st, o, { input, structured: st.lm.structured });
-  const req = buildTaskRequest(C.ix, t, vars, st.lm.system);
+  const req = buildTaskRequest(C.ix, t, vars, st.lm.system, images);
   const cfg = { ...st.lm, ...(req.forceStructured ? { structured: true } : {}), ...(req.temperature !== undefined ? { temperature: req.temperature } : {}), ...(req.maxTokens ? { maxTokens: req.maxTokens } : {}) };
   ui.lmBusy = true; ui.lmAbort = new AbortController();
   ui.ai = { task: id, text: "", data: null, error: "", input };
@@ -319,6 +369,7 @@ async function runTask(id) {
       const d2 = tidyStrings(extractJSON(fixed));
       if (d2) { ui.ai.data = d2; ui.ai.text = stripThink(fixed); }
     }
+    if (typeof ui.ai.data?.voice_direction === "string" && ui.ai.data.voice_direction.trim()) ui.voiceDirection = ui.ai.data.voice_direction.trim();
     applyTaskResult(t, ui.ai, vars);
   } catch (e) {
     ui.ai.error = e.name === "AbortError" ? "Stopped." : friendly(e);
@@ -356,8 +407,70 @@ function applyTaskResult(t, a, vars) {
         toast(`Applied ${result.applied.length} pieces (Ctrl+Z to undo)`, 2500);
       }
       break;
+    case "script": {
+      const sc = cleanScript(d);
+      if (sc) { ui.script = { ...sc, panels: sc.panels.map((p) => ({ ...p, render: null })) }; try { localStorage.setItem(SCRIPT_STORE, JSON.stringify(ui.script)); } catch {} toast(`Script: ${sc.panels.length} panels. Render them below, or lay out the page in 📖 Comic.`, 3000); }
+      else a.error = "The model returned no usable panels.";
+      break;
+    }
     default: break; // none / persona: shown in the AI tab
   }
+}
+
+// ================================================================== comic script: render, voice, lay out
+/** panel i of the script → one ComfyUI job with that panel's framing, camera, expression, action and location */
+async function renderPanel(i) {
+  const p = ui.script?.panels[i];
+  if (!p) return;
+  const { desc, prompts } = panelPrompts(C.ix, S(), p);
+  await generate({ positive: prompts.positive, negative: prompts.negative, description: desc.prose, tag: { panel: i, script: ui.script } });
+}
+async function renderAllPanels() {
+  for (let i = 0; i < (ui.script?.panels.length || 0); i++) await renderPanel(i); // queued one after another in ComfyUI
+}
+/** Voice every bubble of the script with Voicebox (narration and other speakers use the narrator voice) and join them. */
+async function voicePage() {
+  const st = S(), VB = st.voice, lines = scriptLines(ui.script, st.identity.name);
+  if (!lines.length) { toast("This script has no dialogue"); return; }
+  if (!VB.profile) { toast("Choose a Voicebox voice first (LM Studio tab → Voicebox)"); return; }
+  const dir = VB.useDirection !== false ? ui.voiceDirection || "" : "";
+  const clips = [];
+  ui.vbStatus = `voicing 0/${lines.length}…`; C.rerenderPane("lmstudio");
+  try {
+    for (const [k, l] of lines.entries()) {
+      ui.vbStatus = `voicing ${k + 1}/${lines.length}: “${l.text.slice(0, 40)}”`; const el = $("[data-vb-status]"); if (el) el.textContent = ui.vbStatus;
+      const r = await vbSpeak(VB, { text: l.text, instruct: deliveryFor(l.type, l.narrator ? "" : dir), profile: l.narrator && VB.narrator ? VB.narrator : VB.profile });
+      clips.push(new Uint8Array(await r.blob.arrayBuffer()));
+    }
+    const j = joinWavs(clips, { gapMs: 450 });
+    const blob = new Blob([j.wav], { type: "audio/wav" });
+    ui.renders.unshift({ url: URL.createObjectURL(blob), blob, filename: `${slug(st.identity.name || "character")}-${slug(ui.script.title || "page")}.wav`, audio: true, voice: "page", seed: "", prompt: `${ui.script.title || "Comic page"}: ${lines.length} lines`, time: new Date() });
+    ui.vbStatus = `✓ voiced the page: ${lines.length} lines, ${j.seconds.toFixed(1)} s`;
+    C.showOutput("renders");
+  } catch (e) { ui.vbStatus = `✕ ${friendly(e)}`; toast("Voicing failed", 2500); }
+  C.rerenderPane("lmstudio"); C.renderAll();
+}
+function scriptView(body) {
+  const sc = ui.script, comfyOk = !!ui.comfyInfo;
+  body.append(h("div", { class: "lbl", text: sc.title || "Comic page" }), sc.summary ? h("p", { class: "legend", style: { marginTop: 0 }, text: sc.summary }) : null,
+    h("div", { class: "script-actions" },
+      h("button", { class: "small primary", disabled: !comfyOk, title: comfyOk ? "Queue one ComfyUI render per panel with the current workflow" : "Connect ComfyUI first", onclick: renderAllPanels }, `▶ Render all ${sc.panels.length} panels`),
+      h("button", { class: "small", disabled: !S().voice?.profile, title: "Speak every bubble with Voicebox and join them into one clip", onclick: voicePage }, "🔊 Voice the page"),
+      h("button", { class: "small", onclick: () => C.showOutput("comic") }, "📖 Lay out the page"),
+      h("button", { class: "small ghost", onclick: () => download(`${slug(sc.title || "comic-page")}.json`, JSON.stringify(sc, null, 2), "application/json") }, "⬇ Script JSON")));
+  const ol = h("ol", { class: "script" });
+  sc.panels.forEach((p, i) => {
+    const r = ui.renders.find((x) => x.panel === i && x.script === sc);
+    ol.append(h("li", { class: "panel-row" },
+      r ? h("img", { src: r.url, alt: `panel ${i + 1}`, class: "panel-thumb" }) : h("div", { class: "panel-thumb empty", text: String(i + 1) }),
+      h("div", {},
+        h("div", { class: "slot-meta", text: `${p.shot} · ${p.angle}${p.location ? ` · ${p.location}` : ""}` }),
+        h("div", { text: [p.desc, p.action && `${S().identity.name || "The character"}: ${p.action}`, p.expression && `(${p.expression})`].filter(Boolean).join(" ") }),
+        p.bubbles.map((b) => h("div", { class: `bubble-line ${b.type}` }, h("b", { text: `${b.type === "narration" ? "Narration" : b.speaker || "?"}${b.type !== "speech" && b.type !== "narration" ? ` (${b.type})` : ""}: ` }), b.text, speakBtn(b.text, b.type), clipEl(b.text))),
+        p.sfx.length ? h("div", { class: "slot-meta", text: `SFX: ${p.sfx.join(", ")}` }) : null,
+        h("button", { class: "small ghost", disabled: !comfyOk, onclick: () => renderPanel(i) }, r ? "↻ Re-render" : "▶ Render"))));
+  });
+  body.append(ol);
 }
 
 function renderAIStream() {
@@ -389,15 +502,31 @@ export function renderAIOutput(body) {
           h("button", { class: "small", onclick: () => C.update((s) => { if (d.name) s.identity.name = d.name; }, { structural: true }) }, "Apply name only")) : h("p", { class: "hint", text: "Applied to the character (Ctrl+Z to undo)." }));
     } else if (d && t?.apply === "prompts") {
       body.append(h("div", { class: "lbl", text: "Positive" }), h("pre", { class: "code", text: d.positive }), h("div", { class: "lbl", text: "Negative" }), h("pre", { class: "code", text: d.negative }));
+    } else if (d && t?.apply === "script" && ui.script && !ui.lmBusy) {
+      scriptView(body);
     } else if (d && typeof d === "object") {
-      // generic JSON: string fields as a table, anything else as JSON
-      const rows = Object.entries(d);
-      const spoken = a.task === "voice" && !ui.lmBusy; // voice lines: 🔊 per line (Voicebox)
-      body.append(rows.every(([, v]) => typeof v !== "object")
-        ? h("table", { class: "tbl" }, h("tbody", {}, rows.map(([k, v]) => h("tr", {}, h("th", { text: k.replace(/_/g, " ") }),
-          h("td", {}, String(v), spoken && k !== "voice_direction" && v ? h("div", { class: "line-speak" }, speakBtn(String(v)), clipEl(String(v))) : null)))))
-        : h("pre", { class: "code", text: JSON.stringify(d, null, 2) }));
-      if (spoken) body.append(h("p", { class: "hint", text: S().voice?.profile ? `🔊 speaks a line with Voicebox${S().voice.useDirection !== false ? ", using the voice direction" : ""}.` : "Choose a Voicebox voice in the LM Studio tab to hear these lines." }));
+      // generic JSON: a table of fields; lists as bullet lines, lists of objects as small tables. `speak` fields get 🔊.
+      const speakable = new Set(ui.lmBusy ? [] : t?.speak || []);
+      const line = (text, type, spoken) => h("div", { class: "line-speak" }, h("span", { text }), spoken ? [speakBtn(text, type), clipEl(text)] : null);
+      const thenBtn = (value) => h("button", { class: "small", style: { marginLeft: "6px" }, disabled: ui.lmBusy, onclick: () => { ui.inputs[t.then.task] = value; runTask(t.then.task); } }, t.then.label || "Run next");
+      const [thenKey, thenSub] = (t?.then?.field || "").split("[].");
+      const cell = (k, v) => {
+        const spoken = speakable.has(k);
+        if (Array.isArray(v)) {
+          if (v.every((x) => typeof x !== "object")) return v.map((x) => line(String(x), "speech", spoken));
+          return v.map((x) => h("div", { class: "sub-item" },
+            x?.text !== undefined && typeof x.text === "string"
+              ? line(`${x.speaker ? `${x.speaker}${x.type && x.type !== "speech" ? ` (${x.type})` : ""}: ` : x.type === "narration" ? "Narration: " : ""}${x.text}`, x.type, false)
+              : h("span", { text: Object.entries(x || {}).map(([kk, vv]) => (kk === thenSub ? String(vv) : `${kk.replace(/_/g, " ")}: ${typeof vv === "object" ? JSON.stringify(vv) : vv}`)).join(" · ") }),
+            spoken && x?.text ? [speakBtn(x.text, x.type), clipEl(x.text)] : null,
+            k === thenKey && thenSub && x?.[thenSub] ? thenBtn(String(x[thenSub])) : null));
+        }
+        if (v && typeof v === "object") return h("pre", { class: "code", text: JSON.stringify(v, null, 2) });
+        return [String(v ?? ""), spoken && v ? h("div", { class: "line-speak" }, speakBtn(String(v)), clipEl(String(v))) : null, k === thenKey && !thenSub && v ? h("div", {}, thenBtn(String(v))) : null];
+      };
+      if (a.task === "likeness-check" && Number.isFinite(d.score)) body.append(h("div", { class: `score s${Math.max(0, Math.min(10, Math.round(d.score)))}`, text: `${d.score}/10` }));
+      body.append(h("table", { class: "tbl" }, h("tbody", {}, Object.entries(d).map(([k, v]) => h("tr", {}, h("th", { text: k.replace(/_/g, " ") }), h("td", {}, cell(k, v)))))));
+      if (speakable.size) body.append(h("p", { class: "hint", text: S().voice?.profile ? `🔊 speaks a line with Voicebox${S().voice.useDirection !== false && ui.voiceDirection ? ", using the voice direction" : ""}.` : "Choose a Voicebox voice in the LM Studio tab to hear these lines." }));
     } else body.append(h("div", { class: t?.output === "json" && !d && ui.lmBusy ? "code" : "prose", id: "ai-stream", text: stripThink(a.text) || "…" }));
   }
   if (st.ai.description && t?.apply !== "description") body.append(h("div", { class: "lbl", style: { marginTop: "14px" }, text: `Stored AI description ${st.ai.useDescription ? "(in use)" : "(not in use)"}` }), h("div", { class: "prose", text: st.ai.description }));
@@ -484,6 +613,8 @@ export function renderComfyPane(p) {
     K.mode === "img2img" ? h("p", { class: "hint", text: "The current preview frame (pose, direction, colours) is upscaled with nearest-neighbour onto the background and used as the init image. Lower denoise keeps the sprite's layout." }) : null,
     h("div", { class: "checks" },
       chk("Hires fix (2nd pass)", K.hires, set("hires")),
+      chk("Face detail", K.faceDetail, set("faceDetail"), "Re-draws every face in a 768 px crop (needs ComfyUI-Impact-Pack + Impact-Subpack and models/ultralytics/bbox/face_yolov8m.pt)"),
+      chk("True greyscale (B&W)", K.greyscale, set("greyscale"), "Converts the image to neutral greyscale, for the · B&W manga and comic styles"),
       chk("Save to ComfyUI output folder", K.save, set("save", false), "Off = PreviewImage (temp files only)")),
     K.hires ? h("div", { class: "row" },
       field(`Upscale ×${K.hiresScale}`, h("input", { type: "range", min: 1.1, max: 2.5, step: 0.05, value: K.hiresScale, onchange: (e) => set("hiresScale")(+e.target.value) })),
@@ -496,7 +627,64 @@ export function renderComfyPane(p) {
       h("button", { class: "ghost", title: "Download the API-format workflow that would be queued", onclick: exportWorkflow }, "Export workflow"),
       h("button", { class: "ghost", title: "Unload models and free VRAM", onclick: () => comfyFree(S().comfy).then(() => toast("VRAM freed")).catch((e) => toast(friendly(e))) }, "Free VRAM")),
     progressEl(),
+    trainingSection(),
   );
+}
+
+// ================================================================== character LoRA training set (from Manga Studio)
+// Renders the character in varied shots / angles / expressions / backgrounds with the current workflow, captions each
+// image with only the changeable parts (the trigger word absorbs the identity), and downloads a kohya dataset that
+// scripts/lora_train.py trains into a LoRA (npm run lora:train).
+function trainingSection() {
+  const T = ui.train, name = S().identity.name, trig = cleanTrigger(T.trigger) || autoTrigger(name);
+  const used = T.items.filter((x) => x.use).length;
+  return [
+    h("h3", { class: "section-title", text: "Character LoRA training set" }),
+    h("p", { class: "hint", style: { margin: "0 0 8px" }, text: "The strongest consistency for a long story: a small LoRA that has learned this character. This renders the character in varied shots, angles, expressions and backgrounds with the workflow above (best: ⚙ Animagine · likeness lock with a 👤 reference), captions each image, and downloads a dataset for kohya sd-scripts. Untick images where the face or outfit drifted, then train with npm run lora:train (about 20–40 min on an 8 GB card)." }),
+    h("div", { class: "row3" },
+      field("Images", h("input", { type: "number", min: 4, max: 60, value: T.n, onchange: (e) => { T.n = Math.max(4, Math.min(60, Math.round(+e.target.value) || 20)); C.rerenderPane("comfy"); } })),
+      field("Trigger word", h("input", { type: "text", value: T.trigger, placeholder: autoTrigger(name), oninput: (e) => { T.trigger = e.target.value; } })),
+      field("Steps (auto)", h("input", { type: "text", readonly: true, value: used ? String(trainSteps(used)) : "–" }))),
+    h("div", { style: { display: "flex", gap: "6px", flexWrap: "wrap", marginBottom: "8px" } },
+      h("button", { class: "primary small", disabled: !ui.comfyInfo || T.busy, title: ui.comfyInfo ? "" : "Connect ComfyUI first", onclick: genTrainSet }, T.busy ? "Queueing…" : `✨ Generate ${T.n} training images`),
+      h("button", { class: "small", disabled: used < 4, title: used < 4 ? "Select at least 4 images (15–30 is best)" : "", onclick: downloadDataset }, `⬇ Dataset (${used} images, .zip)`),
+      h("button", { class: "small ghost", disabled: !T.items.length, onclick: () => { T.items = []; C.rerenderPane("comfy"); } }, "Clear")),
+    T.status ? h("p", { class: "hint train-status", text: T.status }) : null,
+    T.items.length ? h("div", { class: "train-grid" }, T.items.map((x, i) => h("div", { class: `train-item${x.use ? " on" : ""}` },
+      h("img", { src: x.url, alt: `training image ${i + 1}`, loading: "lazy", onclick: () => { x.use = !x.use; C.rerenderPane("comfy"); } }),
+      h("label", { class: "chk" }, h("input", { type: "checkbox", checked: x.use, onchange: (e) => { x.use = e.target.checked; C.rerenderPane("comfy"); } }), `#${i + 1}`),
+      h("textarea", { rows: 3, oninput: (e) => { x.caption = e.target.value; } }, x.caption || "")))) : null,
+    h("p", { class: "hint", text: `Train: npm run lora:train -- <the .zip> --checkpoint ${S().comfy.ckpt || "animagine-xl-4.0-opt.safetensors"}. The LoRA is installed into ComfyUI's models/loras/heroloom/; add it in the LoRA list above (built-in workflow) with the trigger “${trig}” in Prompt → extra positive.` }),
+  ];
+}
+async function genTrainSet() {
+  const T = ui.train, st = S(), trig = cleanTrigger(T.trigger) || autoTrigger(st.identity.name);
+  T.busy = true; T.status = ""; C.rerenderPane("comfy");
+  try {
+    const vars = trainVariants(C.ix, st, T.n, trig);
+    for (const [i, v] of vars.entries()) {
+      const d = describe(C.ix, v.state), pr = buildPrompts(C.ix, v.state, d);
+      T.status = `Queueing ${i + 1}/${vars.length}: ${v.vary}`; const el = $(".train-status"); if (el) el.textContent = T.status;
+      await generate({ positive: pr.positive, negative: `${pr.negative}, multiple views, 2girls, 2boys, multiple people`, description: d.prose, width: v.width, height: v.height, tag: { train: true, caption: v.caption } });
+    }
+    T.status = `Queued ${vars.length} images. They appear below as they finish; untick any that drifted.`;
+  } catch (e) { T.status = `✕ ${friendly(e)}`; }
+  T.busy = false; C.rerenderPane("comfy");
+}
+async function downloadDataset() {
+  const T = ui.train, st = S(), trig = cleanTrigger(T.trigger) || autoTrigger(st.identity.name);
+  const use = T.items.filter((x) => x.use);
+  const files = [];
+  for (const [i, x] of use.entries()) {
+    const n = String(i + 1).padStart(3, "0");
+    files.push({ name: `img/${n}.png`, data: new Uint8Array(await x.blob.arrayBuffer()) });
+    const cap = (x.caption || "").trim();
+    files.push({ name: `img/${n}.txt`, data: cap.toLowerCase().startsWith(trig) ? cap : [trig, cap].filter(Boolean).join(", ") });
+  }
+  files.push({ name: "dataset.toml", data: datasetToml({ resolution: 1024, repeats: 10 }) });
+  files.push({ name: "train.json", data: JSON.stringify({ trigger: trig, name: st.identity.name || "", images: use.length, steps: trainSteps(use.length), rank: 16, resolution: 1024, lr: 1e-4, checkpoint: st.comfy.ckpt || "animagine-xl-4.0-opt.safetensors", made: new Date().toISOString(), by: "Heroloom" }, null, 2) });
+  download(`${slug(st.identity.name || trig)}-lora-dataset.zip`, new Blob([makeZip(files)], { type: "application/zip" }));
+  toast(`Dataset: ${use.length} images, trigger “${trig}”`);
 }
 
 function progressEl() {
@@ -727,8 +915,13 @@ async function collect(job, images) {
     job.seen.add(key);
     try {
       const blob = await comfyImage(S().comfy, im);
-      ui.renders.unshift({ url: URL.createObjectURL(blob), blob, ...im, video: im.video || /^video\//.test(blob.type) || VIDEO_EXT.test(im.filename), audio: im.audio || /^audio\//.test(blob.type) || AUDIO_EXT.test(im.filename), seed: job.seed, prompt: job.positive, time: new Date() });
-      if (ui.renders.length > 60) URL.revokeObjectURL(ui.renders.pop().url);
+      const r = { url: URL.createObjectURL(blob), blob, ...im, ...(job.tag || {}), video: im.video || /^video\//.test(blob.type) || VIDEO_EXT.test(im.filename), audio: im.audio || /^audio\//.test(blob.type) || AUDIO_EXT.test(im.filename), seed: job.seed, prompt: job.positive, time: new Date() };
+      // training set: the saved images only (not a guide preview), unless the workflow saves nothing
+      const saves = Object.values(job.workflow).some((n) => /^Save/.test(n.class_type));
+      if (job.tag?.train && !r.video && !r.audio && (im.type !== "temp" || !saves)) ui.train.items.push({ url: r.url, blob, caption: job.tag.caption, use: true, kind: im.type });
+      if (job.tag?.train) C.rerenderPane("comfy");
+      ui.renders.unshift(r);
+      if (ui.renders.length > 60) { const old = ui.renders.pop(); if (!ui.train.items.some((x) => x.url === old.url)) URL.revokeObjectURL(old.url); }
     } catch (e) { console.warn(e); }
   }
   C.showOutput("renders");
@@ -761,8 +954,13 @@ async function poll(job) {
   }
 }
 
-async function generate() {
+/**
+ * Queue one render. opts (all optional): positive / negative / description replace the character's prompts,
+ * width / height the size, and `tag` is copied onto every render of the job (panel index, training-set flag…).
+ */
+async function generate(opts = {}) {
   const st = S();
+  if (opts instanceof Event) opts = {};
   try {
     let initName;
     ui.progress = { value: 0, max: 1, label: "Preparing…" }; updateProgress();
@@ -771,14 +969,14 @@ async function generate() {
       const up = await comfyUpload(st.comfy, blob, `heroloom_${slug(st.identity.name)}.png`);
       initName = up.subfolder ? `${up.subfolder}/${up.name}` : up.name;
     }
-    const p = params();
+    const p = { ...params(), ...Object.fromEntries(["positive", "negative", "description", "width", "height"].filter((k) => opts[k] !== undefined).map((k) => [k, opts[k]])) };
     const { workflow, note } = assemble(p, initName);
     ui.lastWorkflow = workflow;
     ensureSocket();
     if (gpuShareOn(st.comfy, ui.comfyInfo)) { const n = await lmUnload(st.lm).catch(() => 0); if (n) toast("Unloaded LM Studio to free VRAM for the render (it reloads on the next task)"); }
     const r = await comfyQueue(st.comfy, workflow, ui.clientId);
     if (r.node_errors && Object.keys(r.node_errors).length) throw new Error(nodeErrors(r.node_errors));
-    const job = { id: r.prompt_id, seed: p.seed, positive: p.positive, workflow, started: Date.now(), seen: new Set(), done: false };
+    const job = { id: r.prompt_id, seed: p.seed, positive: p.positive, workflow, started: Date.now(), seen: new Set(), done: false, tag: opts.tag || null };
     ui.jobs.set(r.prompt_id, job);
     ui.progress = { value: 0, max: 1, label: `Queued #${r.number} (${note})` }; updateProgress();
     C.showOutput("renders");
