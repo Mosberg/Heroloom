@@ -39,7 +39,7 @@ def main() -> int:
     ap.add_argument("--size", default="576x768", help="render size (3:4 keeps the thumbnail uncropped)")
     a = ap.parse_args()
     try:
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     except (AttributeError, ValueError):
         pass
 

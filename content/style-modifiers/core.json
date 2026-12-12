@@ -558,6 +558,166 @@
         }
       },
       "order": 140
+    },
+    "intensity": {
+      "label": "Intensity",
+      "options": {
+        "softcore": {
+          "label": "Softcore",
+          "tags": "suggestive but not explicit"
+        },
+        "hardcore": {
+          "label": "Hardcore",
+          "tags": "explicit hentai style, graphic sexual content"
+        }
+      },
+      "order": 150
+    },
+    "artistic-medium": {
+      "label": "Artistic medium",
+      "options": {
+        "classical": {
+          "label": "Classical",
+          "tags": "oil painting, marble sculpture"
+        },
+        "modern": {
+          "label": "Modern",
+          "tags": "digital painting, 3D render"
+        },
+        "retro": {
+          "label": "Retro",
+          "tags": "vintage photography, pulp illustration"
+        }
+      },
+      "order": 160
+    },
+    "lighting-style": {
+      "label": "Lighting style",
+      "options": {
+        "candlelit": {
+          "label": "Candlelit",
+          "tags": "warm golden tones, flickering shadows"
+        },
+        "clinical": {
+          "label": "Clinical",
+          "tags": "bright examination lighting"
+        },
+        "neon": {
+          "label": "Neon",
+          "tags": "electric pinks and blues"
+        },
+        "moonlight": {
+          "label": "Moonlight",
+          "tags": "cool silver highlights"
+        }
+      },
+      "order": 170
+    },
+    "environment": {
+      "label": "Environment",
+      "options": {
+        "boudoir": {
+          "label": "Boudoir",
+          "tags": "luxurious bedroom setting"
+        },
+        "dungeon": {
+          "label": "Dungeon",
+          "tags": "BDSM play space"
+        },
+        "outdoor": {
+          "label": "Outdoor",
+          "tags": "natural lighting in wilderness"
+        },
+        "urban": {
+          "label": "Urban",
+          "tags": "alleyways or rooftops"
+        }
+      },
+      "order": 180
+    },
+    "lighting": {
+      "label": "Lighting",
+      "options": {
+        "candlelight": {
+          "label": "Candlelight",
+          "tags": "warm golden tones, flickering shadows"
+        },
+        "window": {
+          "label": "Window",
+          "tags": "diffused natural light"
+        },
+        "softbox": {
+          "label": "Softbox",
+          "tags": "studio softbox lighting"
+        },
+        "era-1920s-flapper": {
+          "label": "1920s Flapper",
+          "tags": "1920s vintage era"
+        },
+        "era-1950s-hollywood": {
+          "label": "1950s Hollywood",
+          "tags": "1950s vintage era"
+        },
+        "era-1970s-glamour": {
+          "label": "1970s Glamour",
+          "tags": "1970s vintage era"
+        }
+      },
+      "order": 190
+    },
+    "lighting-candlelight": {
+      "label": "Candlelight",
+      "options": {
+        "candle": {
+          "label": "Candlelight",
+          "tags": "warm golden tones, flickering shadows"
+        }
+      }
+    },
+    "lighting-window": {
+      "label": "Window",
+      "options": {
+        "window": {
+          "label": "Window",
+          "tags": "diffused natural light"
+        }
+      }
+    },
+    "lighting-softbox": {
+      "label": "Softbox",
+      "options": {
+        "softbox": {
+          "label": "Softbox",
+          "tags": "studio softbox lighting"
+        }
+      }
+    },
+    "era-1920s-flapper": {
+      "label": "1920s Flapper",
+      "options": {
+        "1920s": {
+          "label": "1920s Flapper",
+          "tags": "1920s vintage era"
+        }
+      }
+    },
+    "era-1950s-hollywood": {
+      "label": "1950s Hollywood",
+      "options": {
+        "1950s": {
+          "label": "1950s Hollywood",
+          "tags": "1950s vintage era"
+        }
+      }
+    },
+    "era-1970s-glamour": {
+      "label": "1970s Glamour",
+      "options": {
+        "1970s": {
+          "label": "1970s Glamour",
+          "tags": "1970s vintage era"
+        }
+      }
     }
   }
 }

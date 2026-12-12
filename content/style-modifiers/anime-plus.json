@@ -850,6 +850,127 @@
         }
       },
       "order": 570
+    },
+    "aesthetic-style": {
+      "label": "Aesthetic style",
+      "options": {
+        "decadent": {
+          "label": "Decadent",
+          "tags": "artistic decadence, luxury, over-indulgence"
+        },
+        "grunge": {
+          "label": "Grunge",
+          "tags": "gritty, distressed, rough texture aesthetic"
+        },
+        "cyber": {
+          "label": "Cyber",
+          "tags": "cyberpunk aesthetic, neon, tech-noir"
+        }
+      },
+      "order": 580
+    },
+    "fetish-style": {
+      "label": "Fetish style",
+      "options": {
+        "bdsm": {
+          "label": "BDSM",
+          "tags": "bondage, discipline, dominance, submission"
+        },
+        "transformation": {
+          "label": "Transformation",
+          "tags": "body transformation, morphing, change"
+        },
+        "monster": {
+          "label": "Monster",
+          "tags": "monster girl, tentacles, fantasy creature"
+        }
+      },
+      "order": 590
+    },
+    "intensity-softcore": {
+      "label": "Intensity Softcore",
+      "options": {
+        "softcore": {
+          "label": "Softcore",
+          "tags": "suggestive but not explicit"
+        }
+      }
+    },
+    "intensity-hardcore": {
+      "label": "Intensity Hardcore",
+      "options": {
+        "hardcore": {
+          "label": "Hardcore",
+          "tags": "explicit hentai style, graphic sexual content"
+        }
+      }
+    },
+    "aesthetic-decadent": {
+      "label": "Aesthetic Decadent",
+      "options": {
+        "decadent": {
+          "label": "Decadent",
+          "tags": "artistic decadence, luxury, over-indulgence"
+        }
+      }
+    },
+    "aesthetic-grunge": {
+      "label": "Aesthetic Grunge",
+      "options": {
+        "grunge": {
+          "label": "Grunge",
+          "tags": "gritty, distressed, rough texture aesthetic"
+        }
+      }
+    },
+    "aesthetic-cyber": {
+      "label": "Aesthetic Cyber",
+      "options": {
+        "cyber": {
+          "label": "Cyber",
+          "tags": "cyberpunk aesthetic, neon, tech-noir"
+        }
+      }
+    },
+    "fetish-bdsm": {
+      "label": "Fetish BDSM",
+      "options": {
+        "bdsm": {
+          "label": "BDSM",
+          "tags": "bondage, discipline, dominance, submission"
+        }
+      }
+    },
+    "fetish-transformation": {
+      "label": "Fetish Transformation",
+      "options": {
+        "transformation": {
+          "label": "Transformation",
+          "tags": "body transformation, morphing, change"
+        }
+      }
+    },
+    "fetish-monster": {
+      "label": "Fetish Monster",
+      "options": {
+        "monster": {
+          "label": "Monster",
+          "tags": "monster girl, tentacles, fantasy creature"
+        }
+      }
+    },
+    "nsfw-modifiers": {
+      "label": "NSFW modifiers",
+      "options": {
+        "intensity-softcore": {
+          "label": "Softcore",
+          "tags": "suggestive but not explicit"
+        },
+        "intensity-hardcore": {
+          "label": "Hardcore",
+          "tags": "explicit hentai style, graphic sexual content"
+        }
+      }
     }
   }
 }
