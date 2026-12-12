@@ -1,0 +1,141 @@
+{
+  "$schema": "../../schema/content/style-modifiers.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "$comment": "Style modifiers for fantasy-themed art styles. Converted from Perchance fantasy style pack.",
+  "entries": {
+    "fantasy-look": {
+      "label": "Fantasy look",
+      "options": {
+        "knight": {
+          "label": "Knight",
+          "tags": "armor, sword, medieval fantasy"
+        },
+        "wizard": {
+          "label": "Wizard",
+          "tags": "robe, staff, magic, pointy hat"
+        },
+        "elf": {
+          "label": "Elf",
+          "tags": "pointed ears, elegant, nature magic"
+        },
+        "dwarf": {
+          "label": "Dwarf",
+          "tags": "beard, armor, underground, sturdy"
+        },
+        "orc": {
+          "label": "Orc",
+          "tags": "tusks, ferocious, strength"
+        },
+        "fairy": {
+          "label": "Fairy",
+          "tags": "wings, magic dust, small"
+        }
+      },
+      "order": 100
+    },
+    "fantasy-effect": {
+      "label": "Fantasy effect",
+      "options": {
+        "magic-aura": {
+          "label": "Magic aura",
+          "tags": "glowing magic, mystical energy"
+        },
+        "spell-circle": {
+          "label": "Spell circle",
+          "tags": "ritual circle, ancient symbols"
+        },
+        "enchantment": {
+          "label": "Enchantment",
+          "tags": "cursed, blessed, magical binding"
+        },
+        "potion": {
+          "label": "Potion",
+          "tags": "glowing liquid, alchemy"
+        },
+        "rune": {
+          "label": "Rune",
+          "tags": "ancient writing, magical script"
+        }
+      },
+      "order": 200
+    },
+    "fantasy-environment": {
+      "label": "Fantasy environment",
+      "options": {
+        "enchanted-forest": {
+          "label": "Enchanted forest",
+          "tags": "trees, magic light, ancient woods"
+        },
+        "dragon-lair": {
+          "label": "Dragon lair",
+          "tags": "treasure, fire, cave"
+        },
+        "magic-tower": {
+          "label": "Magic tower",
+          "tags": "spires, alchemy, ancient knowledge"
+        },
+        "mystic-village": {
+          "label": "Mystic village",
+          "tags": "thatched roofs, magic, peaceful"
+        },
+        "crystal-cavern": {
+          "label": "Crystal cavern",
+          "tags": "geodes, glowing crystals, underground"
+        }
+      },
+      "order": 300
+    },
+    "fantasy-weapon": {
+      "label": "Fantasy weapon",
+      "options": {
+        "longsword": {
+          "label": "Longsword",
+          "tags": "steel, blade, medieval weapon"
+        },
+        "battle-axe": {
+          "label": "Battle axe",
+          "tags": "heavy, double-headed, warfare"
+        },
+        "longbow": {
+          "label": "Longbow",
+          "tags": "arrow, ranged, fantasy"
+        },
+        "magic-staff": {
+          "label": "Magic staff",
+          "tags": "wood, topped, spell focus"
+        },
+        "dagger": {
+          "label": "Dagger",
+          "tags": "short blade, assassin, stealth"
+        }
+      },
+      "order": 400
+    },
+    "fantasy-creature": {
+      "label": "Fantasy creature",
+      "options": {
+        "dragon": {
+          "label": "Dragon",
+          "tags": "wyrm, scales, fire breath, ancient"
+        },
+        "griffin": {
+          "label": "Griffin",
+          "tags": "eagle head, lion body, mythical"
+        },
+        "slime": {
+          "label": "Slime",
+          "tags": "gelatinous, ooze, amorphous"
+        },
+        "wolf": {
+          "label": "Wolf",
+          "tags": "fur, pack, wilderness"
+        },
+        "phantom": {
+          "label": "Phantom",
+          "tags": "ghost, ethereal, intangible"
+        }
+      },
+      "order": 500
+    }
+  }
+}

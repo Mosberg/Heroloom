@@ -1,0 +1,171 @@
+{
+  "$schema": "../../schema/content/styles.schema.json",
+  "author": "Mosberg (https://github.com/Mosberg)",
+  "entries": {
+    "sensual-oil-painting": {
+      "label": "Sensual Oil Painting",
+      "group": "Painting",
+      "tags": "oil on canvas by Caravaggio, chiaroscuro lighting, Baroque masterpiece, sensual drapery, flushed skin tones, intimate composition, hyper-detailed textures, high resolution, museum quality",
+      "prose": "painted as a sensual oil masterpiece in the style of Caravaggio",
+      "neg": "modern, digital, cartoon",
+      "order": 710
+    },
+    "boudoir-photography": {
+      "label": "Boudoir Photography",
+      "group": "Photography",
+      "tags": "1940s pin-up style, Kodachrome film grain, silk sheets, diffused lighting, sheer fabrics, vintage lingerie, soft shadows, 8k photo realism",
+      "prose": "photographed as a 1940s vintage boudoir shot",
+      "neg": "explicit, modern",
+      "modifiers": [
+        "lighting-candlelight",
+        "lighting-window",
+        "lighting-softbox",
+        "era-1920s-flapper",
+        "era-1950s-hollywood",
+        "era-1970s-glamour"
+      ],
+      "order": 711
+    },
+    "bdsm-concept-art": {
+      "label": "BDSM Concept Art",
+      "group": "Illustration & drawing",
+      "tags": "fantasy BDSM gear by H.R. Giger, anatomical accuracy, weathered leather textures, steel buckles, artstation trending, 8k render",
+      "prose": "rendered as a dark fantasy BDSM concept piece",
+      "neg": "cute, cartoonish",
+      "order": 712
+    },
+    "erotic-cyberpunk": {
+      "label": "Erotic Cyberpunk",
+      "group": "Anime",
+      "tags": "cybernetic intimacy by Hajime Sorayama, chrome reflections, holographic UI overlays, liquid latex textures, rain-slicked neon streets",
+      "prose": "drawn as a high-tech cyberpunk erotic scene",
+      "neg": "historical, natural",
+      "modifiers": [
+        "nsfw-modifiers"
+      ],
+      "order": 713
+    },
+    "kink-illustrations": {
+      "label": "Kink Illustrations",
+      "group": "Illustration & drawing",
+      "tags": "cheeky comic book style by Milo Manara, thick ink lines, candy-colored accents, exaggerated proportions",
+      "prose": "drawn as a playful kink comic illustration",
+      "neg": "realistic, subtle",
+      "order": 714
+    },
+    "tantric-art": {
+      "label": "Tantric Art",
+      "group": "Painting",
+      "tags": "Khajuraho-style stone carving, chakra glow effects, sacred geometry, divine union, gold leaf accents",
+      "prose": "sculpted as a spiritual tantric union",
+      "neg": "crude, modern",
+      "order": 715
+    },
+    "fetish-fashion": {
+      "label": "Fetish Fashion",
+      "group": "Illustration & drawing",
+      "tags": "avant-garde fetish wear by Jean-Paul Gaultier, catwalk spotlights, liquid fabric reflections, Vogue editorial style",
+      "prose": "drawn as an avant-garde fetish fashion editorial",
+      "neg": "casual, natural fibers",
+      "order": 716
+    },
+    "sensual-noir": {
+      "label": "Sensual Noir",
+      "group": "Photography",
+      "tags": "film noir detective story, cigarette smoke swirls, silk stocking close-ups, dramatic high contrast",
+      "prose": "photographed as a moody, sensual film noir scene",
+      "neg": "color, modern",
+      "order": 717
+    },
+    "sensual-ink-wash": {
+      "label": "Sensual Ink Wash",
+      "group": "Painting",
+      "tags": "wet brush strokes that cling to curves, art by Itou Eight, delicate transparency effects, traditional sumi-e meets contemporary ecchi, subtle blush gradients, masterful negative space usage, 8k resolution",
+      "prose": "painted as a sensual sumi-e ink wash illustration",
+      "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
+      "modifiers": [
+        "intensity-softcore",
+        "intensity-hardcore",
+        "aesthetic-decadent",
+        "aesthetic-grunge",
+        "aesthetic-cyber",
+        "fetish-bdsm",
+        "fetish-transformation",
+        "fetish-monster"
+      ],
+      "order": 718
+    },
+    "neon-dripping-ecchi": {
+      "label": "Neon Dripping Ecchi",
+      "group": "Anime",
+      "tags": "liquid latex textures, holographic lingerie that phases in/out of existence, glowing body paint, art by Redjuice meets Satoshi Urushihara, chromatic aberration effects, ultraviolet color palette",
+      "prose": "drawn as a neon-drenched holographic ecchi scene",
+      "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
+      "modifiers": [
+        "intensity-softcore",
+        "intensity-hardcore",
+        "aesthetic-decadent",
+        "aesthetic-grunge",
+        "aesthetic-cyber",
+        "fetish-bdsm",
+        "fetish-transformation",
+        "fetish-monster"
+      ],
+      "order": 719
+    },
+    "yandere-closeup": {
+      "label": "Yandere Closeup",
+      "group": "Anime",
+      "tags": "art by Kantoku, breath fogging the camera, one bloodstained hand clutching viewer's shirt, depth of field makes eyes unnaturally sharp, lipstick slightly smeared",
+      "prose": "drawn as an intense, obsessive yandere closeup",
+      "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
+      "modifiers": [
+        "intensity-softcore",
+        "intensity-hardcore",
+        "aesthetic-decadent",
+        "aesthetic-grunge",
+        "aesthetic-cyber",
+        "fetish-bdsm",
+        "fetish-transformation",
+        "fetish-monster"
+      ],
+      "order": 720
+    },
+    "maid-uniform": {
+      "label": "Maid Uniform",
+      "group": "Anime",
+      "tags": "art by Anmi, apron strings undone, thigh-high stockings slightly rolled down, collar tag peeking out, dusting powder puff caught mid-air",
+      "prose": "drawn as a provocative maid uniform illustration",
+      "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
+      "modifiers": [
+        "intensity-softcore",
+        "intensity-hardcore",
+        "aesthetic-decadent",
+        "aesthetic-grunge",
+        "aesthetic-cyber",
+        "fetish-bdsm",
+        "fetish-transformation",
+        "fetish-monster"
+      ],
+      "order": 721
+    },
+    "demon-wife": {
+      "label": "Demon Wife",
+      "group": "Anime",
+      "tags": "art by Mika Pikazo, curling oni horns that frame the face, glowing claw marks left on sheets, tail wrapping possessively around viewer's thigh, irises that shine in low light",
+      "prose": "drawn as a seductive demon wife anime illustration",
+      "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
+      "modifiers": [
+        "intensity-softcore",
+        "intensity-hardcore",
+        "aesthetic-decadent",
+        "aesthetic-grunge",
+        "aesthetic-cyber",
+        "fetish-bdsm",
+        "fetish-transformation",
+        "fetish-monster"
+      ],
+      "order": 722
+    }
+  }
+}
