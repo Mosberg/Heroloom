@@ -971,6 +971,1050 @@
           "tags": "explicit hentai style, graphic sexual content"
         }
       }
+    },
+    "noir-lighting": {
+      "label": "noir lighting",
+      "options": {
+        "default": {
+          "label": "noir lighting",
+          "tags": "noir-lighting"
+        }
+      }
+    },
+    "film-grain": {
+      "label": "film grain",
+      "options": {
+        "default": {
+          "label": "film grain",
+          "tags": "film-grain"
+        }
+      }
+    },
+    "cinematic-angle": {
+      "label": "cinematic angle",
+      "options": {
+        "default": {
+          "label": "cinematic angle",
+          "tags": "cinematic-angle"
+        }
+      }
+    },
+    "retro-style": {
+      "label": "retro style",
+      "options": {
+        "default": {
+          "label": "retro style",
+          "tags": "retro-style"
+        }
+      }
+    },
+    "airbrushed-finish": {
+      "label": "airbrushed finish",
+      "options": {
+        "default": {
+          "label": "airbrushed finish",
+          "tags": "airbrushed-finish"
+        }
+      }
+    },
+    "vintage-color": {
+      "label": "vintage color",
+      "options": {
+        "default": {
+          "label": "vintage color",
+          "tags": "vintage-color"
+        }
+      }
+    },
+    "raw-capture": {
+      "label": "raw capture",
+      "options": {
+        "default": {
+          "label": "raw capture",
+          "tags": "raw-capture"
+        }
+      }
+    },
+    "flash-effect": {
+      "label": "flash effect",
+      "options": {
+        "default": {
+          "label": "flash effect",
+          "tags": "flash-effect"
+        }
+      }
+    },
+    "candid-shot": {
+      "label": "candid shot",
+      "options": {
+        "default": {
+          "label": "candid shot",
+          "tags": "candid-shot"
+        }
+      }
+    },
+    "woodblock-style": {
+      "label": "woodblock style",
+      "options": {
+        "default": {
+          "label": "woodblock style",
+          "tags": "woodblock-style"
+        }
+      }
+    },
+    "traditional-ink": {
+      "label": "traditional ink",
+      "options": {
+        "default": {
+          "label": "traditional ink",
+          "tags": "traditional-ink"
+        }
+      }
+    },
+    "paper-texture": {
+      "label": "paper texture",
+      "options": {
+        "default": {
+          "label": "paper texture",
+          "tags": "paper-texture"
+        }
+      }
+    },
+    "latex-shine": {
+      "label": "latex shine",
+      "options": {
+        "default": {
+          "label": "latex shine",
+          "tags": "latex-shine"
+        }
+      }
+    },
+    "neon-glow": {
+      "label": "neon glow",
+      "options": {
+        "default": {
+          "label": "neon glow",
+          "tags": "neon-glow"
+        }
+      }
+    },
+    "chrome-detail": {
+      "label": "chrome detail",
+      "options": {
+        "default": {
+          "label": "chrome detail",
+          "tags": "chrome-detail"
+        }
+      }
+    },
+    "dream-state": {
+      "label": "dream state",
+      "options": {
+        "default": {
+          "label": "dream state",
+          "tags": "dream-state"
+        }
+      }
+    },
+    "cosmic-lighting": {
+      "label": "cosmic lighting",
+      "options": {
+        "default": {
+          "label": "cosmic lighting",
+          "tags": "cosmic-lighting"
+        }
+      }
+    },
+    "soft-glow": {
+      "label": "soft glow",
+      "options": {
+        "default": {
+          "label": "soft glow",
+          "tags": "soft-glow"
+        }
+      }
+    },
+    "photo-real": {
+      "label": "photo real",
+      "options": {
+        "default": {
+          "label": "photo real",
+          "tags": "photo-real"
+        }
+      }
+    },
+    "lighting-soft": {
+      "label": "lighting soft",
+      "options": {
+        "default": {
+          "label": "lighting soft",
+          "tags": "lighting-soft"
+        }
+      }
+    },
+    "mood-romantic": {
+      "label": "mood romantic",
+      "options": {
+        "default": {
+          "label": "mood romantic",
+          "tags": "mood-romantic"
+        }
+      }
+    },
+    "editorial-lighting": {
+      "label": "editorial lighting",
+      "options": {
+        "default": {
+          "label": "editorial lighting",
+          "tags": "editorial-lighting"
+        }
+      }
+    },
+    "high-fashion-pose": {
+      "label": "high fashion pose",
+      "options": {
+        "default": {
+          "label": "high fashion pose",
+          "tags": "high-fashion-pose"
+        }
+      }
+    },
+    "sharp-detail": {
+      "label": "sharp detail",
+      "options": {
+        "default": {
+          "label": "sharp detail",
+          "tags": "sharp-detail"
+        }
+      }
+    },
+    "lofi-color-palette": {
+      "label": "lofi color palette",
+      "options": {
+        "default": {
+          "label": "lofi color palette",
+          "tags": "lofi-color-palette"
+        }
+      }
+    },
+    "intimate-setting": {
+      "label": "intimate setting",
+      "options": {
+        "default": {
+          "label": "intimate setting",
+          "tags": "intimate-setting"
+        }
+      }
+    },
+    "neon-noir": {
+      "label": "neon noir",
+      "options": {
+        "default": {
+          "label": "neon noir",
+          "tags": "neon-noir"
+        }
+      }
+    },
+    "wet-texture": {
+      "label": "wet texture",
+      "options": {
+        "default": {
+          "label": "wet texture",
+          "tags": "wet-texture"
+        }
+      }
+    },
+    "grainy-film": {
+      "label": "grainy film",
+      "options": {
+        "default": {
+          "label": "grainy film",
+          "tags": "grainy-film"
+        }
+      }
+    },
+    "pop-art-style": {
+      "label": "pop art style",
+      "options": {
+        "default": {
+          "label": "pop art style",
+          "tags": "pop-art-style"
+        }
+      }
+    },
+    "bold-outline": {
+      "label": "bold outline",
+      "options": {
+        "default": {
+          "label": "bold outline",
+          "tags": "bold-outline"
+        }
+      }
+    },
+    "vibrant-palette": {
+      "label": "vibrant palette",
+      "options": {
+        "default": {
+          "label": "vibrant palette",
+          "tags": "vibrant-palette"
+        }
+      }
+    },
+    "oil-texture": {
+      "label": "oil texture",
+      "options": {
+        "default": {
+          "label": "oil texture",
+          "tags": "oil-texture"
+        }
+      }
+    },
+    "baroque-lighting": {
+      "label": "baroque lighting",
+      "options": {
+        "default": {
+          "label": "baroque lighting",
+          "tags": "baroque-lighting"
+        }
+      }
+    },
+    "painterly-finish": {
+      "label": "painterly finish",
+      "options": {
+        "default": {
+          "label": "painterly finish",
+          "tags": "painterly-finish"
+        }
+      }
+    },
+    "glitch-effect": {
+      "label": "glitch effect",
+      "options": {
+        "default": {
+          "label": "glitch effect",
+          "tags": "glitch-effect"
+        }
+      }
+    },
+    "chromatic-aberration": {
+      "label": "chromatic aberration",
+      "options": {
+        "default": {
+          "label": "chromatic aberration",
+          "tags": "chromatic-aberration"
+        }
+      }
+    },
+    "digital-distortion": {
+      "label": "digital distortion",
+      "options": {
+        "default": {
+          "label": "digital distortion",
+          "tags": "digital-distortion"
+        }
+      }
+    },
+    "watercolor-wash": {
+      "label": "watercolor wash",
+      "options": {
+        "default": {
+          "label": "watercolor wash",
+          "tags": "watercolor-wash"
+        }
+      }
+    },
+    "soft-edge": {
+      "label": "soft edge",
+      "options": {
+        "default": {
+          "label": "soft edge",
+          "tags": "soft-edge"
+        }
+      }
+    },
+    "paper-grain": {
+      "label": "paper grain",
+      "options": {
+        "default": {
+          "label": "paper grain",
+          "tags": "paper-grain"
+        }
+      }
+    },
+    "stark-contrast": {
+      "label": "stark contrast",
+      "options": {
+        "default": {
+          "label": "stark contrast",
+          "tags": "stark-contrast"
+        }
+      }
+    },
+    "surreal-anatomy": {
+      "label": "surreal anatomy",
+      "options": {
+        "default": {
+          "label": "surreal anatomy",
+          "tags": "surreal-anatomy"
+        }
+      }
+    },
+    "monochrome": {
+      "label": "monochrome",
+      "options": {
+        "default": {
+          "label": "monochrome",
+          "tags": "monochrome"
+        }
+      }
+    },
+    "wet-skin": {
+      "label": "wet skin",
+      "options": {
+        "default": {
+          "label": "wet skin",
+          "tags": "wet-skin"
+        }
+      }
+    },
+    "cinematic-lighting": {
+      "label": "cinematic lighting",
+      "options": {
+        "default": {
+          "label": "cinematic lighting",
+          "tags": "cinematic-lighting"
+        }
+      }
+    },
+    "dreamy-glow": {
+      "label": "dreamy glow",
+      "options": {
+        "default": {
+          "label": "dreamy glow",
+          "tags": "dreamy-glow"
+        }
+      }
+    },
+    "vintage-grain": {
+      "label": "vintage grain",
+      "options": {
+        "default": {
+          "label": "vintage grain",
+          "tags": "vintage-grain"
+        }
+      }
+    },
+    "warm-tones": {
+      "label": "warm tones",
+      "options": {
+        "default": {
+          "label": "warm tones",
+          "tags": "warm-tones"
+        }
+      }
+    },
+    "charcoal-smudge": {
+      "label": "charcoal smudge",
+      "options": {
+        "default": {
+          "label": "charcoal smudge",
+          "tags": "charcoal-smudge"
+        }
+      }
+    },
+    "graphite-texture": {
+      "label": "graphite texture",
+      "options": {
+        "default": {
+          "label": "graphite texture",
+          "tags": "graphite-texture"
+        }
+      }
+    },
+    "raw-sketch": {
+      "label": "raw sketch",
+      "options": {
+        "default": {
+          "label": "raw sketch",
+          "tags": "raw-sketch"
+        }
+      }
+    },
+    "concrete-texture": {
+      "label": "concrete texture",
+      "options": {
+        "default": {
+          "label": "concrete texture",
+          "tags": "concrete-texture"
+        }
+      }
+    },
+    "harsh-lighting": {
+      "label": "harsh lighting",
+      "options": {
+        "default": {
+          "label": "harsh lighting",
+          "tags": "harsh-lighting"
+        }
+      }
+    },
+    "architectural-scale": {
+      "label": "architectural scale",
+      "options": {
+        "default": {
+          "label": "architectural scale",
+          "tags": "architectural-scale"
+        }
+      }
+    },
+    "pastel-glow": {
+      "label": "pastel glow",
+      "options": {
+        "default": {
+          "label": "pastel glow",
+          "tags": "pastel-glow"
+        }
+      }
+    },
+    "vhs-artifact": {
+      "label": "vhs artifact",
+      "options": {
+        "default": {
+          "label": "vhs artifact",
+          "tags": "vhs-artifact"
+        }
+      }
+    },
+    "surreal-backdrop": {
+      "label": "surreal backdrop",
+      "options": {
+        "default": {
+          "label": "surreal backdrop",
+          "tags": "surreal-backdrop"
+        }
+      }
+    },
+    "candle-glow": {
+      "label": "candle glow",
+      "options": {
+        "default": {
+          "label": "candle glow",
+          "tags": "candle-glow"
+        }
+      }
+    },
+    "velvet-texture": {
+      "label": "velvet texture",
+      "options": {
+        "default": {
+          "label": "velvet texture",
+          "tags": "velvet-texture"
+        }
+      }
+    },
+    "moonlight": {
+      "label": "moonlight",
+      "options": {
+        "default": {
+          "label": "moonlight",
+          "tags": "moonlight"
+        }
+      }
+    },
+    "glossy-skin": {
+      "label": "glossy skin",
+      "options": {
+        "default": {
+          "label": "glossy skin",
+          "tags": "glossy-skin"
+        }
+      }
+    },
+    "golden-hour-lighting": {
+      "label": "golden hour lighting",
+      "options": {
+        "default": {
+          "label": "golden hour lighting",
+          "tags": "golden-hour-lighting"
+        }
+      }
+    },
+    "luxury-setting": {
+      "label": "luxury setting",
+      "options": {
+        "default": {
+          "label": "luxury setting",
+          "tags": "luxury-setting"
+        }
+      }
+    },
+    "graphite-grain": {
+      "label": "graphite grain",
+      "options": {
+        "default": {
+          "label": "graphite grain",
+          "tags": "graphite-grain"
+        }
+      }
+    },
+    "sketchy-lines": {
+      "label": "sketchy lines",
+      "options": {
+        "default": {
+          "label": "sketchy lines",
+          "tags": "sketchy-lines"
+        }
+      }
+    },
+    "anatomical-accuracy": {
+      "label": "anatomical accuracy",
+      "options": {
+        "default": {
+          "label": "anatomical accuracy",
+          "tags": "anatomical-accuracy"
+        }
+      }
+    },
+    "antique-grain": {
+      "label": "antique grain",
+      "options": {
+        "default": {
+          "label": "antique grain",
+          "tags": "antique-grain"
+        }
+      }
+    },
+    "chemical-streaks": {
+      "label": "chemical streaks",
+      "options": {
+        "default": {
+          "label": "chemical streaks",
+          "tags": "chemical-streaks"
+        }
+      }
+    },
+    "vintage-sepia": {
+      "label": "vintage sepia",
+      "options": {
+        "default": {
+          "label": "vintage sepia",
+          "tags": "vintage-sepia"
+        }
+      }
+    },
+    "iridescent-glow": {
+      "label": "iridescent glow",
+      "options": {
+        "default": {
+          "label": "iridescent glow",
+          "tags": "iridescent-glow"
+        }
+      }
+    },
+    "vacuum-fit": {
+      "label": "vacuum fit",
+      "options": {
+        "default": {
+          "label": "vacuum fit",
+          "tags": "vacuum-fit"
+        }
+      }
+    },
+    "neon-accents": {
+      "label": "neon accents",
+      "options": {
+        "default": {
+          "label": "neon accents",
+          "tags": "neon-accents"
+        }
+      }
+    },
+    "dappled-light": {
+      "label": "dappled light",
+      "options": {
+        "default": {
+          "label": "dappled light",
+          "tags": "dappled-light"
+        }
+      }
+    },
+    "pastel-wash": {
+      "label": "pastel wash",
+      "options": {
+        "default": {
+          "label": "pastel wash",
+          "tags": "pastel-wash"
+        }
+      }
+    },
+    "garden-setting": {
+      "label": "garden setting",
+      "options": {
+        "default": {
+          "label": "garden setting",
+          "tags": "garden-setting"
+        }
+      }
+    },
+    "rust-texture": {
+      "label": "rust texture",
+      "options": {
+        "default": {
+          "label": "rust texture",
+          "tags": "rust-texture"
+        }
+      }
+    },
+    "harsh-fluorescent": {
+      "label": "harsh fluorescent",
+      "options": {
+        "default": {
+          "label": "harsh fluorescent",
+          "tags": "harsh-fluorescent"
+        }
+      }
+    },
+    "concrete-grain": {
+      "label": "concrete grain",
+      "options": {
+        "default": {
+          "label": "concrete grain",
+          "tags": "concrete-grain"
+        }
+      }
+    },
+    "gold-leaf": {
+      "label": "gold leaf",
+      "options": {
+        "default": {
+          "label": "gold leaf",
+          "tags": "gold-leaf"
+        }
+      }
+    },
+    "silk-patterns": {
+      "label": "silk patterns",
+      "options": {
+        "default": {
+          "label": "silk patterns",
+          "tags": "silk-patterns"
+        }
+      }
+    },
+    "flat-color": {
+      "label": "flat color",
+      "options": {
+        "default": {
+          "label": "flat color",
+          "tags": "flat-color"
+        }
+      }
+    },
+    "polished-stone": {
+      "label": "polished stone",
+      "options": {
+        "default": {
+          "label": "polished stone",
+          "tags": "polished-stone"
+        }
+      }
+    },
+    "dynamic-pose": {
+      "label": "dynamic pose",
+      "options": {
+        "default": {
+          "label": "dynamic pose",
+          "tags": "dynamic-pose"
+        }
+      }
+    },
+    "museum-lighting": {
+      "label": "museum lighting",
+      "options": {
+        "default": {
+          "label": "museum lighting",
+          "tags": "museum-lighting"
+        }
+      }
+    },
+    "technicolor": {
+      "label": "technicolor",
+      "options": {
+        "default": {
+          "label": "technicolor",
+          "tags": "technicolor"
+        }
+      }
+    },
+    "space-age-plastic": {
+      "label": "space age plastic",
+      "options": {
+        "default": {
+          "label": "space age plastic",
+          "tags": "space-age-plastic"
+        }
+      }
+    },
+    "bubble-glass": {
+      "label": "bubble glass",
+      "options": {
+        "default": {
+          "label": "bubble glass",
+          "tags": "bubble-glass"
+        }
+      }
+    },
+    "muscular-detail": {
+      "label": "muscular detail",
+      "options": {
+        "default": {
+          "label": "muscular detail",
+          "tags": "muscular-detail"
+        }
+      }
+    },
+    "savage-landscape": {
+      "label": "savage landscape",
+      "options": {
+        "default": {
+          "label": "savage landscape",
+          "tags": "savage-landscape"
+        }
+      }
+    },
+    "heavy-oil": {
+      "label": "heavy oil",
+      "options": {
+        "default": {
+          "label": "heavy oil",
+          "tags": "heavy-oil"
+        }
+      }
+    },
+    "ultra-detail": {
+      "label": "ultra detail",
+      "options": {
+        "default": {
+          "label": "ultra detail",
+          "tags": "ultra-detail"
+        }
+      }
+    },
+    "skin-texture": {
+      "label": "skin texture",
+      "options": {
+        "default": {
+          "label": "skin texture",
+          "tags": "skin-texture"
+        }
+      }
+    },
+    "natural-light": {
+      "label": "natural light",
+      "options": {
+        "default": {
+          "label": "natural light",
+          "tags": "natural-light"
+        }
+      }
+    },
+    "lighting-natural": {
+      "label": "lighting natural",
+      "options": {
+        "default": {
+          "label": "lighting natural",
+          "tags": "lighting-natural"
+        }
+      }
+    },
+    "camera-shot": {
+      "label": "camera shot",
+      "options": {
+        "default": {
+          "label": "camera shot",
+          "tags": "camera-shot"
+        }
+      }
+    },
+    "lighting-harsh": {
+      "label": "lighting harsh",
+      "options": {
+        "default": {
+          "label": "lighting harsh",
+          "tags": "lighting-harsh"
+        }
+      }
+    },
+    "bright-white": {
+      "label": "bright white",
+      "options": {
+        "default": {
+          "label": "bright white",
+          "tags": "bright-white"
+        }
+      }
+    },
+    "sterile-look": {
+      "label": "sterile look",
+      "options": {
+        "default": {
+          "label": "sterile look",
+          "tags": "sterile-look"
+        }
+      }
+    },
+    "opulence": {
+      "label": "opulence",
+      "options": {
+        "default": {
+          "label": "opulence",
+          "tags": "opulence"
+        }
+      }
+    },
+    "pastel-palette": {
+      "label": "pastel palette",
+      "options": {
+        "default": {
+          "label": "pastel palette",
+          "tags": "pastel-palette"
+        }
+      }
+    },
+    "ornate-detail": {
+      "label": "ornate detail",
+      "options": {
+        "default": {
+          "label": "ornate detail",
+          "tags": "ornate-detail"
+        }
+      }
+    },
+    "analog-noise": {
+      "label": "analog noise",
+      "options": {
+        "default": {
+          "label": "analog noise",
+          "tags": "analog-noise"
+        }
+      }
+    },
+    "vhs-glitch": {
+      "label": "vhs glitch",
+      "options": {
+        "default": {
+          "label": "vhs glitch",
+          "tags": "vhs-glitch"
+        }
+      }
+    },
+    "candid-angle": {
+      "label": "candid angle",
+      "options": {
+        "default": {
+          "label": "candid angle",
+          "tags": "candid-angle"
+        }
+      }
+    },
+    "ray-tracing": {
+      "label": "ray tracing",
+      "options": {
+        "default": {
+          "label": "ray tracing",
+          "tags": "ray-tracing"
+        }
+      }
+    },
+    "high-detail": {
+      "label": "high detail",
+      "options": {
+        "default": {
+          "label": "high detail",
+          "tags": "high-detail"
+        }
+      }
+    },
+    "deep-shadows": {
+      "label": "deep shadows",
+      "options": {
+        "default": {
+          "label": "deep shadows",
+          "tags": "deep-shadows"
+        }
+      }
+    },
+    "rich-oil-texture": {
+      "label": "rich oil texture",
+      "options": {
+        "default": {
+          "label": "rich oil texture",
+          "tags": "rich-oil-texture"
+        }
+      }
+    },
+    "dramatic-pose": {
+      "label": "dramatic pose",
+      "options": {
+        "default": {
+          "label": "dramatic pose",
+          "tags": "dramatic-pose"
+        }
+      }
+    },
+    "wet-look": {
+      "label": "wet look",
+      "options": {
+        "default": {
+          "label": "wet look",
+          "tags": "wet-look"
+        }
+      }
+    },
+    "bioluminescent-glow": {
+      "label": "bioluminescent glow",
+      "options": {
+        "default": {
+          "label": "bioluminescent glow",
+          "tags": "bioluminescent-glow"
+        }
+      }
+    },
+    "metallic-sheen": {
+      "label": "metallic sheen",
+      "options": {
+        "default": {
+          "label": "metallic sheen",
+          "tags": "metallic-sheen"
+        }
+      }
+    },
+    "polaroid-border": {
+      "label": "polaroid border",
+      "options": {
+        "default": {
+          "label": "polaroid border",
+          "tags": "polaroid-border"
+        }
+      }
+    },
+    "washed-out-tones": {
+      "label": "washed out tones",
+      "options": {
+        "default": {
+          "label": "washed out tones",
+          "tags": "washed-out-tones"
+        }
+      }
+    },
+    "flash-burn": {
+      "label": "flash burn",
+      "options": {
+        "default": {
+          "label": "flash burn",
+          "tags": "flash-burn"
+        }
+      }
     }
   }
 }
