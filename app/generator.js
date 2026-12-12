@@ -422,7 +422,8 @@ export function buildPrompts(ix, state, desc = describe(ix, state)) {
   let positive;
   if (model.natural) {
     const lead = [style.prose ? cap(style.prose.replace(/^rendered as |^painted as |^drawn as |^drawn in |^presented as |^illustrated like |^depicted in |^styled like |^captured as |^built as |^inked with |^painted in /, "")) : "", ].filter(Boolean);
-    if (modTags.length) lead[0] = lead.length ? `${lead[0]}, ${modTags.join(", ")}` : cap(modTags.join(", "));
+    const styleTags = [style.tags?.trim(), ...modTags].filter(Boolean).join(", ");
+    if (styleTags) lead[0] = lead.length ? `${lead[0]}: ${styleTags}` : cap(styleTags);
     positive = `${lead.length ? lead[0] + ". " : ""}${desc.prose.replace(/\n+/g, " ")}${P.posExtra.trim() ? " " + P.posExtra.trim() : ""}`;
     // the style's own keywords close the prompt, so a long description does not drown the look
     if (style.tags?.trim()) positive += ` Art style: ${style.tags.trim()}.`;

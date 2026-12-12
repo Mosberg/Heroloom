@@ -597,8 +597,9 @@ def build_prompts(ix, state: dict, desc: dict | None = None) -> dict:
     # positive
     if model.get("natural"):
         lead = cap(_STYLE_VERB.sub("", style["prose"], count=1)) if style.get("prose") else ""
-        if mod_tags:
-            lead = f"{lead}, {', '.join(mod_tags)}" if lead else cap(", ".join(mod_tags))
+        style_tags = ", ".join(t for t in [(style.get("tags") or "").strip(), *mod_tags] if t)
+        if style_tags:
+            lead = f"{lead}: {style_tags}" if lead else cap(style_tags)
         flat = re.sub(r"\n+", " ", desc["prose"])
         extra = " " + P["posExtra"].strip() if P["posExtra"].strip() else ""
         positive = f"{lead + '. ' if lead else ''}{flat}{extra}"

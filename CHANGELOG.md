@@ -25,6 +25,10 @@ All notable changes to Heroloom, by [Mosberg](https://github.com/Mosberg).
 - **Style previews:** `npm run previews` (`scripts/style_previews.py`) renders every style on the same knight with
   ComfyUI (Z-Image Turbo, 576×768, seed 1234) into `content/styles/previews/<id>.webp` (300×400, ~15 KB). The
   build sets them as `image`. Both studios show the chosen style's preview and a 🖼 gallery of all of them.
+- **Stronger styles in natural-language prompts** (Z-Image, Qwen-Image, Flux): the prompt now opens with the style
+  and its tags ("Classic manga in black and white: monochrome, greyscale, screentones, …") and closes with
+  "Art style: …". Before, only the one-line style prose was used, and a long description drowned it: B&W manga came
+  out in colour and 1920s photos were not sepia. Both studios; parity holds.
 - **Styles schema:** new `group` (sections in the select and gallery; every style has one), `image`, and
   `modifiers` items must be kebab-case and unique. The build warns about a missing image file.
 - **Style modifiers**, a new content kind (`content/style-modifiers/`, 14 selects, 116 options): shot, colour
