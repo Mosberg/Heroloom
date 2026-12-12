@@ -602,6 +602,9 @@ def build_prompts(ix, state: dict, desc: dict | None = None) -> dict:
         flat = re.sub(r"\n+", " ", desc["prose"])
         extra = " " + P["posExtra"].strip() if P["posExtra"].strip() else ""
         positive = f"{lead + '. ' if lead else ''}{flat}{extra}"
+        # the style's own keywords close the prompt, so a long description does not drown the look
+        if (style.get("tags") or "").strip():
+            positive += f" Art style: {style['tags'].strip()}."
         if P["quality"] and model.get("quality"):
             positive += f" {cap(model['quality'])}."
     else:

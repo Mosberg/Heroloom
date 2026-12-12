@@ -56,13 +56,13 @@ shot sizes, camera angles, expressions, speech, thought, shout, whisper and narr
 ▶ renders every panel in ComfyUI with that panel's framing, camera, expression and location. 🔊 voices the page with
 Voicebox, with a narrator voice and a delivery per bubble type, joined into one WAV. The **📖 Comic** tab lays the
 panels out on a manga or comic page: layouts, right-to-left or left-to-right reading, bundled lettering fonts,
-true-greyscale B&W. Export it as PNG or CBZ. There are 28 **manga, comic and cartoon art styles** (classic manga,
+true-greyscale B&W. Export it as PNG or CBZ. There are 30 **manga, comic and cartoon art styles** (classic manga,
 shonen, shoujo, seinen, webtoon, superhero, golden age, noir, ligne claire, Saturday-morning cartoon, storybook…),
 each in black & white and in colour.
 
-**136 art styles** in all, sorted into sections (photo, painting, anime, manga & comics, character design,
+**198 art styles** in all, sorted into sections (photo, painting, anime, manga & comics, character design,
 animation & 3D, illustration, icons…), each with a **preview image** of the same knight, and a 🖼 gallery to pick
-from. Many offer **style modifiers** (68 selects): shot, colour grading, lighting, mood, fantasy or sci-fi theme,
+from. Many offer **style modifiers** (209 selects): shot, colour grading, lighting, mood, fantasy or sci-fi theme,
 ink, brushwork, era, finish and more.
 
 **Character LoRA** (from Manga Studio). The ComfyUI tab renders a **training set**: the character in varied shots,
