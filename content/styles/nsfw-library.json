@@ -4,7 +4,7 @@
   "entries": {
     "sensual-oil-painting": {
       "label": "Sensual Oil Painting",
-      "group": "Painting",
+      "group": "NSFW Painting",
       "tags": "oil on canvas by Caravaggio, chiaroscuro lighting, Baroque masterpiece, sensual drapery, flushed skin tones, intimate composition, hyper-detailed textures, high resolution, museum quality",
       "prose": "painted as a sensual oil masterpiece in the style of Caravaggio",
       "neg": "modern, digital, cartoon",
@@ -12,7 +12,7 @@
     },
     "boudoir-photography": {
       "label": "Boudoir Photography",
-      "group": "Photography",
+      "group": "NSFW Photography",
       "tags": "1940s pin-up style, Kodachrome film grain, silk sheets, diffused lighting, sheer fabrics, vintage lingerie, soft shadows, 8k photo realism",
       "prose": "photographed as a 1940s vintage boudoir shot",
       "neg": "explicit, modern",
@@ -28,7 +28,7 @@
     },
     "bdsm-concept-art": {
       "label": "BDSM Concept Art",
-      "group": "Illustration & drawing",
+      "group": "NSFW Illustration & drawing",
       "tags": "fantasy BDSM gear by H.R. Giger, anatomical accuracy, weathered leather textures, steel buckles, artstation trending, 8k render",
       "prose": "rendered as a dark fantasy BDSM concept piece",
       "neg": "cute, cartoonish",
@@ -36,18 +36,16 @@
     },
     "erotic-cyberpunk": {
       "label": "Erotic Cyberpunk",
-      "group": "Anime",
+      "group": "NSFW Anime",
       "tags": "cybernetic intimacy by Hajime Sorayama, chrome reflections, holographic UI overlays, liquid latex textures, rain-slicked neon streets",
       "prose": "drawn as a high-tech cyberpunk erotic scene",
       "neg": "historical, natural",
-      "modifiers": [
-        "nsfw-modifiers"
-      ],
+      "modifiers": ["nsfw-modifiers"],
       "order": 713
     },
     "kink-illustrations": {
       "label": "Kink Illustrations",
-      "group": "Illustration & drawing",
+      "group": "NSFW Illustration & drawing",
       "tags": "cheeky comic book style by Milo Manara, thick ink lines, candy-colored accents, exaggerated proportions",
       "prose": "drawn as a playful kink comic illustration",
       "neg": "realistic, subtle",
@@ -55,7 +53,7 @@
     },
     "tantric-art": {
       "label": "Tantric Art",
-      "group": "Painting",
+      "group": "NSFW Painting",
       "tags": "Khajuraho-style stone carving, chakra glow effects, sacred geometry, divine union, gold leaf accents",
       "prose": "sculpted as a spiritual tantric union",
       "neg": "crude, modern",
@@ -63,7 +61,7 @@
     },
     "fetish-fashion": {
       "label": "Fetish Fashion",
-      "group": "Illustration & drawing",
+      "group": "NSFW Illustration & drawing",
       "tags": "avant-garde fetish wear by Jean-Paul Gaultier, catwalk spotlights, liquid fabric reflections, Vogue editorial style",
       "prose": "drawn as an avant-garde fetish fashion editorial",
       "neg": "casual, natural fibers",
@@ -71,7 +69,7 @@
     },
     "sensual-noir": {
       "label": "Sensual Noir",
-      "group": "Photography",
+      "group": "NSFW Photography",
       "tags": "film noir detective story, cigarette smoke swirls, silk stocking close-ups, dramatic high contrast",
       "prose": "photographed as a moody, sensual film noir scene",
       "neg": "color, modern",
@@ -79,7 +77,7 @@
     },
     "sensual-ink-wash": {
       "label": "Sensual Ink Wash",
-      "group": "Painting",
+      "group": "NSFW Painting",
       "tags": "wet brush strokes that cling to curves, art by Itou Eight, delicate transparency effects, traditional sumi-e meets contemporary ecchi, subtle blush gradients, masterful negative space usage, 8k resolution",
       "prose": "painted as a sensual sumi-e ink wash illustration",
       "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
@@ -97,7 +95,7 @@
     },
     "neon-dripping-ecchi": {
       "label": "Neon Dripping Ecchi",
-      "group": "Anime",
+      "group": "NSFW Anime",
       "tags": "liquid latex textures, holographic lingerie that phases in/out of existence, glowing body paint, art by Redjuice meets Satoshi Urushihara, chromatic aberration effects, ultraviolet color palette",
       "prose": "drawn as a neon-drenched holographic ecchi scene",
       "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
@@ -115,7 +113,7 @@
     },
     "yandere-closeup": {
       "label": "Yandere Closeup",
-      "group": "Anime",
+      "group": "NSFW Anime",
       "tags": "art by Kantoku, breath fogging the camera, one bloodstained hand clutching viewer's shirt, depth of field makes eyes unnaturally sharp, lipstick slightly smeared",
       "prose": "drawn as an intense, obsessive yandere closeup",
       "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
@@ -133,7 +131,7 @@
     },
     "maid-uniform": {
       "label": "Maid Uniform",
-      "group": "Anime",
+      "group": "NSFW Anime",
       "tags": "art by Anmi, apron strings undone, thigh-high stockings slightly rolled down, collar tag peeking out, dusting powder puff caught mid-air",
       "prose": "drawn as a provocative maid uniform illustration",
       "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
@@ -151,7 +149,7 @@
     },
     "demon-wife": {
       "label": "Demon Wife",
-      "group": "Anime",
+      "group": "NSFW Anime",
       "tags": "art by Mika Pikazo, curling oni horns that frame the face, glowing claw marks left on sheets, tail wrapping possessively around viewer's thigh, irises that shine in low light",
       "prose": "drawn as a seductive demon wife anime illustration",
       "neg": "lowres, bad anatomy, poorly drawn hands, disfigured, blurry",
@@ -166,6 +164,394 @@
         "fetish-monster"
       ],
       "order": 722
+    },
+    "cinematic-noir-adult": {
+      "label": "Noir Cinematic Adult",
+      "group": "Adult Cinematic",
+      "tags": "film noir, explicit, high contrast, chiaroscuro lighting, smoke, rain-slicked skin, dramatic shadows, moody atmosphere, 35mm film grain",
+      "prose": "captured as a grainy, high-contrast noir erotic cinematic shot",
+      "neg": "bright, colorful, cartoon, 3d render, modest",
+      "modifiers": ["noir-lighting", "film-grain", "cinematic-angle"],
+      "order": 723
+    },
+    "hyper-realistic-skin-adult": {
+      "label": "Hyper-Realistic Adult",
+      "group": "Adult Realism",
+      "tags": "8k UHD, photorealistic, explicit nudity, detailed skin pores, sweat droplets, subsurface scattering, soft natural lighting, intimate close-up",
+      "prose": "photographed as a hyper-realistic, explicit intimate portrait",
+      "neg": "anime, drawing, painting, plastic skin, clothed",
+      "modifiers": ["ultra-detail", "skin-texture", "natural-light"],
+      "order": 724
+    },
+    "vintage-pinup-adult": {
+      "label": "Vintage Adult Pin-up",
+      "group": "Adult Illustrated",
+      "tags": "1950s pin-up art, explicit, Gil Elgren style, saturated colors, soft airbrushed skin, playful eroticism, classic lingerie, painterly",
+      "prose": "painted as a classic mid-century explicit pin-up illustration",
+      "neg": "modern, digital, 3d, photo, modest",
+      "modifiers": ["retro-style", "airbrushed-finish", "vintage-color"],
+      "order": 725
+    },
+    "grunge-raw-adult": {
+      "label": "Raw Grunge Adult",
+      "group": "Adult Realism",
+      "tags": "unfiltered, explicit, candid photography, flash lighting, messy environment, realistic anatomy, raw texture, unapologetic, gritty",
+      "prose": "captured as a raw, candid, and explicit grunge-style photograph",
+      "neg": "studio lighting, polished, airbrushed, anime, modest",
+      "modifiers": ["raw-capture", "flash-effect", "candid-shot"],
+      "order": 726
+    },
+    "u-kiyo-e-adult": {
+      "label": "Shunga (Ukiyo-e) Adult",
+      "group": "Adult Anime/Traditional",
+      "tags": "traditional Japanese woodblock print, shunga, explicit, flat colors, bold outlines, ornate patterns, historical eroticism, parchment texture",
+      "prose": "drawn as an explicit traditional Shunga woodblock print",
+      "neg": "3d, photo, realistic, modern, modest",
+      "modifiers": ["woodblock-style", "traditional-ink", "paper-texture"],
+      "order": 727
+    },
+    "cyber-fetish-adult": {
+      "label": "Cyber-Fetish Adult",
+      "group": "Adult Character Design",
+      "tags": "latex, chrome, explicit, neon accents, biomechanical details, high-gloss skin, futuristic bondage, synthwave palette",
+      "prose": "rendered as a high-gloss, explicit cyber-fetish character",
+      "neg": "natural, rustic, modest, sketch, 2d",
+      "modifiers": ["latex-shine", "neon-glow", "chrome-detail"],
+      "order": 728
+    },
+    "ethereal-void-adult": {
+      "label": "Ethereal Void Adult",
+      "group": "Adult Cinematic",
+      "tags": "surrealism, explicit, floating bodies, cosmic background, glowing outlines, soft focus, dreamlike eroticism, iridescent skin",
+      "prose": "painted as a surreal, explicit, and ethereal cosmic erotic scene",
+      "neg": "grounded, urban, realistic, modest, harsh lines",
+      "modifiers": ["dream-state", "cosmic-lighting", "soft-glow"],
+      "order": 729
+    },
+    "anime-cinematic-adult": {
+      "label": "Cinematic adult anime",
+      "group": "Adult Anime",
+      "tags": "cinematic anime illustration, explicit content, nudity, detailed genitals, erotic pose, dramatic perspective, volumetric light, rim lighting, rich color grading",
+      "prose": "painted as an explicit cinematic anime key visual",
+      "neg": "photo, realistic, 3d render, flat lighting, clothed",
+      "modifiers": [
+        "anime-look",
+        "anime-effect",
+        "cinematic-shot",
+        "quality-finish"
+      ],
+      "order": 730
+    },
+    "soft-shoujo-adult": {
+      "label": "Soft adult shoujo",
+      "group": "Adult Anime",
+      "tags": "shoujo anime illustration, softcore, semi-nude, delicate lineart, pastel colors, gentle lighting, sparkles, romantic erotic aesthetic",
+      "prose": "drawn as a soft, dreamy erotic shoujo illustration",
+      "neg": "photo, realistic, 3d render, harsh shadows, fully clothed",
+      "modifiers": ["anime-look", "mood", "portrait-focus", "quality-finish"],
+      "order": 731
+    },
+    "dark-fantasy-adult": {
+      "label": "Dark fantasy adult anime",
+      "group": "Adult Anime",
+      "tags": "dark fantasy anime, explicit, gothic erotica, dramatic shadows, ominous atmosphere, intricate lingerie, painterly anime rendering",
+      "prose": "painted as gothic dark fantasy erotic anime",
+      "neg": "photo, realistic, 3d render, bright, cheerful, modest",
+      "modifiers": [
+        "anime-look",
+        "fantasy-theme",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 732
+    },
+    "cyberpunk-adult": {
+      "label": "Cyberpunk neon adult",
+      "group": "Adult Anime",
+      "tags": "cyberpunk anime, explicit, neon lights, night city, rain, reflective skin, erotic cyberware, glowing signs, intense color contrast",
+      "prose": "drawn as neon-soaked erotic cyberpunk anime",
+      "neg": "photo, realistic, 3d render, daylight, modest",
+      "modifiers": [
+        "anime-look",
+        "scifi-style",
+        "lighting-effect",
+        "quality-finish"
+      ],
+      "order": 733
+    },
+    "cg-feature-adult": {
+      "label": "3D adult feature character",
+      "group": "Adult Character Design",
+      "tags": "stylized 3d animated film character, explicit nudity, anatomically correct, subsurface scattering, detailed skin texture, erotic pose",
+      "prose": "rendered as a 3D animated adult feature film character",
+      "neg": "photo, anime, 2d, sketch, clothing",
+      "modifiers": ["cg-look", "cg-effect"],
+      "order": 734
+    },
+    "comic-character-adult": {
+      "label": "Adult comic book character",
+      "group": "Adult Character Design",
+      "tags": "comic book character art, explicit, bold shadows, dramatic foreshortening, detailed anatomy, high contrast, pin-up style",
+      "prose": "drawn as an explicit comic book character pin-up",
+      "neg": "photo, 3d render, soft, modest",
+      "modifiers": ["comic-school", "comic-presentation"],
+      "order": 735
+    },
+    "superhero-dark-adult": {
+      "label": "Superhero comic · dark erotic",
+      "group": "Adult Character Design",
+      "tags": "superhero comic art, explicit, brooding, heroic proportions, bold inked lineart, deep shadows, erotic costuming, night city",
+      "prose": "drawn as a dark, brooding explicit superhero comic",
+      "neg": "photo, anime, pastel, modest",
+      "modifiers": ["hero-dark-era", "hero-presentation"],
+      "order": 736
+    },
+    "clean-anime-adult": {
+      "label": "Clean modern adult anime",
+      "group": "Adult Character Design",
+      "tags": "modern anime character design, explicit, clean lineart, sharp cel shading, detailed anatomy, erotic key visual",
+      "prose": "drawn as a clean modern adult anime character design",
+      "neg": "photo, realistic, 3d render, sketch, modest",
+      "modifiers": ["anime-look", "anime-effect"],
+      "order": 737
+    },
+    "raw-photo-adult": {
+      "label": "Raw erotic photography",
+      "group": "Adult Realism",
+      "tags": "high resolution photo, raw photo, explicit, candid lighting, natural skin texture, detailed anatomy, 8k uhd, high dynamic range",
+      "prose": "captured as a raw, explicit high-resolution photograph",
+      "neg": "anime, cg, render, drawing, painting, airbrushed, plastic skin",
+      "modifiers": ["photo-real", "lighting-natural", "camera-shot"],
+      "order": 738
+    },
+    "boudoir-glamour-adult": {
+      "label": "Boudoir glamour adult",
+      "group": "Adult Realism",
+      "tags": "glamour photography, explicit, soft focus, silk sheets, luxurious lighting, intimate atmosphere, high fashion eroticism",
+      "prose": "photographed as a luxurious explicit boudoir session",
+      "neg": "anime, 3d render, cartoon, rough, dirty, low quality",
+      "modifiers": ["photo-real", "lighting-soft", "mood-romantic"],
+      "order": 739
+    },
+    "gritty-underground-adult": {
+      "label": "Gritty underground adult",
+      "group": "Adult Realism",
+      "tags": "underground aesthetic, explicit, harsh flash, grainy film, industrial setting, raw emotion, unpolished eroticism",
+      "prose": "captured as a gritty, explicit underground film still",
+      "neg": "clean, polished, 3d render, anime, modest, bright",
+      "modifiers": ["photo-real", "film-grain", "lighting-harsh"],
+      "order": 740
+    },
+    "vogue-editorial-adult": {
+      "label": "High-Fashion Editorial Adult",
+      "group": "Adult Realism",
+      "tags": "high fashion photography, explicit, avant-garde posing, stark studio lighting, high contrast, luxury fabrics, sheer textiles, polished skin, sharp focus, 8k resolution",
+      "prose": "captured as a provocative high-fashion editorial spread for an adult luxury magazine",
+      "neg": "amateur, blurry, low res, cartoon, anime, modest",
+      "modifiers": ["editorial-lighting", "high-fashion-pose", "sharp-detail"],
+      "order": 741
+    },
+    "lofi-bedroom-adult": {
+      "label": "Lo-Fi Bedroom Adult",
+      "group": "Adult Anime",
+      "tags": "lofi aesthetic, explicit, soft purple and orange lighting, messy room, anime style, cozy atmosphere, intimate, soft shadows, nostalgic mood",
+      "prose": "drawn as a cozy, explicit lo-fi hip hop aesthetic anime scene",
+      "neg": "harsh lighting, clinical, 3d render, photorealistic, modest",
+      "modifiers": ["lofi-color-palette", "soft-glow", "intimate-setting"],
+      "order": 742
+    },
+    "gritty-noir-adult": {
+      "label": "Gritty Urban Adult",
+      "group": "Adult Realism",
+      "tags": "street photography, explicit, neon reflections in rain, cinematic noir, wet skin, harsh shadows, urban decay, moody, raw, high ISO grain",
+      "prose": "captured as a raw, explicit, neon-lit urban noir photograph",
+      "neg": "bright, cheerful, studio lighting, anime, 3d render, modest",
+      "modifiers": ["neon-noir", "wet-texture", "grainy-film"],
+      "order": 743
+    },
+    "pop-art-explicit": {
+      "label": "Pop Art Adult",
+      "group": "Adult Illustrated",
+      "tags": "pop art style, Roy Lichtenstein influence, explicit, Ben-Day dots, bold primary colors, thick black outlines, comic book aesthetics, vibrant",
+      "prose": "rendered as a bold, explicit pop-art illustration with Ben-Day dots",
+      "neg": "photo, realistic, 3d, muted colors, modest",
+      "modifiers": ["pop-art-style", "bold-outline", "vibrant-palette"],
+      "order": 744
+    },
+    "dark-romance-oil": {
+      "label": "Dark Romance Oil Painting",
+      "group": "Adult Illustrated",
+      "tags": "oil on canvas, explicit, baroque style, chiaroscuro, deep reds and golds, heavy brushstrokes, dramatic lighting, sensual, classical art",
+      "prose": "painted as a dramatic, explicit baroque oil painting of a sensual encounter",
+      "neg": "photo, anime, digital art, bright colors, modest",
+      "modifiers": ["oil-texture", "baroque-lighting", "painterly-finish"],
+      "order": 745
+    },
+    "glitch-core-adult": {
+      "label": "Glitch-Core Adult",
+      "group": "Adult Cinematic",
+      "tags": "digital glitch, explicit, chromatic aberration, datamoshing, neon artifacts, surreal, fragmented anatomy, high contrast, cyberpunk",
+      "prose": "rendered as a surreal, explicit glitch-core digital artwork",
+      "neg": "clean, traditional, photo, painting, modest",
+      "modifiers": [
+        "glitch-effect",
+        "chromatic-aberration",
+        "digital-distortion"
+      ],
+      "order": 746
+    },
+    "watercolor-erotica": {
+      "label": "Soft Watercolor Erotica",
+      "group": "Adult Illustrated",
+      "tags": "watercolor painting, explicit, soft edges, bleeding colors, wet-on-wet technique, ethereal, romantic, delicate paper texture",
+      "prose": "painted as a delicate, explicit watercolor erotic scene",
+      "neg": "sharp lines, 3d render, photo, bold colors, modest",
+      "modifiers": ["watercolor-wash", "soft-edge", "paper-grain"],
+      "order": 747
+    },
+    "clinical-studio-adult": {
+      "label": "Clinical Studio Adult",
+      "group": "Adult Realism",
+      "tags": "stark white background, high-key lighting, medical precision, explicit, sharp focus, sterile environment, high contrast, 8k, commercial photography",
+      "prose": "captured as a clinical, high-contrast explicit studio photograph",
+      "neg": "warm, cozy, dark, blurry, anime, painting",
+      "modifiers": ["bright-white", "sharp-detail", "sterile-look"],
+      "order": 748
+    },
+    "decadent-rococo-adult": {
+      "label": "Decadent Rococo Adult",
+      "group": "Adult Illustrated",
+      "tags": "Fragonard style, explicit, pastel pinks and creams, ornate gold leaf, lush gardens, silk ribbons, opulent eroticism, oil on canvas",
+      "prose": "painted as a decadent, explicit Rococo-era masterpiece",
+      "neg": "modern, gritty, cyberpunk, minimal, modest",
+      "modifiers": ["opulence", "pastel-palette", "ornate-detail"],
+      "order": 749
+    },
+    "VHS-grunge-adult": {
+      "label": "VHS Grunge Adult",
+      "group": "Adult Cinematic",
+      "tags": "1990s home video, explicit, tracking errors, color bleeding, low resolution, analog noise, candid intimacy, nostalgic grain, 4:3 aspect ratio",
+      "prose": "captured as a raw, explicit VHS home-movie recording",
+      "neg": "8k, sharp, professional, 3d render, anime",
+      "modifiers": ["analog-noise", "vhs-glitch", "candid-angle"],
+      "order": 750
+    },
+    "dark-ink-horror-adult": {
+      "label": "Dark Ink Horror Adult",
+      "group": "Adult Illustration & drawing",
+      "tags": "Junji Ito style, explicit, high contrast ink, surreal body horror, intricate lineart, monochrome, unsettling eroticism, gothic",
+      "prose": "drawn as a surreal, explicit dark-ink horror illustration",
+      "neg": "colorful, bright, soft, 3d render, modest",
+      "modifiers": ["stark-contrast", "surreal-anatomy", "monochrome"],
+      "order": 751
+    },
+    "neon-noir-adult": {
+      "label": "Neon Noir Adult",
+      "group": "Adult Realism",
+      "tags": "cyberpunk city, explicit, purple and teal lighting, rain-slicked skin, cinematic depth of field, futuristic luxury, high contrast, 8k photo",
+      "prose": "photographed as an explicit, neon-drenched noir scene",
+      "neg": "daylight, nature, pastel, anime, modest",
+      "modifiers": ["neon-glow", "wet-skin", "cinematic-lighting"],
+      "order": 752
+    },
+    "soft-focus-vintage-adult": {
+      "label": "Soft Focus Vintage Adult",
+      "group": "Adult Realism",
+      "tags": "1970s glamour photography, explicit, diffused lighting, warm tones, soft edges, grain, intimate atmosphere, dreamy quality",
+      "prose": "photographed as a soft-focus, explicit vintage glamour shot",
+      "neg": "sharp, digital, clinical, neon, modest",
+      "modifiers": ["dreamy-glow", "vintage-grain", "warm-tones"],
+      "order": 753
+    },
+    "hyper-realistic-cg-adult": {
+      "label": "Hyper-Realistic CG Adult",
+      "group": "Adult Character Design",
+      "tags": "unreal engine 5, explicit, subsurface scattering, pore-level detail, ray-traced reflections, anatomically perfect, 8k render, octane render",
+      "prose": "rendered as a hyper-realistic, explicit 3D digital human",
+      "neg": "anime, drawing, painting, blurry, modest",
+      "modifiers": ["skin-texture", "ray-tracing", "high-detail"],
+      "order": 754
+    },
+    "sketchbook-erotica": {
+      "label": "Sketchbook Erotica",
+      "group": "Adult Illustration & drawing",
+      "tags": "charcoal and graphite, explicit, rough gestural lines, smudged edges, cream-colored paper, intimate sketches, art study",
+      "prose": "drawn as an explicit, raw charcoal sketchbook study",
+      "neg": "digital, colorful, polished, 3d render, modest",
+      "modifiers": ["charcoal-smudge", "graphite-texture", "raw-sketch"],
+      "order": 755
+    },
+    "brutalist-erotica": {
+      "label": "Brutalist Erotica",
+      "group": "Adult Realism",
+      "tags": "raw concrete architecture, explicit, stark geometry, high contrast shadows, cold grey palette, scale disparity, industrial atmosphere, cinematic wide shots",
+      "prose": "captured as a stark, explicit encounter within a brutalist concrete environment",
+      "neg": "nature, soft, cozy, colorful, modest",
+      "modifiers": ["concrete-texture", "harsh-lighting", "architectural-scale"],
+      "order": 756
+    },
+    "vaporwave-ecchi": {
+      "label": "Vaporwave Ecchi",
+      "group": "Adult Anime",
+      "tags": "90s anime aesthetic, explicit, pastel pinks and teals, glitch art, lo-fi VHS grain, tropical palms, marble statues, surreal neon landscapes",
+      "prose": "drawn as a surreal, explicit vaporwave-inspired anime scene",
+      "neg": "realistic, dark, gritty, modest",
+      "modifiers": ["pastel-glow", "vhs-artifact", "surreal-backdrop"],
+      "order": 757
+    },
+    "baroque-chiaroscuro-adult": {
+      "label": "Baroque Chiaroscuro Adult",
+      "group": "Adult Illustrated",
+      "tags": "extreme light and shadow, explicit, deep ochre and crimson, dramatic drapery, fleshy textures, oil painting, divine eroticism, high drama",
+      "prose": "painted as an explicit Baroque masterpiece utilizing heavy chiaroscuro",
+      "neg": "flat lighting, bright, modern, modest, digital",
+      "modifiers": ["deep-shadows", "rich-oil-texture", "dramatic-pose"],
+      "order": 758
+    },
+    "cyber-organic-explicit": {
+      "label": "Cyber-Organic Explicit",
+      "group": "Adult Character Design",
+      "tags": "biomechanical, explicit, translucent skin, glowing nerve endings, fused metal and flesh, H.R. Giger influence, wet textures, intricate circuitry",
+      "prose": "rendered as a hyper-detailed, explicit cyber-organic fusion",
+      "neg": "natural, simple, modest, cartoon",
+      "modifiers": ["wet-look", "bioluminescent-glow", "metallic-sheen"],
+      "order": 759
+    },
+    "vintage-polaroid-adult": {
+      "label": "Vintage Polaroid Adult",
+      "group": "Adult Realism",
+      "tags": "instant film, explicit, washed-out colors, square format, soft focus, flash glare, 1970s candid, chemical stains, intimate home setting",
+      "prose": "captured as a raw, explicit vintage Polaroid photograph",
+      "neg": "sharp, 8k, professional studio, modest, digital",
+      "modifiers": ["polaroid-border", "washed-out-tones", "flash-burn"],
+      "order": 760
+    },
+    "dark-romance-gothic-adult": {
+      "label": "Gothic Dark Romance Adult",
+      "group": "Adult Cinematic",
+      "tags": "victorian gothic, explicit, candlelight, velvet and lace, moonlit bedroom, haunting atmosphere, deep purples and blacks, sensual melancholy",
+      "prose": "captured as a moody, explicit gothic romance film still",
+      "neg": "bright, modern, cheerful, modest",
+      "modifiers": ["candle-glow", "velvet-texture", "moonlight"],
+      "order": 761
+    },
+    "hyper-glam-explicit": {
+      "label": "Hyper-Glam Adult",
+      "group": "Adult Realism",
+      "tags": "high-gloss finish, explicit, diamond jewelry, satin sheets, champagne lighting, airbrushed skin, luxury penthouse, vivid colors, 8k resolution",
+      "prose": "photographed as a high-glamour, explicit luxury editorial",
+      "neg": "gritty, dirty, matte, modest, low-res",
+      "modifiers": ["glossy-skin", "golden-hour-lighting", "luxury-setting"],
+      "order": 762
+    },
+    "rough-sketch-adult": {
+      "label": "Rough Sketch Adult",
+      "group": "Adult Illustration & drawing",
+      "tags": "pencil sketch, explicit, rapid gestural lines, hatching, graphite smudges, anatomical study, unpolished, artistic nudity",
+      "prose": "drawn as a raw, explicit pencil and graphite sketch",
+      "neg": "colored, polished, 3d render, modest",
+      "modifiers": ["graphite-grain", "sketchy-lines", "anatomical-accuracy"],
+      "order": 763
     }
   }
 }
